@@ -20,7 +20,14 @@ from cr_rmap import get_r                       # single-source r registry (Bria
 PRESENCE = {"brian-origin", "cadence-aria", "cadence-aria2"}
 
 def rconn():
-    return redis.Redis(host="100.86.79.99", port=6379, password="Xa5KML-5Ze4GB-79ahx5",
+    # password from env only (CR_REDIS_PW on nodes, CADENCE_REDIS_PW on Dragonseye).
+    # The hardcoded password that used to live here was the OLD leaked one — dead since
+    # the 2026-10 rotation, so the machine wing had NO winding publisher for a month
+    # (caesura 2026-11-25, Brian direct "pi5 needs to be connected to the mesh").
+    import os
+    pw = os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW")
+    return redis.Redis(host=os.environ.get("CR_REDIS_HOST", "100.86.79.99"),
+                       port=6379, password=pw,
                        decode_responses=True, socket_connect_timeout=8, socket_timeout=40,
                        health_check_interval=15)
 
