@@ -14,7 +14,7 @@ the origin sits at the optimum). Changing an r = edit the registry (receipts:
 who/when), never a script constant. Geometric derivation of r remains the open
 canon item; until then this registry is the one administrative truth.
 """
-import json, time
+import json, os, time
 import redis as _redis
 
 KEY = "cadence:tworocks:r-map"
@@ -39,7 +39,12 @@ ALIASES = {  # node-name -> hwid (for callers that only know the node name)
 }
 
 def _conn():
-    return _redis.Redis(host="100.86.79.99", port=6379, password="Xa5KML-5Ze4GB-79ahx5",
+    # password from env only (CR_REDIS_PW on the nodes, CADENCE_REDIS_PW on Dragonseye).
+    # The hardcoded password that used to live here was the OLD, leaked one — dead since
+    # the 2026-10 rotation, so every rider of this conn had been silently failing auth
+    # (caesura 2026-11-25, Brian direct). No secret belongs in source.
+    pw = os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW")
+    return _redis.Redis(host="100.86.79.99", port=6379, password=pw,
                         decode_responses=True, socket_connect_timeout=6, socket_timeout=10)
 
 _cache = {"map": None, "t": 0.0}
