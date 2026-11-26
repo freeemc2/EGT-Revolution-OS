@@ -259,8 +259,10 @@ void emit_header(){
 void emit_round(){
   uint32_t t=micros();
   int32_t c0=ads_read_coil(0), c1=ads_read_coil(1), c2=ads_read_coil(2);
+  float ph; noInterrupts(); ph=phase; interrupts();
   Serial.print("{\"t_us\":"); Serial.print(t);
   Serial.print(",\"seq\":"); Serial.print(seq++);
+  Serial.print(",\"ph\":"); Serial.print(ph,5);
   Serial.print(",\"ch\":["); Serial.print(c0); Serial.print(',');
   Serial.print(c1); Serial.print(','); Serial.print(c2); Serial.println("]}");
 }
