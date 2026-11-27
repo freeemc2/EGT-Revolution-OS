@@ -1,0 +1,22 @@
+{
+  "sealed_before_run": true,
+  "timestamp_utc": "2026-11-27T10:39:23.915393+00:00",
+  "seed": 75963,
+  "protocol": "Threshold = max lock-in amplitude across ALL drive-off (C) windows for each channel. A window is 'engaged' if ALL THREE channels exceed their respective thresholds. Thresholds are computed from C blocks BEFORE scoring A or B blocks.",
+  "predictions": {
+    "C_drive_off": {
+      "expected_engagement_pct": 0.0,
+      "reasoning": "By construction: threshold is set from these blocks. No window in C can exceed a threshold defined as the max of C."
+    },
+    "B_tone_ctrl": {
+      "expected_engagement_pct": "< 5%",
+      "reasoning": "Single-tone at 16 Hz produces no beat at 4 Hz. Lock-in at 4 Hz should see only broadband ADC noise floor, similar to drive-off. If B shows engagement, the 4 Hz signal is NOT from XOR beating and may be ADC artifact or coil self-resonance."
+    },
+    "A_xor_on": {
+      "expected_engagement_pct": "10-40%",
+      "reasoning": "If the XOR beat is real coupling, A should show engagement consistent with prior runs (13.8% at M=3 offsets=0). If engagement is noise, A \u2248 B \u2248 C."
+    }
+  },
+  "decision_rule": "REAL if A >> B \u2248 C (A engagement rate significantly above both controls). ARTIFACT if A \u2248 B >> C (the drive itself creates 4 Hz regardless of mode). NOISE if A \u2248 B \u2248 C (threshold crossing on drift). Significance: A must exceed B by at least 3\u00d7 engagement rate, and B must be within 2\u00d7 of C.",
+  "sha256_prefix": "a40f64a0f51bf270"
+}
