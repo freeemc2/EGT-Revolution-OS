@@ -1,0 +1,17 @@
+{
+  "sealed_before_run": true,
+  "timestamp_utc": "2026-11-27T12:01:38.440599+00:00",
+  "seed": 80898,
+  "shielded_coil": "c1",
+  "shield_method": "aluminum foil wrap",
+  "v2_unshielded_baseline": {
+    "A_mean_c1c2_broadband": "~620 counts (flat across all freq)",
+    "C_mean_c1c2_broadband": "~10 counts"
+  },
+  "predictions": {
+    "if_EM_coupling": "c1 amplitude under XOR drops from ~620 to near drive-off levels (~10-50). Unshielded coils stay at ~620. Aluminum blocks time-varying B-field via eddy currents.",
+    "if_NOT_EM_coupling": "c1 amplitude stays at ~620 despite aluminum shield. The broadband signal path is not classical EM."
+  },
+  "decision_rule": "EM if shielded coil A-amplitude < 0.1\u00d7 unshielded coils A-amplitude. NOT EM if shielded coil A-amplitude > 0.5\u00d7 unshielded coils A-amplitude.",
+  "sha256_prefix": "5253eb08f2db2adf"
+}
