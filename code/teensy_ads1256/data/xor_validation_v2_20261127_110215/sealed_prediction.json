@@ -1,0 +1,32 @@
+{
+  "sealed_before_run": true,
+  "timestamp_utc": "2026-11-27T11:02:15.219726+00:00",
+  "seed": 77335,
+  "version": "v2",
+  "changes_from_v1": "60s blocks (was 20s), 10s settle (was 5s), multi-freq lock-in",
+  "protocol": "Threshold = max lock-in amplitude across ALL drive-off (C) windows for each channel at 4 Hz. A window is 'engaged' if ALL THREE channels exceed their respective thresholds. Thresholds computed from C blocks BEFORE scoring A or B.",
+  "predictions": {
+    "C_drive_off": {
+      "expected_engagement_pct": 0.0,
+      "reasoning": "By construction: threshold = max(C)."
+    },
+    "B_tone_ctrl": {
+      "expected_4hz_engagement_pct": "< 3%",
+      "expected_16hz_signal": "PRESENT (drive fundamental)",
+      "expected_4hz_signal": "NEAR ZERO if XOR beat is real, NONZERO if 4 Hz is coil resonance",
+      "reasoning": "Single-tone 16 Hz. No beat. If B shows 4 Hz signal, it is NOT from XOR beating. Multi-freq lock-in will reveal whether B's 4 Hz is broadband (noise) or narrowband (resonance)."
+    },
+    "A_xor_on": {
+      "expected_engagement_pct": "10-30%",
+      "expected_4hz_signal": "STRONG (XOR beat at diff=4 Hz)",
+      "expected_16hz_signal": "PRESENT (drive fundamental, XOR cancels it partially)",
+      "reasoning": "60s blocks match prior sweep durations. M=3 gave 13.8% in amp sweep (60s), 27.6% in TD sweep (60s, TD=100). v1 got 6.7% in 20s blocks \u2014 expect recovery with 60s."
+    }
+  },
+  "b_signal_investigation": {
+    "question": "Is B's 4 Hz signal broadband noise or narrowband resonance?",
+    "test": "Compare B's lock-in amplitude at 4 Hz vs other frequencies (1-10 Hz). If 4 Hz is special (peak in spectrum), it's resonance. If all frequencies are similar, it's broadband noise."
+  },
+  "decision_rule": "REAL if A >> B \u2248 C at 4 Hz AND A's 4 Hz is specifically elevated above A's other frequencies. ARTIFACT if A \u2248 B at 4 Hz. NOISE if A \u2248 B \u2248 C at all frequencies. Significance: A must exceed B by at least 3\u00d7 at 4 Hz.",
+  "sha256_prefix": "8150f8759dea88c7"
+}
