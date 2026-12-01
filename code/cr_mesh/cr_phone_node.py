@@ -17,7 +17,9 @@ import os, sys, json, time, math, cmath, socket, threading, hashlib
 
 HOST = os.environ.get("CR_REDIS_HOST", "100.86.79.99")
 PORT = int(os.environ.get("CR_REDIS_PORT", "6379"))
-PW   = os.environ.get("CR_REDIS_PW", "Xa5KML-5Ze4GB-79ahx5")
+# Redis password: set the EGT_REDIS_PASSWORD environment variable before running.
+# (CR_REDIS_PW is still honored as a fallback.) No password is stored in this file.
+PW   = os.environ.get("EGT_REDIS_PASSWORD") or os.environ.get("CR_REDIS_PW", "")
 HB_TTL = 30
 NODE = "phone"
 HWID = "phone-" + hashlib.sha1(socket.gethostname().encode()).hexdigest()[:12]
