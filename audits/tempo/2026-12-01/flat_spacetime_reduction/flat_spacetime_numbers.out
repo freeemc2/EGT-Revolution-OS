@@ -1,0 +1,94 @@
+
+==============================================================================
+1. E(A,B) = (A u B, empty): what it gives [derived]
+==============================================================================
+E({a,b},{c}) == E({a},{b,c}): True -> many-to-one; the split (A,B) is lost (no inverse without adding 'separation')
+cardinality conserved |AuB| = |A|+|B| for disjoint A,B:  True
+=> E supplies: identity, count (N), a one-way order of application. It supplies no coordinate, no distance, no quadratic form, no dimension.
+
+==============================================================================
+2. Is 1+2r a ball cardinality? L1-ball of radius r in Z^d [derived by enumeration; reading is a CANDIDATE, not in any file]
+==============================================================================
+  r : [0, 1, 2, 3, 4, 5, 6]
+  d=1: [1, 3, 5, 7, 9, 11, 13]
+  d=2: [1, 5, 13, 25, 41, 61, 85]
+  d=3: [1, 7, 25, 63, 129, 231, 377]
+  d=4: [1, 9, 41, 129, 321]
+  1+2r : [1, 3, 5, 7, 9, 11, 13]  equals the d=1 row exactly: True
+  r=1 balls: d=1:3, d=2:5, d=3:7 (=1+2d). Count grows as r^d, so the linear factor has degree 1 (d=1), not 3.
+  1+2r = 1+2d only when r = d (a distance equated with a dimension: type change).
+
+==============================================================================
+3. Continuum vs graph distance: where does the peak sit? (no r preset) [derived]
+==============================================================================
+r_opt(b) from d ln|C|/dr = 0: b - 1/2
+  b :  r_opt   integer argmax of (1+2r)e^(-r/b), r=0..40   |C|(r_opt)   |C|(argmax)
+   1:   0.5   argmax r =  1                       1.21306    1.10364
+   2:   1.5   argmax r =  2                       1.88947    1.83940
+   3:   2.5   argmax r =  3                       2.60759    2.57516
+   4:   3.5   argmax r =  4                       3.33490    3.31091
+   5:   4.5   argmax r =  5                       4.06570    4.04667
+   6:   5.5   argmax r =  6                       4.79820    4.78243
+   7:   6.5   argmax r =  7                       5.53165    5.51819
+   8:   7.5   argmax r =  8                       6.26569    6.25395
+   9:   8.5   argmax r =  9                       7.00012    6.98971
+  10:   9.5   argmax r = 10                       7.73482    7.72547
+  b=3: f(2)=2.56709 f(3)=2.57516 f(4)=2.37237 f(2.5)=2.60759 -> integer argmax is r=3 = b; r=2.5 is not a graph distance
+  r_opt = b - 1/2 is a half-integer for every integer b: the peak never sits on a lattice node of an integer-distance lattice.
+  two_rocks_universe.py refines the lattice spacing to 0.5 to include 2.5: a continuum-style insertion.
+  C(r) as written takes r in R (dimensionless). To evaluate it you must already have a distance function X x X -> R>=0.
+
+==============================================================================
+4. Phase flip: phi -> phi + pi  gives  C -> -C   [derived]
+==============================================================================
+max | |C(phi+pi)| - |C(phi)| | over r in [0,10]: 4.336808689942018e-19
+=> |C|, r_opt, |C|^2_max, the capacity integral are identical for the flipped operator; only interference (relative phase) changes.
+bare: C(-1-r) = -C(r): True  (reflection about r=-1/2; fixed set {-1/2}, where C=0)
+with decay f(r)=(1+2r)e^(-r/b):  f(-1-r)/f(r) = -e^((1+2r)/b): not an exact symmetry; |f| differs by e^((1+2r)/b)
+   e.g. b=3, r=1: |f(-2)|/|f(1)| = 2.7182818284590446  = e^(1) = 2.718281828459045
+
+Iteration of the flipped bare map T(x) = -(1+2x):
+  fixed point: [-1/3]  multiplier T' = -2 (|T'| = 2, repelling, oscillating)
+  seed-0 orbit n=0..12: ['0', '-1', '1', '-3', '5', '-11', '21', '-43', '85', '-171', '341', '-683', '1365']
+  closed form x_n = ((-2)^n - 1)/3 : True
+  |x_n| (Jacobsthal numbers): [0, 1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365]  check J_n=(2^n-(-1)^n)/3: True
+  |x_n|/2^n -> [0.34375, 0.3330078125, 0.333343505859375, 0.33333301544189453]  limit 1/3
+  general: fixed point of x -> a x + c is c/(1-a): unflipped a=2,c=1 -> -1 ; flipped a=-2,c=-1 -> -1/3 ; the 3 is 1-(-2) = 1+|slope| = C(1)
+  reflection r -> -r (a different operation): C(-r)=1-2r, fixed point 1/3, multiplier -2, orbit from 0: [0, 1, -1, 3, -5, 11, -21, 43]
+  CAUTION: |fixed point| = 1/3 equals the decay rate 1/3 only as arithmetic. No file links the decay constant to a fixed point.
+  Look-elsewhere for that coincidence: slope 2 and sign flip give denominator 1+2 = 3 by construction; any slope s gives 1/(1+s).
+  3-rock sign count |sum e^{i phi}|/3 with k of 3 rocks flipped by pi: [1.0, 0.3333333333333333, 0.3333333333333333, 1.0] (k=1 or 2 -> 1/3)
+
+==============================================================================
+5. Landing check against the sealed targets (rules R1-R6 in sealed_predictions_TEM10.txt) [derived + MC]
+==============================================================================
+family size (distinct rationals): 97 ; with the three scales: 291 ; range 0.00025 to 3.5e+08
+target                 value     nearest family member    rel dist   tol (R5)  near-hit  label
+A_EGT                  402.3                       375   6.786e-02   1.24e-04  False     fitted/asserted   [|x_3|/2^3 /lambda]
+B_res (fT)           12.0978                        11   9.074e-02   4.13e-07  False     asserted (calibrated)   [x_5]
+kappa                  0.637                     0.683   7.221e-02   7.85e-04  False     fitted (egt-main.tex L49)   [x_11 *lambda]
+1/30               0.0333333                     0.043   2.900e-01   1.00e-12  False     asserted   [x_7 *lambda]
+sat 0.033281        0.033281                     0.043   2.920e-01   1.50e-05  False     measured once, script unavailable   [x_7 *lambda]
+wall 0.8024           0.8024                     0.683   1.488e-01   6.23e-05  False     reported-measured, hardware   [x_11 *lambda]
+|C|^2 6.7995          6.7995                         7   2.949e-02   7.35e-06  False     derived (decayed operator)   [|x_6|/|x_3|]
+near-hits under R5: 0 of 7;  within 1%: 0 of 7
+note: 6.7995 = |C|^2 of the unflipped operator and equals the flipped value exactly (P1); it is not a landing of the bare flipped map.
+
+[MC] random log-uniform target on [1e-2,1e3] vs the same family, N=200000
+   P(within 0.001 of some member) = 0.0153
+   P(within 0.01 of some member) = 0.1110
+   P(within 0.05 of some member) = 0.3763
+   per-target chance of a near-hit at its own R5 tolerance (analytic = fraction of the log-range covered by the tolerance bands):
+      A_EGT           : p ~ 6.27e-03
+      B_res (fT)      : p ~ 2.09e-05
+      kappa           : p ~ 3.97e-02
+      1/30            : p ~ 5.06e-11
+      sat 0.033281    : p ~ 7.58e-04
+      wall 0.8024     : p ~ 3.15e-03
+      |C|^2 6.7995    : p ~ 3.72e-04
+   P(at least one of the 7 near-hits by chance) ~ 4.98e-02
+   targets within 1% of a member (observed): []
+   chance that >=1 of 7 random targets lies within 1 percent: 0.5610 ; observed 0 of 7 within 1 percent
+   decade-rescaling would raise every probability: it is excluded by R3. With decade scaling, 1/30 = (1/3)/10 and 0.033281 ~ (1/3)/10.02 would 'land'; that is numerology (0.033281/(1/30)=0.99843).
+   0.637 vs 2/pi = 0.63662 (0.060% off); kappa is not in F
+Done.

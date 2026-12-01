@@ -1,0 +1,106 @@
+
+================================================================================
+1.1  pi from the circle: Archimedes with exact finite remainders   [derived]
+================================================================================
+Definition: pi = circumference / diameter (a ratio of two lengths, dimensionless).
+Lindemann 1882: pi is transcendental => no finite algebraic expression and no compass-and-straightedge construction equals pi.
+So a 'finite remainder' can only mean (a) a closed form that names pi, or (b) a finite stage with a stated nonzero remainder (below).
+     n    lower n*sin(pi/n)    upper n*tan(pi/n)     pi - lower     upper - pi   (from the algebraic recursion s_2n = sqrt(2 - sqrt(4 - s_n^2)), t_2n = t_n/(1+sqrt(1+t_n^2)))
+     6                  3.0     3.46410161513775        0.14159        0.32251
+    12     3.10582854123025     3.21539030917347       0.035764       0.073798
+    24     3.13262861328124      3.1596599420975       0.008964       0.018067
+    48     3.13935020304687     3.14608621513143      0.0022425      0.0044936
+    96     3.14103195089051     3.14271459964537      0.0005607      0.0011219
+   384     3.14155760791186     3.14166274705685      3.5046e-5      7.0093e-5
+  1536     3.14159046322805     3.14159703432153      2.1904e-6      4.3807e-6
+  6144     3.14159251669216      3.1415929273851       1.369e-7       2.738e-7
+Every finite stage has a strictly positive remainder (~pi^3/(6n^2) below, ~pi^3/(3n^2) above). 96-gon: 3.1408 < pi < 3.1429.
+pi = 3.14159265358979323846264338328
+
+================================================================================
+1.2  Square, circle, equilateral triangle, pentagon: sqrt2, sqrt3, phi   [derived]
+================================================================================
+  sqrt2 = diagonal of unit square                                                          = 1.414213562373095048801689
+  sqrt3 = twice the height of the unit equilateral triangle = space diagonal of the unit cube = 1.732050807568877293527446
+  sqrt5 = diagonal of the 1x2 rectangle                                                    = 2.236067977499789696409174
+  phi = (1+sqrt5)/2 = diagonal/side of the regular pentagon                                = 1.618033988749894848204587
+  1/phi = phi - 1                                                                          = 0.6180339887498948482045868
+  cos 72deg = (sqrt5-1)/4 = 1/(2 phi)                                                      = 0.3090169943749474241022934
+  sin 72deg = sqrt(10+2 sqrt5)/4                                                           = 0.9510565162951535721164393
+  cos 36deg = phi/2                                                                        = 0.8090169943749474241022934
+  tan 30deg = 1/sqrt3                                                                      = 0.5773502691896257645091488
+  area of the unit circle                                                                  = 3.141592653589793238462643
+  identity checks: cos72 - 1/(2phi) = -5.74e-42 ; phi^2 - phi - 1 = 0.0
+Triangle angle sum = 180 deg = pi rad (Euclid I.32, needs the parallel postulate; on a sphere it is 180 deg + area/R^2). 30-60-90 sides 1 : sqrt3 : 2. Golden triangle (72,72,36): leg/base = phi.
+
+================================================================================
+1.3  Regular polygons: angles, areas, constructibility (Gauss-Wantzel: constructible iff Euler phi(n) is a power of 2)   [derived]
+================================================================================
+  n=   3  interior angle =         60.0 deg   area(side 1) =   0.433012701892   phi(n) =    2  constructible: True
+  n=   4  interior angle =         90.0 deg   area(side 1) =              1.0   phi(n) =    2  constructible: True
+  n=   5  interior angle =        108.0 deg   area(side 1) =    1.72047740059   phi(n) =    4  constructible: True
+  n=   6  interior angle =        120.0 deg   area(side 1) =    2.59807621135   phi(n) =    2  constructible: True
+  n=   7  interior angle =  128.5714286 deg   area(side 1) =      3.633912444   phi(n) =    6  constructible: False
+  n=   8  interior angle =        135.0 deg   area(side 1) =    4.82842712475   phi(n) =    4  constructible: True
+  n=   9  interior angle =        140.0 deg   area(side 1) =    6.18182419377   phi(n) =    6  constructible: False
+  n=  10  interior angle =        144.0 deg   area(side 1) =    7.69420884294   phi(n) =    4  constructible: True
+  n=  12  interior angle =        150.0 deg   area(side 1) =    11.1961524227   phi(n) =    4  constructible: True
+  n=  17  interior angle =  158.8235294 deg   area(side 1) =    22.7354918984   phi(n) =   16  constructible: True
+  n= 137  interior angle =  177.3722628 deg   area(side 1) =    1493.32775488   phi(n) =  136  constructible: False
+  n= 257  interior angle =  178.5992218 deg   area(side 1) =    5255.75061614   phi(n) =  256  constructible: True
+  137 is prime with phi(137) = 136 = 2^3*17, not a power of 2: the regular 137-gon is NOT constructible (Fermat primes: 3, 5, 17, 257, 65537).
+
+================================================================================
+1.4  Platonic solids; Descartes' angular defect sums to exactly 4 pi (finite sum, finite remainder 0)   [derived]
+================================================================================
+  tetrahedron   V= 4 E= 6 F= 4 V-E+F=2  dihedral=  70.5287794 deg  vertex solid angle=0.551285598 sr  V*defect = 4.0 pi
+  cube          V= 8 E=12 F= 6 V-E+F=2  dihedral=        90.0 deg  vertex solid angle= 1.57079633 sr  V*defect = 4.0 pi
+  octahedron    V= 6 E=12 F= 8 V-E+F=2  dihedral=  109.471221 deg  vertex solid angle= 1.35934764 sr  V*defect = 4.0 pi
+  dodecahedron  V=20 E=30 F=12 V-E+F=2  dihedral=  116.565051 deg  vertex solid angle= 2.96173915 sr  V*defect = 4.0 pi
+  icosahedron   V=12 E=30 F=20 V-E+F=2  dihedral=  138.189685 deg  vertex solid angle= 2.63454703 sr  V*defect = 4.0 pi
+
+================================================================================
+1.5  Solid angle   [derived]
+================================================================================
+  sphere area / r^2 = 4 pi = 12.566370614359172954 sr; hemisphere 2 pi; octant pi/2; cone of half-angle t: 2 pi (1 - cos t)
+
+================================================================================
+1.6  FORCED dimensionless constants of Euclidean geometry (each is the unique value for a stated figure or optimisation; no choice inside)   [derived / cited]
+================================================================================
+  pi               =      3.1415926535897932385   circumference/diameter
+  pi/4             =     0.78539816339744830962   circle area / circumscribed square area
+  pi/6             =     0.52359877559829887308   sphere volume / circumscribed cube volume
+  pi/(2 sqrt3)     =      0.9068996821171089253   densest circle packing in the plane (Thue 1890 / Fejes Toth 1940)
+  pi/sqrt18        =     0.74048048969306104117   densest sphere packing in 3-space (Kepler; Hales 2005)
+  sqrt2            =      1.4142135623730950488   diagonal/side of a square
+  sqrt3            =      1.7320508075688772935   space diagonal/edge of a cube
+  phi              =      1.6180339887498948482   diagonal/side of the regular pentagon
+  4 pi sr          =      12.566370614359172954   solid angle of the full sphere
+  2 pi/phi^2 rad   =      2.3999632297286533222   golden angle (circle divided in the golden ratio)
+  360/phi^2 deg    =      137.50776405003785465   golden angle in degrees
+  Forced integers: kissing numbers 6 (plane), 12 (3-space; Schutte-van der Waerden 1953), 24 (4-space; Musin 2008); Platonic (V,E,F) triples above; 5 Platonic solids.
+  Every forced constant is O(1) to O(10); none is 137 or 1/137 or a simple fraction of them. Which figure to call 'alpha' is a naming choice, not geometry.
+
+================================================================================
+1.7  Constructions that give the INTEGER 137 with a finite remainder   [attempted unless stated]
+================================================================================
+  11^2 + 4^2 (Pythagorean / lattice sum)                         value =                  137.0   remainder over 137 =              0.0   [exact, remainder 0] 
+     lattice points (x,y) with x^2+y^2 = 137: 8 (= (+-11,+-4),(+-4,+-11)); Fermat: every prime p = 1 mod 4 is a unique sum of two squares: 21 such primes below 200 ([5, 13, 17, 29, 37, 41, 53, 61]...). Not special to 137.
+  33rd prime                                                     value =                  137.0   remainder over 137 =              0.0   [exact, remainder 0] pi(137) = 33; every prime is the n-th prime for some n (n = 33 = 3*11 chosen)
+  2^7 + 2^3 + 2^0 (binary 10001001)                              value =                  137.0   remainder over 137 =              0.0   [exact, remainder 0] bin(137) = 10001001, Hamming weight 3; integers in 100..200 with Hamming weight 3: 22 of 101
+  Eddington 136 + 1 = 16*17/2 + 1 (triangular T_16 + 1)          value =                  137.0   remainder over 137 =              0.0   [exact, remainder 0] 16 and the '+1' are chosen; T_16 = 136
+  128 + 3^2                                                      value =                  137.0   remainder over 137 =              0.0   [exact, remainder 0] 
+  4 pi^3 + pi^2 + pi                                             value =    137.036303775878433   remainder over 137 =  0.0363037758784   [closed form, remainder irrational] coefficients and exponents chosen
+  golden angle 360/phi^2 (degrees)                               value =    137.507764050037855   remainder over 137 =   0.507764050038   [closed form, remainder irrational] = 360 (2 - phi); in radians 2 pi/phi^2 = 2.39996322973; remainder is 0.370631 % of 137
+  360 (1 - 1/phi) with 1/phi = 0.618... (same number)            value =    137.507764050037855   remainder over 137 =   0.507764050038   [closed form] identical to the line above
+  44 pi                                                          value =    138.230076757950902   remainder over 137 =    1.23007675795   [closed form] integer 44 chosen: shows near misses at the +-1 level are generic
+  Subset-sum of Platonic (V,E,F) values (15 numbers) hitting n exactly:
+     number of subsets summing to 137: 0; integers 100..200 reachable: 45 of 101; median count over reachable integers = 229; max = 853 (n=104); rank of 137 by count = None of 45
+     (all fifteen V,E,F values are even, so every subset sum is even: the odd integer 137 is unreachable by this construction [derived])
+
+================================================================================
+1.8  Gilson-type formula (embeds the integers 137 and 29 as INPUTS)   [attempted]
+================================================================================
+  alpha_G = 29 cos(pi/137) tan(pi/(137*29)) / pi  ->  1/alpha_G = 137.035999786699  ;  remainder over 137 = 0.0359997867
+  The formula contains 137 and 29 explicitly: it presupposes the integer it claims to produce, and the 29 is a second chosen integer. No forcing argument selects either.
+  Remainder over 137 is a finite closed form (trig of rational multiples of pi), but the construction has two free integer parameters. Its author states the integers were chosen so the formula reproduces a laboratory value of the time (source: J.G. Gilson, web page 'Fine Structure Constant, alpha'): fitted by construction.

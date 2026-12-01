@@ -1,0 +1,12 @@
+SEALED PREDICTIONS TEM-9 (negative-branch scaffolding audit) -- written before numbers script was run
+Author: Grok Bot subagent for Brian Tice. Honest caveat: I had already read the repo sources and the TEM-5/6/7/8 results, so P1-P5 are near-certain algebra.
+P1  Bare C(r)=1+2r: C'(r)=2 everywhere (no critical point). |C|^2 has a minimum of 0 at r=-1/2 only. C(-1)=-1 is the fixed point of x->1+2x.
+P2  With decay e^(-r/b) extended to r<0, f(r)=(1+2r)e^(-r/b) is still unbounded below (f->-inf as r->-inf): decay bounds only the r->+inf side.
+P3  Iteration x->1+2x from x0 gives x_n=(x0+1)2^n-1. Only x0=0 gives Mersenne numbers. Linear evaluation at integers gives odd numbers.
+P4  137 is reached by iteration from an integer seed only as C(68) (depth 1); never as a Mersenne number (127, 255 bracket it).
+P5  2d+1=2^d-1 holds for d=3 only among positive integers (so the 7-point stencil = C(3) = M_3 = 7 is a coincidence of d=3).
+P6  Capacity eq.(16) with lambda=1e-3, B_res=12.09776 (fT) does not give 1/30 (expect ~8.7e-4).
+P7  Stability formula S=12.09776*0.875/J at J=0.95 does not give 0.8024.
+P8  In the replica lattice kernel at n=100, lambda=1e-3, no variant (decay on/off, phase on/off, b in {2,3,4,5}) gives amplification 402.3+-0.5 or saturation 0.033281+-0.0005.
+P9  No standard integer invariant of E8 (240,248,30,8,2160,...), the 600-cell (120,720,1200,600,14400), or the rhombic dodecahedron (14,12,24,...) equals 137; 137 does not divide |W(E8)|.
+P10 Bare operator never contains 137 as a structural constant; it also did not contain it with decay (137 enters only via the circular quadratic and via alpha in the lambda chain).
