@@ -1,0 +1,74 @@
+
+==============================================================================
+1. l_EGT = sqrt(hbar c / (A_EGT B_res)) as written in proposals/egt_auger_hadronic_scale.tex l.43-50   [derived]
+==============================================================================
+  A = 2^8 pi/2 = 402.1239 (the draft's own value): sqrt(hbar c/(A B)) = 8.06150316e-8  (numeric only; see units below)
+  A = 402.3 (egt-constants.json): sqrt(hbar c/(A B)) = 8.05973817e-8  (numeric only; see units below)
+  units of hbar*c/B (kg,m,s,A exponents): (0, 3, 0, 1) -> m^3 A ; sqrt -> (Fraction(0, 1), Fraction(3, 2), Fraction(0, 1), Fraction(1, 2)) = m^(3/2) A^(1/2)  NOT a length
+  dimensionally valid magnetic length sqrt(hbar/(e A B)), A=2^8 pi/2: 0.0116318952 m (units: sqrt(J s /(C T)) = m)
+  '700 l_P' = 1.13138e-32 m  (claimed l_EGT = 1.15e-20 m; ratio 1.15e-20/l_P = 7.11521e+14)
+  hbar c / 1.15e-20 m = 17.1589 TeV (the 17.2 TeV used in the g-2 hunt)
+
+==============================================================================
+2. kappa, 402.3, 128 pi, B_res bridge   [derived]
+==============================================================================
+  |C|^2 at r=2.5 = 36 exp(-5/3) = 6.799521702
+  2/pi = 0.6366197724 ; kappa(claim)=0.6370 -> +0.0597 % above 2/pi
+  T^2 needed for A=402.3 with kappa=0.637: 92.882145 ; (8 pi)^2/|C|^2 = 92.896929; with kappa=2/pi and T=8pi/|C|: |C|^2 T^2 kappa = 402.1238597 = 128 pi = 402.1238597
+  five A values: 402, 402.163, 402.2, 402.3, 128 pi = 402.12386; 128 pi - 0.1239 = 401.99996 (README l.32 says this equals 402.3: it equals 402.000); 402.3-128 pi = 0.17614
+  B_res/lambda = 12.09776 fT/0.001 = 12097.76 pT (pure division); B_res/402 = 0.03009393 fT = 30.0939 aT  (egt-main.pdf eq.3 prints '30.094 fT': factor 1000 unit slip)
+  quadratic Zeeman at B_res: K2 B^2/nu_Cs = 6.805e-28 (claim needed 3.68e-14: gap 5.41e+13x)
+  two_rocks_universe.py: u_min=(12.09776/7)^(1/4) = 1.1465731 ; 7 u_min^4 = 12.09776 (calibration to the target: the 'lattice refinement constant' result is true by construction, since u(r=a)=a*u_min/a=u_min for every a)
+
+==============================================================================
+3. Quadratic X^2 - 137 X + 402 = 0   [derived]
+==============================================================================
+  roots: [3, 134] ; 402 = 3*134, 3+134 = 137; divisor-pair sums of 402: [(1, 402, 403), (2, 201, 203), (3, 134, 137), (6, 67, 73)]
+  target T=3: X^2 - (T+402/T) X + 402 has roots [3.00000000000, 134.000000000] -> T is always a root
+  target T=7: X^2 - (T+402/T) X + 402 has roots [7.00000000000, 57.4285714286] -> T is always a root
+  target T=50: X^2 - (T+402/T) X + 402 has roots [8.04000000000, 50.0000000000] -> T is always a root
+  target T=137.03599917700000000: X^2 - (T+402/T) X + 402 has roots [2.93353573086, 137.035999177] -> T is always a root
+
+==============================================================================
+4. Wyler (formula as given on MathWorld; original paper not read)   [derived arithmetic]
+==============================================================================
+  alpha_W = (9/8pi^4)(pi^5/(2^4 5!))^(1/4): 1/alpha_W = 137.036082448 ; minus CODATA = 8.32712e-5 ; 0.6077 ppm ; 3965.29 sigma_CODATA
+
+==============================================================================
+5. SI 2019 and mu0 = 2 alpha h/(e^2 c)   [derived from datasheet inputs]
+==============================================================================
+  mu0 = 1.25663706127e-6 N/A^2 (NIST CODATA 2022: 1.25663706127(20)e-6); eps0 = 8.8541878188e-12 F/m; Z0 = 376.7303134 ohm
+  mu0/(4pi e-7) - 1 = -1.3344e-10  (no longer exactly 1); u_r(mu0)=u_r(alpha)=1.53e-10
+  inverting: alpha from mu0 = 137.035999177^-1 -> returns the input alpha exactly: mu0 is alpha re-expressed
+
+==============================================================================
+6. Recoil route and tensions   [derived from published values; Parker/Morel/PDG/Fan as read]
+==============================================================================
+  Rb - Cs = 1.6e-7 (1.168 ppb), 5.488 sigma (papers/PDG: 5.5 sigma)
+  a_e route - Rb = -4.0e-8: -2.15 sigma (Fan: 2.1) ; a_e - Cs: 3.89 sigma (Fan: 3.9)
+  CODATA 2022 value minus each: a_e 1.1e-8, Rb -2.9e-8, Cs 1.31e-7 ; it sits between the three (a combination, PDG 10.3.1)
+  Parker 2018 Table 1: listed corrections sum -4.58 ppb vs final 0.20 ppb total uncertainty -> 22.9x the final uncertainty (0.16 stat, 0.12 syst)
+  sensitivity: alpha^2 = (2 Rinf/c)(m_At/m_e)(h/m_At) => d alpha/alpha = 1/2 d(h/m)/(h/m) + 1/2 dRinf/Rinf + 1/2 d(m_At/m_e)/(m_At/m_e); Parker: Rinf 0.006 ppb, mass ratio < 0.1 ppb
+
+==============================================================================
+7. a_e series: size of each term and the inversion   [derived arithmetic; coefficients as read]
+==============================================================================
+  C4 closed form 197/144 + pi^2/12 - (pi^2/2) ln2 + 3 zeta(3)/4 = -0.328478965579194  vs Aoyama 2012 Eq.5: -0.328478965579193  (diff -7.85e-16)   [formula from memory, verified numerically]
+  n=1 (order alpha^1): C =            0.5  term =     0.00116141
+  n=2 (order alpha^2): C =  -0.3284789656  term =    -1.77231e-6
+  n=3 (order alpha^3): C =    1.181241456  term =     1.48042e-8
+  n=4 (order alpha^4): C =        -1.9097  term =   -5.55939e-11
+  n=5 (order alpha^5): C =           6.08  term =    4.11132e-13
+  sum of mass-independent QED terms = 0.0011596521760581 ; a_e (Fan 2023 measured) = 1.15965218059e-3 ; residual = 4.532e-12 (to be supplied by mass-dependent + hadronic + electroweak terms; not evaluated here)
+  10th-order term 4.11e-13 vs Fan total uncertainty 1.3e-13: C10 matters at the size of the measurement error
+  d alpha/alpha ~= d a_e/a_e: 1.3e-13/1.15965e-3 = 1.12e-10 (Fan quotes 0.11 ppb in alpha)
+
+==============================================================================
+8. running alpha   [derived arithmetic from PDG 2026 values]
+==============================================================================
+  1/alpha(0) = 137.035999 ; 1/alpha_hat(MZ) = 127.930(8) ; ratio = 1.07118 ; Delta alpha_had^(5)(MZ) = 0.02783(6)
+
+==============================================================================
+9. CODATA LSA bookkeeping   [from CODATA 2022 text read]
+==============================================================================
+  133 input data, 79 adjusted constants, nu = 54; chi^2 = 109.6 before expansion factors (prob 0.001 %); factors 1.7 on H data (Tables 11,12,14) and 2.5 on D1-D6 (Table 25; which data these are: not checked); final chi^2 = 44.2 (prob 83 %).

@@ -1,0 +1,117 @@
+
+==============================================================================
+A1. Laplacian of C(r)/lambda = (1+2r) exp(-r/3)   [derived, sympy]
+==============================================================================
+f'(r)  = -(2*r - 5)*exp(-r/3)/3
+f''(r) = (2*r - 11)*exp(-r/3)/9
+Laplacian_3D f = (r - 10)*(2*r - 3)*exp(-r/3)/(9*r)
+closed form check: (2r-3)(r-10) exp(-r/3)/(9 r) -> True
+zeros of Laplacian for r>0: [3/2, 10] (only two isolated radii; not identically zero)
+Laplacian/f as r->oo: 1/9   => asymptotically (Lap - mu^2) f -> 0 with mu = 1/3 (Helmholtz/Proca-like, massive)
+small r: f ~ 1 + 5r/3, Laplacian ~ 10/(3r) -> 10/3 (= 10/3)
+1/r harmonic? Laplacian(1/r), r>0: 0
+Laplacian(exp(-mu r)/r) - mu^2 exp(-mu r)/r = 0
+Yukawa FIELD  -d/dr[exp(-mu r)/r] * r^2 = (mu*r + 1)*exp(-mu*r)   i.e. (1+mu r) exp(-mu r): equal coefficients in 1+mu r and exp(-mu r)
+C(r) has (1+2r) exp(-r/3): coefficients 2 vs 1/3, ratio 6.0  -> no rescaling of r makes it a Yukawa field.
+d ln f / d ln r = r*(5 - 2*r)/(3*(2*r + 1))
+  r=  0.10  local power-law index =    0.1333   (1/r^2 requires -2.0000)
+  r=  0.50  local power-law index =    0.3333   (1/r^2 requires -2.0000)
+  r=  1.00  local power-law index =    0.3333   (1/r^2 requires -2.0000)
+  r=  2.50  local power-law index =    0.0000   (1/r^2 requires -2.0000)
+  r=  5.00  local power-law index =   -0.7576   (1/r^2 requires -2.0000)
+  r=  8.84  local power-law index =   -2.0002   (1/r^2 requires -2.0000)
+  r= 10.00  local power-law index =   -2.3810   (1/r^2 requires -2.0000)
+  r= 20.00  local power-law index =   -5.6911   (1/r^2 requires -2.0000)
+  r= 30.00  local power-law index =   -9.0164   (1/r^2 requires -2.0000)
+  r= 60.00  local power-law index =  -19.0083   (1/r^2 requires -2.0000)
+slope = -2 at r = [17/4 + sqrt(337)/4] (single crossing)
+
+Reading 1: f is the POTENTIAL. E = -f' = (2*r - 5)*exp(-r/3)/3  -> changes sign at r = [5/2] (field reverses at r_opt; Coulomb field never reverses)
+Reading 2: f is the radial FIELD. div E = f' + 2f/r = -(2*r**2 - 17*r - 6)*exp(-r/3)/(3*r) -> nonzero for all r>0: implied continuous charge density; Gauss (div E = 0 outside source) FAILS
+   enclosed 'charge' Q(R) ∝ R^2 f(R) = r**2*(2*r + 1)*exp(-r/3) ; limit R->oo: 0  ; Q(0)= 0  -> net zero total charge, no point source
+   R^2 f peaks where d/dr ln = 2/r + 2/(1+2r) - 1/3 = 0 at r = [8.839389937671456]
+
+==============================================================================
+A2. Units of r, range and implied photon mass   [derived; datasheet bounds PDG 2025/26, Williams-Faller-Hill 1971]
+==============================================================================
+egt-main.tex:30 says r is 'dimensionless geometric distance'. Decay length in r-units: 3.  Physical range = 3*r*.
+canon (egt_reconstruction_from_two_rocks.md:55-57): r* = v_wind/omega  (scale dependent). Mass equivalent m c^2 = hbar c/(3 r*).
+example r*(sun-wind) = v/omega with v=400 km/s [assumed], T=25.38 d [datasheet-ish] = 1.396e+11 m = 0.933 AU [derived]
+  r*=1 AU            r*=1.496e+11 m  range 3r*=4.488e+11 m  m_gamma c^2 = 4.397e-19 eV   vs PDG<1e-18: x4.397e-01   vs WFH 1971 <1e-14: x4.397e-05
+  r*=sun-wind        r*=1.396e+11 m  range 3r*=4.188e+11 m  m_gamma c^2 = 4.712e-19 eV   vs PDG<1e-18: x4.712e-01   vs WFH 1971 <1e-14: x4.712e-05
+  r*=1 m             r*=1.000e+00 m  range 3r*=3.000e+00 m  m_gamma c^2 = 6.578e-08 eV   vs PDG<1e-18: x6.578e+10   vs WFH 1971 <1e-14: x6.578e+06
+  r*=0.1 m (coil)    r*=1.000e-01 m  range 3r*=3.000e-01 m  m_gamma c^2 = 6.578e-07 eV   vs PDG<1e-18: x6.578e+11   vs WFH 1971 <1e-14: x6.578e+07
+  r*=1 mm            r*=1.000e-03 m  range 3r*=3.000e-03 m  m_gamma c^2 = 6.578e-05 eV   vs PDG<1e-18: x6.578e+13   vs WFH 1971 <1e-14: x6.578e+09
+PDG bound m_gamma<1e-18 eV  => Compton range >= 1.973e+11 m  => r* >= 6.578e+10 m = 0.440 AU
+WFH bound 1e-14 eV (lab Coulomb test) => range >= 1.973e+07 m => r* >= 6.578e+06 m
+
+==============================================================================
+A3. Flux spreading and dimension d   [derived]
+==============================================================================
+d=2: sphere area S_(d-1)(r) = 2*pi r^1; Gauss => E = Q/(Omega r^1); exponent -(d-1) = -1
+d=3: sphere area S_(d-1)(r) = 4*pi r^2; Gauss => E = Q/(Omega r^2); exponent -(d-1) = -2
+d=4: sphere area S_(d-1)(r) = 2*pi**2 r^3; Gauss => E = Q/(Omega r^3); exponent -(d-1) = -3
+d=5: sphere area S_(d-1)(r) = 8*pi**2/3 r^4; Gauss => E = Q/(Omega r^4); exponent -(d-1) = -4
+Photon mass term breaks flux conservation: d*F = J  ->  d*F + m^2 *A = J  (Proca): Yukawa e^{-mr}/r, flux not conserved.
+
+==============================================================================
+A4. Identities from F=dA: div B=0, Faraday, charge continuity, Lorentz force   [derived, sympy]
+==============================================================================
+div B                      = 0
+curl E + dB/dt             = Matrix([[0, 0, 0]])
+d rho/dt + div J           = 0    (charge conservation = d^2 = 0 applied to d*F = J)
+Euler-Lagrange of L = m v^2/2 + q v.A - q phi, minus [m a - q(E + v x B)]  = [0, 0, 0]   (0 0 0 => Lorentz force follows from minimal coupling)
+
+==============================================================================
+A5. SI-2019: mu0, eps0 measured via alpha   [datasheet CODATA 2022; alpha reported as a check, not used]
+==============================================================================
+mu0 pre-2019 (exact by definition) = 1.25663706143592e-06 H/m;  CODATA 2022 mu0 = 1.25663706127e-06;  mu0/(4pi e-7) - 1 = -1.320e-10  (CODATA quotes 0.99999999987(16))
+eps0 = 1/(mu0 c^2) = 8.8541878188e-12 (CODATA 8.8541878188e-12);  Z0 = mu0 c = 376.730313 ohm;  R_K = h/e^2 = 25812.80746 ohm
+alpha implied by measured mu0: Z0/(2 R_K) = 7.2973525643e-03; 1/alpha = 137.035999; ppm vs comparison target = -0.000  (mu0 IS the measured alpha, in SI)
+Dimensionless content of (6): Z0/R_K = 2 alpha. Only one dimensionless number; c, hbar, e are unit conventions in SI-2019.
+
+==============================================================================
+A6. Canon lambda = alpha/(4 pi) sqrt(m_e/M_Pl): inverted for alpha  [derived]
+==============================================================================
+sqrt(m_e/M_Pl) = 6.469515e-12
+  lambda = 1.0000e-03  ->  alpha = 4 pi lambda / sqrt(m_e/M_Pl) = 1.942398e+09   1/alpha = 5.148277e-10   ratio to measured alpha = 2.6618e+11
+  lambda = 3.7569e-15  ->  alpha = 4 pi lambda / sqrt(m_e/M_Pl) = 7.297393e-03   1/alpha = 1.370352e+02   ratio to measured alpha = 1.0000e+00
+  With lambda=0.001 [assumed] the chain returns alpha ~ 1.9e9 (absurd). The 3.757e-15 value reproduces alpha only because alpha was the input (circular).
+
+==============================================================================
+A7. Where could an integer 137 live?   [derived leading-log; datasheet 1/alpha(M_Z)]
+==============================================================================
+137 vs comparison target: deviation = -262.7 ppm ; 1/137 vs alpha: +262.8 ppm
+Leading-log, electron loop only: 1/alpha(mu) = 1/alpha(0) - (2/3pi) ln(mu/m_e).  1/alpha(mu)=137 at mu = m_e*exp(0.16964) = 1.1849 m_e = 0.6055 MeV  (needs m_e: a measured mass)
+1/alpha(M_Z) ~ 127.95 [datasheet, PDG, from memory]; 137.036 - 127.95 = 9.09;  integer 137 is 9.05 above it (7.07 %)
+=> an integer 137 can be true at most at ONE scale (~1.18 m_e, electron-only LL), and a scale needs a mass or length: not in the primitives.
+
+==============================================================================
+A8. Two Rocks merge E(A,B) = (A u B, empty)   [derived, enumeration]
+==============================================================================
+  |S|=1: preimages of (S, empty) under E: all pairs = 3 (=3^1=3); disjoint pairs = 2 (=2^1=2)
+  |S|=2: preimages of (S, empty) under E: all pairs = 9 (=3^2=9); disjoint pairs = 4 (=2^2=4)
+  |S|=3: preimages of (S, empty) under E: all pairs = 27 (=3^3=27); disjoint pairs = 8 (=2^3=8)
+  |S|=4: preimages of (S, empty) under E: all pairs = 81 (=3^4=81); disjoint pairs = 16 (=2^4=16)
+  counterexample: A={1, 2, 3}, B={3, 4}: |A u B| = 4 but |A|+|B| = 5  -> count 'conservation' needs A, B disjoint (multisets).
+  E is many-to-one: the 'inverse (separation)' of egt-core-reduction.md:76-78 is not a function without extra data (a partition).
+
+==============================================================================
+A10. verification-matrix.md:58 N = m_P/m_e   [derived, datasheet masses]
+==============================================================================
+m_Planck/m_e = 2.3892e+22  (matrix quotes 2.389e22)
+
+==============================================================================
+A9. Can a sum of C(r)-kernels approximate 1/r^2?   [kernel derived; weights FITTED (free)]
+==============================================================================
+Exact route: int_0^oo mu*exp(-mu r) dmu = 1/r^2: a CONTINUOUS spectrum of ranges, density ~ mu, is needed (derived).
+Geometric ladders s_i = ratio^i covering r in [1,1e12] (units arbitrary):
+  ratio     1.5: rungs= 74  max |log10 fit/(1/r^2)| =   0.015 dex   median =  0.0000 dex   nonzero weights = 71
+  ratio     2.0: rungs= 45  max |log10 fit/(1/r^2)| =   0.019 dex   median =  0.0001 dex   nonzero weights = 43
+  ratio     4.0: rungs= 24  max |log10 fit/(1/r^2)| =   0.049 dex   median =  0.0273 dex   nonzero weights = 21
+  ratio    10.0: rungs= 16  max |log10 fit/(1/r^2)| =   0.386 dex   median =  0.1239 dex   nonzero weights = 13
+  ratio   100.0: rungs= 10  max |log10 fit/(1/r^2)| =   2.146 dex   median =  0.6087 dex   nonzero weights = 7
+  ratio   402.3: rungs=  8  max |log10 fit/(1/r^2)| =   3.305 dex   median =  0.9729 dex   nonzero weights = 6
+Canon nine-scale ladder (derive_gravity_from_Cr.py TEST 4 r* list) on r in [1e-15, 4.4e26] m: max dev = 19.518 dex, median = 3.596 dex, nonzero weights = 9
+A_EGT=402.3-spaced ladder with 19 rungs over the same span: max dev = 3.305 dex, median = 1.082 dex
+Reading: with free non-negative weights a dense ladder CAN mimic 1/r^2; at the ratios the canon uses (>=1e2) it cannot (errors of 2-3+ dex). The weights are extra freedom, so this is an existence statement, not a derivation.
