@@ -55,6 +55,7 @@ Stateless: cache is a 30s discovery snapshot, nothing persistent, no warehouse.
 
     python cr_coupled_tunnel.py [port]     # default :8096
 """
+import os
 import asyncio, json, time, math, urllib.request, urllib.parse, itertools
 import concurrent.futures as cf
 
@@ -147,7 +148,7 @@ def _resolve_node_url_sync(node_name):
     try:
         import redis  # optional - only for self-registered nodes
         rc = redis.Redis(host='100.86.79.99', port=6379,
-                         password='Xa5KML-5Ze4GB-79ahx5',
+                         password=os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW"),
                          decode_responses=True, socket_timeout=5)
         for k in rc.scan_iter(match='cadence:tworocks:node-url:*'):
             v = rc.get(k)
