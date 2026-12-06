@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import os
 import sys as _sys
 try: _sys.stdout.reconfigure(encoding="utf-8")
 except Exception: pass
@@ -16,7 +17,7 @@ import time, json, subprocess
 import numpy as np
 import redis
 
-R = redis.Redis(host="100.86.79.99", port=6379, password="Xa5KML-5Ze4GB-79ahx5",
+R = redis.Redis(host="100.86.79.99", port=6379, password=os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW"),
                 decode_responses=True, socket_timeout=10)
 
 LO, HI = 2.0, 2.5

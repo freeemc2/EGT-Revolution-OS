@@ -15,13 +15,14 @@ the API drops the node automatically. Before each write it health-checks the nod
     python cr_node_register.py --url http://100.x.y.z:8091 --r 3 --node phone
     python cr_node_register.py --once             # register one time and exit
 """
+import os
 import argparse, hashlib, json, socket, subprocess, time
 import urllib.request
 import redis
 
 REDIS_HOST = '100.86.79.99'
 REDIS_PORT = 6379
-REDIS_PW   = 'Xa5KML-5Ze4GB-79ahx5'
+REDIS_PW   = os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW")
 TTL = 90
 
 

@@ -24,7 +24,7 @@ import redis
 TARGET_DEG = 314.2969        # N=415 canonical park: k=(415-96)/32=9.96875, phi=90+22.5k (Brian direct 2026-08-29)
 HERE = pathlib.Path(__file__).parent
 REDIS_HOST = os.environ.get("CR_REDIS_HOST", "100.86.79.99")
-REDIS_PW   = os.environ.get("CR_REDIS_PW", "Xa5KML-5Ze4GB-79ahx5")
+REDIS_PW   = os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW")
 
 def rconn():
     return redis.Redis(host=REDIS_HOST, port=6379, password=REDIS_PW,

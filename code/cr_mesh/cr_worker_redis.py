@@ -25,7 +25,7 @@ import redis
 
 REDIS_HOST = os.environ.get("CR_REDIS_HOST", "100.86.79.99")
 REDIS_PORT = int(os.environ.get("CR_REDIS_PORT", "6379"))
-REDIS_PW   = os.environ.get("CR_REDIS_PW", "Xa5KML-5Ze4GB-79ahx5")
+REDIS_PW   = os.environ.get("CR_REDIS_PW") or os.environ.get("CADENCE_REDIS_PW")
 HWID = os.environ.get("CR_HWID", f"{socket.gethostname()}-{uuid.getnode():012x}")
 HB_TTL = 30
 
