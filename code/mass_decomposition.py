@@ -69,3 +69,50 @@ print("""  Before: I treated coupling ~ g(Z*alpha) on the FULL atomic mass.
     (2) quark/gluon momentum fraction (~50%) with EMC A-dependence
     (3) the trace-anomaly / gluon-condensate fraction
   and ideally the NUMBER it produced last time, so I reconstruct it exactly.""")
+
+
+# =====================================================================
+# PART 2 — spherical completion (2026-12-08)
+# =====================================================================
+# Everything above is the flat-era snapshot, preserved byte-for-byte; its
+# stdout prints first and unchanged. This block only appends output.
+# Kernel [supplied]: C(rho) = lam(1+2rho)e^(-rho/3)e^(i pi rho/2), lam = 0.001
+#   (lam status open: an internal 2026-12-08 record lists it as unratified).
+# Labels: [derived] computed here; [supplied] given input; [asserted] stated
+# without derivation.
+# =====================================================================
+
+def _part2_mass_decomposition():
+    import math
+    print()
+    print("=" * 70)
+    print("PART 2 — SPHERICAL COMPLETION (2026-12-08)")
+    print("=" * 70)
+    print("  This script evaluates no C(rho) kernel and no phase: every number above")
+    print("  (nucleon budget, Z/A, BE/A, BE mass fraction) is phase-free, so nothing")
+    print("  moves under pi*rho/2.  [derived: no kernel term in the file]")
+    print("  The 'g(rho)' and 'g(Z*alpha)' couplings in the text are named, not")
+    print("  computed; alpha is not used as a derived quantity here.  [derived]")
+    # eject test: MeV as the energy unit of m_nucleon and BE/A
+    MeV_J = 1.602176634e-13
+    rows = []
+    for name, (Z, A, bea) in atoms.items():
+        base = bea / m_nucleon
+        t1 = bea / 1.0                                   # m_nucleon -> 1 MeV, BE/A in MeV
+        t2 = (bea / m_nucleon) * 1.0                     # energy unit = m_nucleon: m' = 1
+        t2j = (bea * MeV_J) / (m_nucleon * MeV_J)        # same ratio in joules
+        rows.append((name, base, t1, t2, t2j, Z / A))
+    same = all(abs(r[3] - r[1]) <= 1e-12 and abs(r[4] - r[1]) <= 1e-12 * r[1] + 1e-15 for r in rows)
+    changed_t1 = any(abs(r[2] - r[1]) > 1e-12 for r in rows if r[1] > 0)
+    print("\n  EJECT-OR-FOUNDATIONAL TEST  [derived]")
+    print(f"    EJECT|MeV energy unit (m_nucleon)|BE mass fraction|T1 "
+          f"{'CHANGED' if changed_t1 else 'unchanged'}|T2 {'unchanged' if same else 'CHANGED'}|"
+          f"{'ejected (chosen reference)' if same else 'foundational'}|"
+          f"Hg-199 base {rows[-1][1]:.5f}; T1 {rows[-1][2]:.3f}; T2 (m_nucleon unit) {rows[-1][3]:.5f}; "
+          f"T2 (joules) {rows[-1][4]:.5f}")
+    print("    EJECT|Z/A|charge fraction|T1 n/a|T2 n/a|no constant inside (pure count ratio)|"
+          "Z/A uses no unit or constant; nothing to eject")
+
+
+if __name__ == "__main__":
+    _part2_mass_decomposition()
