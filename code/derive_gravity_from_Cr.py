@@ -546,3 +546,160 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# =====================================================================
+# =====================================================================
+# PART 2 — spherical completion (2026-12-08)
+# =====================================================================
+# Everything above this block is the flat-kernel snapshot, preserved
+# byte-for-byte; its stdout prints first and unchanged. This block runs
+# after main() and only appends output.
+#
+# Kernel [supplied]: C(rho) = lam (1+2rho) e^(-rho/3) e^(i pi rho/2), lam = 0.001
+#   lam status open: an internal 2026-12-08 record lists it as unratified.
+#   Phase law pi*rho/2 [supplied] replaces the retired flat pi*rho/4.
+#   r_opt = 2.5 is a fixed input, not derived; r* = 8 kpc is a chosen input
+#   of TEST 2.
+# Labels: [derived] computed here; [supplied] given input; [asserted] stated
+# without derivation.
+# =====================================================================
+
+LAM_P2 = 0.001
+K_FLAT = np.pi / 4
+K_SPH = np.pi / 2
+
+
+def C_p2(rho, k=K_SPH, lam=LAM_P2):
+    rho = np.asarray(rho, dtype=float)
+    return lam * (1 + 2*rho) * np.exp(-rho/3) * np.exp(1j * k * rho)
+
+
+def _same(a, b, tol=1e-9):
+    a, b = np.atleast_1d(a).astype(float), np.atleast_1d(b).astype(float)
+    return bool(np.all(np.abs(a - b) <= tol * np.maximum(np.abs(b), 1e-300)))
+
+
+def p2_boost(r_star_kpc=8.0, lam=LAM_P2, G_=G):
+    """TEST 2 boost and v_Cr/v_Newton with the spherical kernel (|C|^2 only)."""
+    radii = np.array([1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50], float)
+    rho = radii / r_star_kpc
+    boost = np.abs(C_p2(rho, lam=lam))**2 / np.abs(C_p2(1.0, lam=lam))**2
+    M = 1.0  # any enclosed mass: G and M cancel in v_Cr/v_N = sqrt(boost)
+    v_ratio = np.sqrt(G_ * boost * M) / np.sqrt(G_ * M)
+    return boost, v_ratio
+
+
+def p2_many_body(k):
+    """Reproduce the TEST 5 point set (seed 42) and return incoherent and
+    coherent C sums at the TEST 5 distances (lam = 1 for comparability)."""
+    N, R = 500, 10.0
+    np.random.seed(42)
+    u = np.random.uniform(0, 1, N)
+    rp = R * u**(1/3)
+    th = np.arccos(2 * np.random.uniform(0, 1, N) - 1)
+    ph = np.random.uniform(0, 2*np.pi, N)
+    x, y, z = rp*np.sin(th)*np.cos(ph), rp*np.sin(th)*np.sin(ph), rp*np.cos(th)
+    out = []
+    for r_test in [0.5, 1, 2, 3, 5, 8, 12, 15, 20, 25, 30, 40, 50, 80, 100]:
+        d = np.maximum(np.sqrt(x**2 + y**2 + (z - r_test)**2), 0.01)
+        Cd = C_p2(d, k=k, lam=1.0)
+        out.append((r_test, np.sum(np.abs(Cd)**2), abs(np.sum(Cd))**2))
+    return out
+
+
+def part2_spherical_completion():
+    print()
+    print("=" * 78)
+    print("PART 2 — SPHERICAL COMPLETION (2026-12-08)")
+    print("=" * 78)
+    print("  Kernel [supplied]: C(rho) = lam(1+2rho)e^(-rho/3)e^(i*pi*rho/2), lam=0.001")
+    print("  lam status: open (an internal 2026-12-08 record lists it as unratified)")
+
+    print("\n  2.1 TESTS 1-5 USE ONLY |C|^2 -> recomputed with the spherical kernel  [derived]")
+    rho = np.linspace(0.01, 15, 1000)
+    flat_sq = Cr_mag_sq(rho)
+    sph_sq = np.abs(C_p2(rho))**2 / LAM_P2**2
+    print(f"    max relative change of |C|^2 on rho in [0.01, 15] (lam^2 divided out):"
+          f" {np.max(np.abs(flat_sq - sph_sq) / flat_sq):.1e}")
+    F = np.gradient(np.abs(C_p2(rho))**2, rho)
+    print(f"    TEST 1 force zero: rho = {rho[np.argmin(np.abs(F))]:.3f} (snapshot 2.5) -> unchanged")
+    b, vr = p2_boost()
+    print(f"    TEST 2 boost at 20 kpc: {b[10]:.3f}; v_Cr/v_N = {vr[10]:.3f} -> unchanged")
+    mb_f, mb_s = p2_many_body(K_FLAT), p2_many_body(K_SPH)
+    print(f"    TEST 5 V_Cr (incoherent sum, lam=1) at r=0.5: flat {mb_f[0][1]:.2f}, "
+          f"spherical {mb_s[0][1]:.2f} -> unchanged")
+    print("    -> no number printed by TESTS 1-5 can move under the phase law.")
+
+    print("\n  2.2 PHASE-DEPENDENT ADDITION: COHERENT MANY-BODY SUM |sum C|^2 vs sum |C|^2")
+    print("      (same 500-point TEST 5 set, seed 42, lam = 1)  [derived]")
+    print(f"  {'r/r*':>6s} {'sum|C|^2':>10s} {'|sumC|^2 flat':>14s} {'|sumC|^2 sph':>13s}"
+          f" {'coh/inc f':>10s} {'coh/inc s':>10s}")
+    for (r_t, inc, cf), (_, _, cs) in zip(mb_f, mb_s):
+        print(f"  {r_t:6.1f} {inc:10.2f} {cf:14.2f} {cs:13.2f} {cf/inc:10.3f} {cs/inc:10.3f}")
+
+    a_f, a_s = 1/3 - 1j*K_FLAT, 1/3 - 1j*K_SPH
+    coh = lambda a: abs(1/a + 2/a**2) / 21.0
+    print(f"\n  2.3 SINGLE-SOURCE COHERENCE |int C| / int |C|: flat {coh(a_f):.6f} -> "
+          f"spherical {coh(a_s):.6f}  [derived]")
+
+    print("\n  2.4 SNAPSHOT CLAIMS THAT DEPEND ON THE PHASE RATE")
+    print("    Claim 2 'pi/4 = Parker spiral geometry ... DERIVED': the working rate is now")
+    print("      pi/2 [supplied]; no Parker-spiral derivation of pi/2 exists in this file,")
+    print("      so claim 2's status becomes open.  [derived: rate mismatch]")
+    print(f"    Observer at rho = 1.04: phase flat {K_FLAT*1.04/np.pi:.3f} pi ({np.degrees(K_FLAT*1.04):.1f} deg)"
+          f" -> spherical {K_SPH*1.04/np.pi:.3f} pi ({np.degrees(K_SPH*1.04):.1f} deg)  [derived]")
+    print("      Under pi*rho/2 the observer sits 3.6 deg past the quarter turn (rho = 1).")
+    print("    Path (c) 'coherent inside r*, decoherent outside': the Re C = 0 crossing")
+    print("      (first sign change of Re C) moves from rho = 2 (flat) to rho = 1")
+    print("      (spherical), i.e. onto r* itself.  [derived]")
+    print("    The G = H0^2 r*^3 / M check and the A_EGT = 402 line contain no kernel")
+    print("      phase; they do not move. A_EGT is not re-derived here.  [derived]")
+
+    part2_eject_test()
+
+
+def part2_eject_test():
+    print("\n  2.5 EJECT-OR-FOUNDATIONAL TEST (rule sealed before files were read)")
+    print("    T1 = constant set to 1 with other inputs left in SI (naive)")
+    print("    T2 = constant set to 1 by a consistent change of units / map")
+    rows = []
+    b0, v0 = p2_boost()
+    b1, v1 = p2_boost(G_=1.0)
+    rows.append(("G", "v_Cr/v_Newton (TEST 2)", _same(v1, v0), _same(v1, v0),
+                 "ejected (chosen reference)" if _same(v1, v0) else "foundational",
+                 "G cancels in v_Cr/v_N = sqrt(boost); identical with G=1"))
+    bl, vl = p2_boost(lam=1.0)
+    rows.append(("lam", "boost abs C(rho)^2 / abs C(1)^2", _same(bl, b0), _same(bl, b0),
+                 "ejected (chosen reference)" if _same(bl, b0) else "foundational",
+                 "lam^2 cancels in the boost; identical with lam=1"))
+    alt = {rs: p2_boost(r_star_kpc=rs)[0][10] for rs in (1.0, 4.0, 16.0)}
+    rows.append(("r* = 8 kpc (rho unit)", "boost at 20 kpc", None, False, "foundational",
+                 f"r*=8: {b0[10]:.3f}; " + "; ".join(f"r*={k}: {v:.3f}" for k, v in alt.items())))
+    # G = H0^2 r*^3 / M check: G_meas / G_pred (dimensionless)
+    H0, rs, Ms = 2.18e-18, 1.56e11, 1.99e30
+    base = G / (H0**2 * rs**3 / Ms)
+    t1 = G / (1.0**2 * rs**3 / Ms)
+    tau = 1/H0                                        # time unit = Hubble time
+    t2 = (G*tau**2) / ((H0*tau)**2 * rs**3 / Ms)
+    rows.append(("H0", "G_meas/(H0^2 r*^3/M)", _same(t1, base), _same(t2, base),
+                 "ejected (chosen reference)" if _same(t2, base) else "foundational",
+                 f"base {base:.3e}; T1 {t1:.3e}; T2 {t2:.3e}"))
+    mf = p2_many_body(K_FLAT)
+    ms = p2_many_body(K_SPH)
+    rows.append(("phase rate pi/2", "coherent/incoherent at r=0.5", _same(ms[0][2], mf[0][2]), None,
+                 "foundational" if not _same(ms[0][2], mf[0][2]) else "ejected (chosen reference)",
+                 f"pi/2: {ms[0][2]/ms[0][1]:.3f}; pi/4: {mf[0][2]/mf[0][1]:.3f}"))
+    for name, out, t1ok, t2ok, verdict, ev in rows:
+        f = lambda v: "n/a" if v is None else ("unchanged" if v else "CHANGED")
+        print(f"    EJECT|{name}|{out}|T1 {f(t1ok)}|T2 {f(t2ok)}|{verdict}|{ev}")
+    print("    [derived] for every row above.")
+    print("    Reading the r* row: the TEST 2 boost table needs the chosen r* = 8 kpc;")
+    print("    the scale choice is load-bearing, so that table is unit-referenced.")
+    print("    Reading the H0 row: the ~7.36e21 gap (snapshot prose: 7.35e21) is a")
+    print("    dimensionless number that")
+    print("    survives any consistent unit change; the wall is not a unit artifact.")
+
+
+if __name__ == "__main__":
+    part2_spherical_completion()
