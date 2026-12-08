@@ -4,7 +4,7 @@
 Axion Resonance Labs
 lightning-equalization
 2026-12-08
-Revision: spherical rebuild of the 2026-11-03 flat-frame version (phase pi*rho/4 retired (flat-frame); spherical phase pi*rho/2). Sections 1-3 and 5 unchanged from 2026-11-03.
+Revision: spherical rebuild of the 2026-11-03 flat-frame version (phase pi*rho/4 retired (flat-frame); spherical phase pi*rho/2). Sections 1-3 and 5 unchanged from 2026-11-03. 2026-12-08 regate: attribution neutralized; §3.2 α loop-count line retired.
 
 ## Abstract
 
@@ -36,7 +36,7 @@ No G. No GR. No solar mass. No kilogram.
 Kepler's third law in ratio form: (T1/T2)^2 = (a1/a2)^3. No G. Earth's year = 365.25 days (atomic definition). Mars sidereal year = 686.98 days. Ratio = 1.88. Cube root of ratio squared = 1.52 — Mars at 1.52 AU, matching radar ranging. Period ratio plus parallax angle gives length ratio from geometry alone.
 
 ### 3.2 Fine-structure constant
-Measured from hydrogen line frequency ratios. Rydberg constant over c gives alpha^2/(hbar*c). Quantum Hall route: h/e^2 = alpha * mu_0 * c. Both are ratio measurements. Alpha = 1/137.036 — a pure number from counting.
+Measured from hydrogen line frequency ratios. Rydberg constant over c gives alpha^2/(hbar*c). Quantum Hall route: h/e^2 = alpha * mu_0 * c. Both are ratio measurements. Spherical frame: the fine-structure constant is a lens fraction read at a specific shell depth, not a counted loop sum; 137 as a loop-sum count is retired (flat-frame artifact).   [asserted] — no derivation from the spherical kernel exists in the repo yet.
 
 ### 3.3 Speed of light
 Defined as 299,792,458 m/s; the meter is defined as the distance light travels in 1/299,792,458 s. Circular by construction. The raw observable underneath is the cesium hyperfine tick: 9,192,631,770 counts per second. Time is a count. Length is count times a defined conversion.
@@ -75,9 +75,9 @@ m_Planck is defined as sqrt(hbar*c/G). Any formula using m_Planck to compute G i
 
 1. Kernel evaluation against each raw-base observable in full numerical detail.
 2. Whether the EGT framework can derive any of the five raw inputs from first principles rather than accepting them as measured.
-3. Lambda status: the spherical form above carries lambda = 0.001 [supplied] (t71u). A 2026-12-08 memory note records Brian disowning lambda = 0.001 as unknown to him. Both are recorded; Brian rules.
+3. Lambda status: lambda = 0.001 carried as [supplied]; an internal 2026-12-08 record lists it as unratified; open.
 4. r_opt = 2.5 is a fixed input, not derived.   [asserted]
-5. A_EGT definition: the paper states A_EGT = 8 "from the phase step pi/4 alone" without a written formula. Whether A_EGT = 2*pi/(phase step) (giving 4 under pi/2) or A_EGT proportional to the phase step (giving 16) is not settled by the text. Brian's 16 is [supplied]; the 2*pi/(phase step) reading gives 4 [derived, given the reading; the reading itself is asserted].
+5. A_EGT definition: the paper states A_EGT = 8 "from the phase step pi/4 alone" without a written formula. Whether A_EGT = 2*pi/(phase step) (giving 4 under pi/2) or A_EGT proportional to the phase step (giving 16) is not settled by the text. 16 is [supplied]; the 2*pi/(phase step) reading gives 4 [derived, given the reading; the reading itself is asserted].
 6. Count/geometry bridge: Sections 1-3 and 5 are count-based and unchanged. No bridge from the raw-base counts (Sections 2-3) to the kernel coordinate rho, or from the kernel to A_EGT, is stated in this paper.   [asserted]
 7. Printed-value convention: the 2026-11-03 C(1) = 4.62 and C(2.5) = 6.80 are the squared magnitude kernel without lambda; the lambda-weighted magnitudes are 2.14959e-3 and 2.60759e-3. Which convention the paper intends is not stated.   [derived]
 
