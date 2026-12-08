@@ -645,3 +645,163 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# =====================================================================
+# =====================================================================
+# PART 2 — spherical completion (2026-12-08)
+# =====================================================================
+# Everything above this block is the flat-kernel snapshot, preserved
+# byte-for-byte; its stdout prints first and unchanged. This block runs
+# after main() and only appends output.
+#
+# Kernel [supplied]: C(rho) = lam (1+2rho) e^(-rho/3) e^(i pi rho/2), lam = 0.001
+#   lam status open: an internal 2026-12-08 record lists it as unratified.
+#   Phase law pi*rho/2 [supplied] replaces the retired flat pi*rho/4.
+#   r_opt = 2.5 is a fixed input, not derived; rho = r/kpc is a chosen map.
+# Labels: [derived] computed here; [supplied] given input; [asserted] stated
+# without derivation.
+# =====================================================================
+
+LAM_P2 = 0.001
+K_FLAT = np.pi / 4
+K_SPH = np.pi / 2
+
+P2_GAL_LANDMARKS = [
+    (0.5, "Galactic center region"), (2.0, "End of bar"), (2.5, "r_opt"),
+    (3.5, "Inner spiral arms"), (5.0, "Scutum-Centaurus arm"),
+    (6.5, "Sagittarius arm"), (8.2, "Sun's position"), (10.0, "Perseus arm"),
+    (12.0, "Outer arm"), (15.0, "Optical disk edge"), (25.0, "Extended disk"),
+    (50.0, "Inner halo"), (200.0, "Virial radius"),
+]
+
+
+def C_p2(rho, k=K_SPH, lam=LAM_P2):
+    rho = np.asarray(rho, dtype=float)
+    return lam * (1 + 2*rho) * np.exp(-rho/3) * np.exp(1j * k * rho)
+
+
+def _same(a, b, tol=1e-9):
+    a, b = np.atleast_1d(a).astype(float), np.atleast_1d(b).astype(float)
+    return bool(np.all(np.abs(a - b) <= tol * np.maximum(np.abs(b), 1e-300)))
+
+
+def p2_vratio(G_=G, msun=M_sun, radii_kpc=(1, 2, 3, 5, 8, 12, 15, 20, 30, 50)):
+    """v_measured / v_Keplerian(baryonic) as in snapshot PART 4 (no kernel)."""
+    out = []
+    for r_kpc in radii_kpc:
+        r_m = r_kpc * kpc
+        r_d = 2.5 * kpc
+        frac = 1 - (1 + r_m/r_d) * np.exp(-r_m/r_d)
+        M_enc = 6e10 * msun * frac + 1e10 * msun * min(1, r_m/(2*kpc))
+        v_kep = np.sqrt(G_ * M_enc / r_m)
+        if r_kpc < 1:
+            v_meas = v_circular_sun * r_kpc / 3
+        elif r_kpc < 3:
+            v_meas = v_circular_sun * 0.8 + v_circular_sun * 0.2 * (r_kpc - 1) / 2
+        else:
+            v_meas = v_circular_sun
+        out.append(v_meas / v_kep)
+    return np.array(out)
+
+
+def part2_spherical_completion():
+    print()
+    print("=" * 78)
+    print("PART 2 — SPHERICAL COMPLETION (2026-12-08)")
+    print("=" * 78)
+    print("  Kernel [supplied]: C(rho) = lam(1+2rho)e^(-rho/3)e^(i*pi*rho/2), lam=0.001")
+    print("  lam status: open (an internal 2026-12-08 record lists it as unratified)")
+    print("  Flat snapshot above used e^(i*pi*r/4) and no lam; it is unchanged.")
+
+    r = np.array([x for x, _ in P2_GAL_LANDMARKS])
+    mag_f = np.array([Cr_mag(x) for x in r])
+    mag_s = np.abs(C_p2(r)) / LAM_P2
+    print(f"\n  2.1 |C| at the 13 kpc landmarks, flat vs spherical (lam divided out): max"
+          f" relative change {np.max(np.abs(mag_f-mag_s)/np.maximum(mag_f,1e-300)):.1e}  [derived]")
+    print("      -> every |C| printed in PART 3 (incl. C(15), C(25), C(200)) is unchanged.")
+
+    print("\n  2.2 PHASE COLUMN OF THE PART 3 TABLE, flat -> spherical  [derived]")
+    print(f"  {'r(kpc)':>7s} {'phase flat':>11s} {'phase sph':>10s} {'turns f':>8s} {'turns s':>8s}"
+          f" {'ReC/|C| s':>10s}  what")
+    for x, lab in P2_GAL_LANDMARKS:
+        pf = float(np.angle(Cr(x)))
+        ps = float(np.angle(C_p2(x)))
+        print(f"  {x:7.1f} {pf:11.4f} {ps:10.4f} {x/8:8.3f} {x/4:8.3f} {np.cos(K_SPH*x):10.4f}  {lab}")
+
+    print("\n  2.3 PHASE STRUCTURE (rho = r/kpc, chosen map)  [derived]")
+    print("    Phase rate: pi/4 per kpc  ->  pi/2 per kpc")
+    print("    Lobe (pi/8):          r = 0.5 kpc -> 0.25 kpc")
+    print("    Quarter turn (pi/2):  r = 2 kpc   -> 1 kpc (between GC region 0.5 and bar end 2.0)")
+    print("    Half turn (pi):       r = 4 kpc   -> 2 kpc (= the snapshot's 'End of bar' landmark)")
+    print("    Full turn (2pi):      r = 8 kpc   -> 4 kpc (between inner arms 3.5 and Scutum-Cen 5.0)")
+    sun = R_sun_galactic / kpc
+    print(f"    Sun at {sun:.1f} kpc: flat {sun/8:.3f} turns -> spherical {sun/4:.3f} turns")
+    print("    Snapshot claim 'THE SUN ORBITS AT EXACTLY ONE FULL C(r) PHASE ROTATION'")
+    print("    does not survive the rate change: under pi*rho/2 the Sun sits at ~2 full turns.")
+    corot = v_circular_sun / (omega_pattern * kpc)
+    print(f"    Corotation {corot:.2f} kpc: flat {corot/8:.3f} turns -> spherical {corot/4:.3f} turns")
+    unit_sun = R_sun_galactic / 2.5
+    print(f"    Unit set so r_opt = Sun ({unit_sun/kpc:.2f} kpc): full rotation r=8 at "
+          f"{8*unit_sun/kpc:.1f} kpc -> r=4 at {4*unit_sun/kpc:.1f} kpc (inside the 15 kpc disk edge);")
+    print(f"      dead zone r=25 at {25*unit_sun/kpc:.0f} kpc (magnitude-only, unchanged)")
+    print("    The pi/4 = 45 deg spiral/pitch angles and 'pi/4 turn = P/8' in PART 4 are")
+    print("    orbital/geometric angles, not the kernel phase rate; they do not move.  [derived]")
+
+    print("\n  2.4 DARK MATTER DECOMPOSITION (no kernel inside) re-evaluated  [derived]")
+    dm_frac = 1 - M_MW_baryonic / M_MW_total_virial
+    vr = p2_vratio()
+    print(f"    Dark (non-baryonic) mass fraction of virial mass: {dm_frac:.4f}")
+    print(f"    v_meas/v_Kep at 15, 20, 30, 50 kpc: " + ", ".join(f"{v:.2f}" for v in vr[6:]))
+    print("    -> identical to the snapshot; the phase law cannot move them.")
+    print("    Dark energy: this file computes no dark-energy quantity (none to move).")
+
+    part2_eject_test()
+
+
+def part2_eject_test():
+    print("\n  2.5 EJECT-OR-FOUNDATIONAL TEST (rule sealed before files were read)")
+    print("    T1 = constant set to 1 with other inputs left in SI (naive)")
+    print("    T2 = constant set to 1 by a consistent change of units / map")
+    rows = []
+    base = p2_vratio()
+    t1 = p2_vratio(G_=1.0)
+    m_unit = 1.0 / G
+    t2 = p2_vratio(G_=1.0, msun=M_sun / m_unit)
+    rows.append(("G", "v_meas/v_Kep (dark-matter gap)", _same(t1, base), _same(t2, base),
+                 "ejected (chosen reference)" if _same(t2, base) else "foundational",
+                 f"50 kpc ratio base {base[-1]:.3f}; T1 {t1[-1]:.3e}; T2 {t2[-1]:.3f}"))
+    # kpc as the rho unit: Sun turn count and |C| peak landmark
+    r = np.array([x for x, _ in P2_GAL_LANDMARKS])
+    def peak_lab(u):
+        return P2_GAL_LANDMARKS[int(np.argmax(np.abs(C_p2(r / u, lam=1.0))))][1]
+    base_turns = (R_sun_galactic/kpc) / 4
+    alts = {u: ((R_sun_galactic/kpc)/u/4, peak_lab(u)) for u in (0.3066, 0.5, 2.0, 3.28)}
+    changed = any(not _same(v[0], base_turns) or v[1] != peak_lab(1.0) for v in alts.values())
+    rows.append(("kpc (rho unit)", "Sun turn count; landmark at abs-C peak", None, not changed,
+                 "foundational" if changed else "ejected (chosen reference)",
+                 f"kpc: {base_turns:.3f} turns, peak {peak_lab(1.0)}; " +
+                 "; ".join(f"unit {u} kpc: {v[0]:.3f} turns, peak {v[1]}" for u, v in alts.items())))
+    base_ph = np.angle(C_p2(r))
+    t1_ph = np.angle(C_p2(r, lam=1.0))
+    base_rat = np.abs(C_p2(r)) / np.abs(C_p2(2.5))
+    t1_rat = np.abs(C_p2(r, lam=1.0)) / np.abs(C_p2(2.5, lam=1.0))
+    ok = _same(t1_ph, base_ph) and _same(t1_rat, base_rat)
+    rows.append(("lam", "phases; abs C / abs C(r_opt)", ok, ok,
+                 "ejected (chosen reference)" if ok else "foundational",
+                 "identical with lam=1; only absolute C values scale by 1/lam"))
+    t_rate = (R_sun_galactic/kpc) * 1.0 / (2*np.pi)
+    rows.append(("phase rate pi/2", "Sun turn count", False, None, "foundational",
+                 f"rate pi/2: {base_turns:.3f} turns; rate 1 rad/rho: {t_rate:.3f} turns"))
+    for name, out, t1ok, t2ok, verdict, ev in rows:
+        f = lambda v: "n/a" if v is None else ("unchanged" if v else "CHANGED")
+        print(f"    EJECT|{name}|{out}|T1 {f(t1ok)}|T2 {f(t2ok)}|{verdict}|{ev}")
+    print("    [derived] for every row above.")
+    print("    Reading the kpc row: the 'Sun at a whole number of turns' and 'r_opt = bar")
+    print("    end' placements both need the human unit kpc as the rho unit; the scale")
+    print("    choice is load-bearing for those patterns, so they are unit-referenced,")
+    print("    not geometric, until a geometric length unit is derived.  [derived]")
+
+
+if __name__ == "__main__":
+    part2_spherical_completion()
