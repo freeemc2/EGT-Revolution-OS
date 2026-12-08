@@ -703,3 +703,29 @@ def part2_eject_test():
 
 if __name__ == "__main__":
     part2_spherical_completion()
+
+
+# =====================================================================
+# RECORD CONFLICTS — spherical completion Part 2 (2026-12-08)
+# Source: box audit table egt_audit/cosmic_suite_spherical/out/record_conflicts.csv
+# Appended after the Part 2 block; everything above is byte-for-byte unchanged.
+# =====================================================================
+
+
+def part2_record_conflicts():
+    print()
+    print("=" * 78)
+    print("RECORD CONFLICTS — spherical completion Part 2 (2026-12-08)")
+    print("  Numbers that move when the phase rate changes from pi*rho/4 (flat) to")
+    print("  pi*rho/2 (spherical). flat -> spherical.  Source: record_conflicts.csv")
+    print("=" * 78)
+    print("  RC|phase at observer rho=1.04|0.260 pi (46.8 deg) -> 0.520 pi (93.6 deg)|[derived]  (3.6 deg past quarter turn)")
+    print("  RC|first Re C = 0 crossing|rho = 2 -> rho = 1|[derived]  (lands on r*)")
+    print("  RC|claim 2 'pi/4 = Parker spiral, DERIVED'|pi/4 derived -> rate now pi/2 [supplied]; claim open|[derived (rate mismatch)]")
+    print("  RC|coherent/incoherent many-body at r=0.5|10.102 -> 2.174|[derived]  (new Part 2 quantity)")
+    print("  RC|coherent/incoherent many-body at r=1|10.303 -> 0.159|[derived]  (new Part 2 quantity)")
+    print("  Quantities built only from |C| or |C|^2 do not move and are not listed.")
+
+
+if __name__ == "__main__":
+    part2_record_conflicts()

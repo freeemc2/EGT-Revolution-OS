@@ -929,3 +929,29 @@ def part2_eject_test():
 
 if __name__ == "__main__":
     part2_spherical_completion()
+
+
+# =====================================================================
+# RECORD CONFLICTS — spherical completion Part 2 (2026-12-08)
+# Source: box audit table egt_audit/cosmic_suite_spherical/out/record_conflicts.csv
+# Appended after the Part 2 block; everything above is byte-for-byte unchanged.
+# =====================================================================
+
+
+def part2_record_conflicts():
+    print()
+    print("=" * 78)
+    print("RECORD CONFLICTS — spherical completion Part 2 (2026-12-08)")
+    print("  Numbers that move when the phase rate changes from pi*rho/4 (flat) to")
+    print("  pi*rho/2 (spherical). flat -> spherical.  Source: record_conflicts.csv")
+    print("=" * 78)
+    print("  RC|PART 3 landmark 'full phase (2pi)'|r = 8 Mpc -> r = 4 Mpc|[derived]  (spherical phase at 8 Mpc = 4pi (two turns))")
+    print("  RC|quarter / half / lobe landmarks (rho)|2 / 4 / 0.5 -> 1 / 2 / 0.25|[derived]  (rho = angle / rate)")
+    print("  RC|phase at r_opt = 2.5|0.625 pi -> 1.250 pi|[derived]  (Re C/|C| -0.3827 -> -0.7071)")
+    print("  RC|turns at peculiar/Hubble transition (9.35 Mpc)|1.168 -> 2.337|[derived]")
+    print("  RC|coherence fraction |int C|/int|C||0.161048 -> 0.051946|[derived]  (new Part 2 quantity, not printed in flat)")
+    print("  Quantities built only from |C| or |C|^2 do not move and are not listed.")
+
+
+if __name__ == "__main__":
+    part2_record_conflicts()

@@ -805,3 +805,41 @@ def part2_eject_test():
 
 if __name__ == "__main__":
     part2_spherical_completion()
+
+
+# =====================================================================
+# RECORD CONFLICTS — spherical completion Part 2 (2026-12-08)
+# Source: box audit table egt_audit/cosmic_suite_spherical/out/record_conflicts.csv
+# Appended after the Part 2 block; everything above is byte-for-byte unchanged.
+# =====================================================================
+
+
+def part2_record_conflicts():
+    print()
+    print("=" * 78)
+    print("RECORD CONFLICTS — spherical completion Part 2 (2026-12-08)")
+    print("  Numbers that move when the phase rate changes from pi*rho/4 (flat) to")
+    print("  pi*rho/2 (spherical). flat -> spherical.  Source: record_conflicts.csv")
+    print("=" * 78)
+    print("  RC|PART 3 phase column (rad) r=0.5|0.3927 -> 0.7854|[derived]")
+    print("  RC|PART 3 phase column r=2.0|1.5708 -> 3.1416|[derived]")
+    print("  RC|PART 3 phase column r=2.5|1.9635 -> -2.3562|[derived]")
+    print("  RC|PART 3 phase column r=3.5|2.7489 -> -0.7854|[derived]")
+    print("  RC|PART 3 phase column r=5.0|-2.3562 -> 1.5708|[derived]")
+    print("  RC|PART 3 phase column r=6.5|-1.1781 -> -2.3562|[derived]")
+    print("  RC|PART 3 phase column r=8.2 (Sun)|0.1571 -> 0.3142|[derived]")
+    print("  RC|PART 3 phase column r=10|1.5708 -> 3.1416|[derived]")
+    print("  RC|PART 3 phase column r=12|3.1416 -> 0.0000|[derived]")
+    print("  RC|PART 3 phase column r=15|-0.7854 -> -1.5708|[derived]")
+    print("  RC|PART 3 phase column r=25|0.7854 -> 1.5708|[derived]")
+    print("  RC|PART 3 phase column r=50|1.5708 -> -3.1416|[derived]")
+    print("  RC|PART 3 phase column r=200|0.0000 -> 0.0000|[derived]  (does not move (wraps to 0 both ways))")
+    print("  RC|Quarter / half / full turn radii (kpc)|2 / 4 / 8 -> 1 / 2 / 4|[derived]")
+    print("  RC|Sun (8.2 kpc) turn count; 'exactly one full rotation'|1.025 -> 2.050|[derived]  (claim does not survive)")
+    print("  RC|Corotation (7.86 kpc) turn count|0.982 -> 1.964|[derived]")
+    print("  RC|full rotation with unit set so r_opt = Sun|26.2 kpc -> 13.1 kpc|[derived]  (now inside 15 kpc disk edge)")
+    print("  Quantities built only from |C| or |C|^2 do not move and are not listed.")
+
+
+if __name__ == "__main__":
+    part2_record_conflicts()
