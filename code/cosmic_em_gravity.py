@@ -677,3 +677,255 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# =====================================================================
+# =====================================================================
+# PART 2 — spherical completion (2026-12-08)
+# =====================================================================
+# Everything above this block is the flat-kernel snapshot, preserved
+# byte-for-byte; its stdout prints first and unchanged. This block runs
+# after main() and only appends output.
+#
+# Kernel [supplied]: C(rho) = lam (1+2rho) e^(-rho/3) e^(i pi rho/2), lam = 0.001
+#   lam status open: an internal 2026-12-08 record lists it as unratified.
+#   Phase law pi*rho/2 [supplied] replaces the retired flat pi*rho/4.
+#   r_opt = 2.5 is a fixed input (peak of (1+2rho)e^(-rho/3)), not derived.
+#   The 2.5 AU / kpc / Mpc pattern rests on chosen unit references.
+# Labels: [derived] = computed here from stated inputs; [supplied] = given
+# input; [asserted] = stated without derivation.
+# =====================================================================
+
+LAM_P2 = 0.001          # [supplied]; status open
+K_FLAT = np.pi / 4      # retired flat phase rate (per unit rho)
+K_SPH = np.pi / 2       # spherical phase rate (per unit rho) [supplied]
+
+
+def C_p2(rho, k=K_SPH, lam=LAM_P2, decay=1/3, slope=2.0):
+    """Kernel with explicit knobs so the eject test can remove each one."""
+    rho = np.asarray(rho, dtype=float)
+    return lam * (1 + slope*rho) * np.exp(-decay*rho) * np.exp(1j * k * rho)
+
+
+def wrap_pi(x):
+    return (x + np.pi) % (2*np.pi) - np.pi
+
+
+def coherence_fraction(k, decay=1/3, slope=2.0):
+    """|int_0^inf C drho| / int_0^inf |C| drho  (closed form; lam cancels).
+    int (1+s rho) e^(-a rho) = 1/a + s/a^2, with a = decay - i k."""
+    a = decay - 1j*k
+    coh = 1/a + slope/a**2
+    inc = 1/decay + slope/decay**2
+    return abs(coh) / inc
+
+
+def p2_ladder_ratios(G_=G, L_sun_=L_sun, M_sun_=M_sun, Gyr_=Gyr, kpc_=kpc,
+                     Mpc_=Mpc):
+    """Re-evaluate the flat E_em/E_grav scale ladder (no kernel inside)."""
+    M_MW_b = 6e10 * M_sun_
+    L_MW_ = 2.5e10 * L_sun_
+    R_disk = 15 * kpc_
+    M_LG = 5e12 * M_sun_
+    M_MW_ = 1.5e12 * M_sun_
+    L_LG = 5e10 * L_sun_
+    t_u = 13.8 * Gyr_
+    M_V = 1.2e15 * M_sun_
+    R_V = 2.2 * Mpc_
+    L_V = 1e13 * L_sun_
+    R_sun_m = 6.957e8 * (kpc_ / kpc)        # carries the length rescale
+    sun = (L_sun_ * 4.6*Gyr_) / (3*G_*M_sun_**2/(5*R_sun_m))
+    mw = (L_MW_ * 10*Gyr_) / (3*G_*M_MW_b**2/(5*R_disk))
+    lg = (L_LG * t_u) / (G_ * M_MW_ * (M_LG - M_MW_) / (780 * kpc_))
+    vg = (L_V * t_u) / (3 * G_ * M_V**2 / (5 * R_V))
+    return np.array([sun, mw, lg, vg])
+
+
+P2_LANDMARKS = [
+    (0.05,  "MW virial radius (200 kpc)"),
+    (0.78,  "Andromeda (M31)"),
+    (1.5,   "Local Group radius"),
+    (2.5,   "r_opt"),
+    (3.5,   "Maffei / IC 342 group"),
+    (5.0,   "Centaurus A group"),
+    (8.0,   "flat 'full phase (2pi)'"),
+    (10.0,  "Leo cluster"),
+    (16.5,  "Virgo cluster"),
+    (20.0,  "Fornax cluster"),
+    (25.0,  "dead zone"),
+    (50.0,  "typical void diameter"),
+    (75.0,  "Great Attractor"),
+    (100.0, "Shapley Supercluster"),
+]
+
+
+def p2_peak_label(unit_in_Mpc=1.0, decay=1/3, slope=2.0):
+    """Which flat landmark sits nearest the |C| peak when rho = r / unit."""
+    r_mpc = np.array([r for r, _ in P2_LANDMARKS])
+    rho = r_mpc / unit_in_Mpc
+    mag = np.abs(C_p2(rho, decay=decay, slope=slope, lam=1.0))
+    return P2_LANDMARKS[int(np.argmax(mag))][1], rho
+
+
+def part2_spherical_completion():
+    print()
+    print("=" * 78)
+    print("PART 2 — SPHERICAL COMPLETION (2026-12-08)")
+    print("=" * 78)
+    print("  Kernel [supplied]: C(rho) = lam(1+2rho)e^(-rho/3)e^(i*pi*rho/2), lam=0.001")
+    print("  lam status: open (an internal 2026-12-08 record lists it as unratified)")
+    print("  Flat snapshot above used e^(i*pi*r/4) and no lam; it is unchanged.")
+
+    # --- 2.1 magnitudes do not move
+    r = np.array([x for x, _ in P2_LANDMARKS])
+    mag_flat = np.array([Cr_mag(x) for x in r])
+    mag_sph_over_lam = np.abs(C_p2(r)) / LAM_P2
+    dmax = np.max(np.abs(mag_flat - mag_sph_over_lam) / mag_flat)
+    print(f"\n  2.1 |C| at the 14 Mpc landmarks: max relative change flat -> spherical "
+          f"(lam divided out) = {dmax:.1e}  [derived]")
+    print("      -> every |C(r)| printed in PART 3 is unchanged by the phase law.")
+    print("      With lam=0.001 the absolute values are 1000x the snapshot's lam-free"
+          " values (convention, not rate).  [derived]")
+
+    # --- 2.2 phase-dependent quantities at the landmarks
+    print("\n  2.2 PHASE-DEPENDENT QUANTITIES AT THE SAME LANDMARKS (rho = r/Mpc, chosen unit)")
+    print(f"  {'r(Mpc)':>7s} {'phi_flat':>9s} {'phi_sph':>9s} {'turns_f':>8s} {'turns_s':>8s}"
+          f" {'ReC/|C| f':>10s} {'ReC/|C| s':>10s}  what")
+    for x, lab in P2_LANDMARKS:
+        pf = wrap_pi(K_FLAT*x)
+        ps = wrap_pi(K_SPH*x)
+        print(f"  {x:7.2f} {pf:9.4f} {ps:9.4f} {x/8:8.3f} {x/4:8.3f}"
+              f" {np.cos(K_FLAT*x):10.4f} {np.cos(K_SPH*x):10.4f}  {lab}")
+    print("  (phi in rad wrapped to (-pi, pi]; turns = rho*k/(2pi))  [derived]")
+
+    # --- 2.3 landmark positions move
+    print("\n  2.3 PHASE LANDMARKS (rho, then Mpc under the chosen rho = r/Mpc map)  [derived]")
+    for name, ang in [("lobe (pi/8)", np.pi/8), ("quarter turn (pi/2)", np.pi/2),
+                      ("half turn (pi)", np.pi), ("full turn (2pi)", 2*np.pi)]:
+        print(f"    {name:22s} flat rho = {ang/K_FLAT:5.2f}  ->  spherical rho = {ang/K_SPH:5.2f}")
+    print("    Flat 'FULL PHASE (2pi) at r = 8 Mpc' -> spherical full turn at 4 Mpc,")
+    print("    between the snapshot's Maffei/IC 342 (3.5) and Centaurus A (5.0) landmarks.")
+    print("    At 8 Mpc the spherical phase is 4*pi (two full turns).")
+    print(f"    Phase at r_opt=2.5: flat {K_FLAT*2.5/np.pi:.3f} pi -> spherical "
+          f"{K_SPH*2.5/np.pi:.3f} pi; Re C/|C|: {np.cos(K_FLAT*2.5):.4f} -> {np.cos(K_SPH*2.5):.4f}")
+    print("    The 'r_opt = 2.5 Mpc = LG edge' row is magnitude-only: unchanged.")
+
+    # --- 2.4 coherent (interference) sum
+    cf, cs = coherence_fraction(K_FLAT), coherence_fraction(K_SPH)
+    print("\n  2.4 COHERENCE FRACTION |int C drho| / int |C| drho (closed form, lam cancels)")
+    print(f"    flat pi/4: {cf:.6f}   spherical pi/2: {cs:.6f}  [derived]")
+
+    # --- 2.5 EM vs gravity: no kernel, re-evaluated
+    lad = p2_ladder_ratios()
+    print("\n  2.5 E_em / E_grav LADDER (no C(r) inside) re-evaluated:  [derived]")
+    print(f"    Sun {lad[0]:.1f}   MW {lad[1]:.1f}   LG {lad[2]:.1f}   Virgo {lad[3]:.4f}"
+          "   -> identical to PART 2 above; the phase law cannot move them.")
+    print("    Note: snapshot PART 7 prose says 'Virgo: 0.04x'; its own PART 2 computes"
+          f" {lad[3]:.4f}. Pre-existing, not a phase-law effect.  [derived]")
+    rt = v_bulk_Laniakea / H_0 / Mpc
+    print(f"    Peculiar/Hubble transition {rt:.1f} Mpc = rho {rt:.2f}: flat phase "
+          f"{rt/8:.3f} turns -> spherical {rt/4:.3f} turns  [derived]")
+
+    # --- 2.6 eject-or-foundational test
+    part2_eject_test()
+
+
+def _same(a, b, tol=1e-9):
+    a, b = np.atleast_1d(a).astype(float), np.atleast_1d(b).astype(float)
+    return bool(np.all(np.abs(a - b) <= tol * np.maximum(np.abs(b), 1e-300)))
+
+
+def part2_eject_test():
+    print("\n  2.6 EJECT-OR-FOUNDATIONAL TEST (rule sealed before files were read)")
+    print("    T1 = constant set to 1 with all other inputs left in SI (naive)")
+    print("    T2 = constant set to 1 by a consistent change of units / map")
+    print("    ejected (chosen reference): dimensionless outputs unchanged under T2")
+    print("    foundational: a dimensionless output changes or cannot be formed")
+    base_lad = p2_ladder_ratios()
+    rows = []
+
+    # G
+    t1 = p2_ladder_ratios(G_=1.0)
+    m_unit = 1.0 / G                                   # kg per new mass unit -> G'=1
+    t2 = p2_ladder_ratios(G_=1.0, M_sun_=M_sun/m_unit, L_sun_=L_sun/m_unit)
+    rows.append(("G", "E_em/E_grav ladder", _same(t1, base_lad), _same(t2, base_lad),
+                 "ejected (chosen reference)" if _same(t2, base_lad) else "foundational",
+                 f"T1 Sun ratio {t1[0]:.3e} vs {base_lad[0]:.1f}; T2 {t2[0]:.1f}"))
+
+    # c (CMB/baryon ratio; u = 4 sigma T^4 / c, rho c^2)
+    base_cb = (4*sigma_SB*T_CMB**4/c) / (Omega_baryon*(3*H_0**2/(8*np.pi*G))*c**2)
+    t1_cb = (4*sigma_SB*T_CMB**4/1.0) / (Omega_baryon*(3*H_0**2/(8*np.pi*G))*1.0)
+    s = c                                     # new time unit = 1/c s -> c'=1 (m per new unit)
+    # rescale every input by its time dimension: sigma [M T^-3 K^-4] -> sigma/s^3,
+    # G [L^3 M^-1 T^-2] -> G/s^2, H0 [T^-1] -> H0/s
+    t2_cb = (4*(sigma_SB/s**3)*T_CMB**4/1.0) / (Omega_baryon*(3*(H_0/s)**2/(8*np.pi*(G/s**2)))*1.0)
+    rows.append(("c", "CMB/baryon energy ratio", _same(t1_cb, base_cb), _same(t2_cb, base_cb),
+                 "ejected (chosen reference)" if _same(t2_cb, base_cb) else "foundational",
+                 f"base {base_cb:.4e}; T1 {t1_cb:.4e}; T2 {t2_cb:.4e}"))
+
+    # H0 (transition radius in kernel units, rho_tr = v_pec / H0 / Mpc)
+    base_tr = v_bulk_Laniakea / H_0 / Mpc
+    t1_tr = v_bulk_Laniakea / 1.0 / Mpc
+    s = 1.0 / H_0                              # new time unit = Hubble time -> H0'=1
+    t2_tr = (v_bulk_Laniakea * s) / 1.0 / Mpc
+    rows.append(("H0", "rho at peculiar/Hubble transition", _same(t1_tr, base_tr),
+                 _same(t2_tr, base_tr),
+                 "ejected (chosen reference)" if _same(t2_tr, base_tr) else "foundational",
+                 f"base {base_tr:.3f}; T1 {t1_tr:.3e}; T2 {t2_tr:.3f}"))
+
+    # Mpc as the rho unit (the 2.5-unit pattern)
+    base_lab, _ = p2_peak_label(1.0)
+    alt = {u: p2_peak_label(u)[0] for u in (0.3066, 0.5, 2.0, 3.0857e-22)}
+    # 0.3066 Mpc = 1 Mly ; 3.0857e-22 Mpc = 1 m (T2 is impossible here: rho needs a unit)
+    changed = any(v != base_lab for v in alt.values())
+    rows.append(("Mpc (rho unit)", "landmark nearest abs-C peak", None, not changed,
+                 "foundational" if changed else "ejected (chosen reference)",
+                 "peak landmark: Mpc->" + base_lab + "; " +
+                 "; ".join(f"unit {u} Mpc->{v}" for u, v in alt.items())))
+
+    # lam (ratios / phases / coherence)
+    r = np.array([x for x, _ in P2_LANDMARKS])
+    base_rat = np.abs(C_p2(r)) / np.abs(C_p2(2.5))
+    t1_rat = np.abs(C_p2(r, lam=1.0)) / np.abs(C_p2(2.5, lam=1.0))
+    base_ph = np.angle(C_p2(r))
+    t1_ph = np.angle(C_p2(r, lam=1.0))
+    ok = _same(t1_rat, base_rat) and _same(t1_ph, base_ph)
+    dead_abs = np.abs(C_p2(25.0))
+    rows.append(("lam", "abs C / abs C(r_opt), phases, coherence", ok, ok,
+                 "ejected (chosen reference)" if ok else "foundational",
+                 f"ratios+phases identical with lam=1; absolute C(25) = {dead_abs:.3e} (lam=0.001)"
+                 f" vs {np.abs(C_p2(25.0, lam=1.0)):.3e} (lam=1): any absolute threshold moves"))
+
+    # decay 1/3 and slope 2 (these fix r_opt = 2.5): output = exact peak rho
+    peak = lambda decay=1/3, slope=2.0: 1/decay - 1/slope   # d/drho (1+s rho)e^(-a rho) = 0
+    lab_d, _ = p2_peak_label(1.0, decay=1.0)
+    lab_s, _ = p2_peak_label(1.0, slope=1.0)
+    rows.append(("decay 1/3", "peak rho (r_opt)", _same(peak(decay=1.0), peak()), None,
+                 "foundational" if not _same(peak(decay=1.0), peak()) else "ejected (chosen reference)",
+                 f"decay=1 -> peak rho {peak(decay=1.0):.2f} (was 2.50); nearest landmark {lab_d}"))
+    rows.append(("slope 2", "peak rho (r_opt)", _same(peak(slope=1.0), peak()), None,
+                 "foundational" if not _same(peak(slope=1.0), peak()) else "ejected (chosen reference)",
+                 f"slope=1 -> peak rho {peak(slope=1.0):.2f} (was 2.50); nearest landmark {lab_s}"))
+
+    # phase rate pi/2 -> 1 rad per rho
+    cf1 = coherence_fraction(1.0)
+    rows.append(("phase rate pi/2", "coherence fraction, full-turn rho", False, None,
+                 "foundational",
+                 f"coherence {coherence_fraction(K_SPH):.6f} -> {cf1:.6f}; full turn rho 4 -> {2*np.pi:.3f}"))
+
+    for name, out, t1ok, t2ok, verdict, ev in rows:
+        f = lambda v: "n/a" if v is None else ("unchanged" if v else "CHANGED")
+        print(f"    EJECT|{name}|{out}|T1 {f(t1ok)}|T2 {f(t2ok)}|{verdict}|{ev}")
+    print("    [derived] for every row above; verdict wording per the sealed rule.")
+    print("    Reading the Mpc row: the 'r_opt = 2.5 Mpc = LG edge' match needs the")
+    print("    human unit Mpc as the rho unit; with any other unit the peak lands on a")
+    print("    different landmark. The scale choice is load-bearing for that pattern,")
+    print("    so the pattern is unit-referenced, not geometric, until a geometric")
+    print("    length unit is derived.  [derived]")
+    print("    Reading the lam row: lam cancels from every ratio, phase and coherence")
+    print("    value; it only sets absolute |C|, so absolute cut-offs such as a")
+    print("    'C < 0.1%' dead-zone label depend on it.  [derived]")
+
+
+if __name__ == "__main__":
+    part2_spherical_completion()
