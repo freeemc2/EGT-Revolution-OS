@@ -182,3 +182,38 @@ Reference [supplied: SI 2019, exact]: s = 9 192 631 770 cesium crossings; c = 0.
 - **R3** The P2.4 ejection verdicts for G, H₀, c, ħ agree with the strip: each is a chosen reference or a definition, and none survives as independent content [derived].
 - No number above the strip moves: Ω_m = 0.318310, G_pred/G_meas = 1.001021, κ = 2/π [derived].
 - α/137 is not used. The quadratic X² − 137X + 402 does not appear; if it is ever cited, it is circular, because it returns any target number as a root. λ = 0.001 [asserted] is not used.
+
+---
+
+## No-time strip, round 2 (t94u, 2026-12-09)
+
+Everything above this line is byte-for-byte the 61b7f1e text (SHA-256 `f64791d69c53e41bd0ec4b3ff8b248cf76bd82351c99dbd8ceae0f13a4f7e65f`). Rules sealed before any file read: box /workspace/egt_audit/no_time_strip/round2/SEALED_RULES.md, SHA-256 `a494e738798b336840d3640b76c26ce21a137e36d3422b0676c261eea87094fc`, 2026-12-09 06:00:21 EST. Governing protocol: `audit/no-time-rule-2026-12-09.md` (supersedes `protocol/no_time_rule_2026-12-09.md`). Numbers: box round2/compute_r2.py → compute_r2_out.txt, inputs as in `omega_and_G_check.py` [supplied]. This section is appended in two commits: part A (cosmology findings, NT2-d1…NT2-d4) and part B (c-two rebuild, NT2-d5…).
+
+Rule (t94u, verbatim, excerpt): "time is a chosen reference count, c is a ratio of two completion counts — then rebuild from counts only. No time factor, no c, no velocity dimension survives into any final expression."
+
+### Part A — cosmology findings
+
+#### NT2-d1 Per final expression
+| # | Expression (round 1) | Verdict | Rebuild / reason | Label |
+|---|---|---|---|---|
+| 1 | "c = 0.0326122557 m per cesium crossing (a count ratio)" (reference line; NT-d2) | **fixed → unit definition** | c ≡ N_m/N_Cs = 299 792 458/9 192 631 770 = 0.0326122557 meter-reference completions per cesium completion (dimensionless). A unit definition, not a final expression | derived (exact arithmetic on two definitions) |
+| 2 | H₀/c = z/d = 2.248222×10⁻⁴ redshift per Mpc | **fixed** | Postulate: H₀ = c·z/d, the "km/s" being c·z. The published 67.4 km s⁻¹ Mpc⁻¹ already contains the factor 299 792.458 that turned z into km/s; dividing it out removes a conversion and inserts none. **Final expression: L_H ≡ d/z = 4447.959 Mpc** (1.372497×10²⁶ m), a length-reference count per unit redshift. It enters below only as the length ratio L_H/r* | derived reduction; H₀ = 67.4 supplied |
+| 3 | r_g = GM_sun/c² = 1476.625 m | **fixed** | Postulate: Kepler GM = (2π/P)²a³ [supplied, circular orbit]. Count form: **r_g/a = (2π·N_a/N_P)²**, N_a = cesium crossings for light to traverse a, N_P = cesium crossings per orbit. 2π·N_a/N_P = (crossings for light to traverse the orbit circumference)/(crossings per orbit), a ratio of two completion counts (the v/c ratio), so velocity, c and the cesium count all cancel. N_a = 4.587167×10¹², N_P = 2.901025×10¹⁷ → r_g/a = **9.870658×10⁻⁹**; r_g = 1476.6294 m. The GM_sun route gives 1476.6250 m; the ratio 1.00000293 is the Earth's mass in Kepler's law (M_sun + M_earth, M_earth/M_sun ≈ 3.0×10⁻⁶) | derived; AU and sidereal year supplied |
+| 4 | Ω_m = [R³/(2πL_H²)]/[R³/(2L_H²)] = 1/π, written via "GM/c² = R³/(2π·L_H²)" | **fixed (form); result compliant** | Write r_g,spin(R) ≡ R³/(2π·L_H²) and r_g,crit(R) ≡ R³/(2·L_H²), both length counts; Ω_m = r_g,spin/r_g,crit = 1/π. No H, G, c or time in the final expression | arithmetic derived; spin formula **asserted**; c-one EJECTED (unchanged) |
+| 5 | r* = v_wind/ω_sun = 1.541×10¹¹ m | **compliant** | (length-reference completions per cesium completion)/(radians per cesium completion) = length per radian; velocity appears only in the supplied source and cancels | derived; input supplied |
+| 6 | L_H/r* = 8.906534×10¹⁴; r*/r_g = 1.043596×10⁸ (GM route), 1.043593×10⁸ (count route) | **compliant** | length ratios, degree 0 | derived |
+| 7 | "Compton crossings per cesium crossing = 1.344109×10¹⁰" computed as m_e·c²/(h·Δν_Cs) | **fixed (form)** | Final expression: ν_C/Δν_Cs, a ratio of two crossing counts (electron rest quantum over cesium quantum). The c² in m_e·c²/h converts the SI kilogram, itself defined from h, the meter (c) and the cesium count, back to crossings; by SI construction it cancels. The value is unchanged | derived; m_e supplied |
+
+#### NT2-d2 Missing counts (part A)
+- M-d4 (unchanged): model-free distance-to-redshift count pairs behind H₀ = 67.4 (a ΛCDM fit whose internal chain uses a cosmic time parameter, not stripped here).
+- M-d1 (unchanged): a framework count giving L_H/r*.
+- M-d5 (unchanged): a derivation of the spin formula's 2π.
+
+#### NT2-d3 Record conflicts against round 1 (part A)
+- **R2-1** Round 1 reference line and NT-d2 stated c in m per cesium crossing (velocity-dimensioned). Round 2: dimensionless N_m/N_Cs, unit definition only.
+- **R2-2** Round 1 NT-d1 headline "H₀/c = 67.4/299 792.458 = 2.248222×10⁻⁴" kept H₀ and c in the expression. Round 2's final expression is L_H = d/z.
+- **R2-3** Round 1 NT-d3 gave r_g = GM_sun/c² as the length; round 2's final is r_g/a = (2πN_a/N_P)². Round 1 quoted "1476.63 m vs 1476.625 m" without the source of the 3×10⁻⁶ difference; round 2 identifies it as M_earth/M_sun.
+- **R2-4** Round 1 M-d2 said r*/r_g is "equivalently the orbit count ratio (2π·N_a/N_P)²". Exact form: r*/r_g = (r*/a)·(2π·N_a/N_P)⁻², with r*/a = 1.030095 (a/r* = 0.970784), because r* ≠ a.
+- **R2-5** Round 1 NT-d4 wrote the spin result through "GM/c²"; round 2 writes it through r_g,spin and r_g,crit.
+- No number moves: L_H = 4447.959 Mpc, Ω_m = 1/π = 0.318310, L_H/r* = 8.906534×10¹⁴ [derived].
+- α/137 is not used. The quadratic X² − 137X + 402 does not appear. λ = 0.001 [asserted] is not used.
