@@ -167,3 +167,36 @@ Result [derived from supplied T and the exact SI definitions]:
 - **R2** §9 H5 ("c … enters any Planck-law conversion") is narrowed. c enters the intensity normalization and the axis conversion, but not n(x), x or x_peak [derived].
 - No number above the strip moves. x_peak = 2.82144, K = 2 on (220, 540, 810), and the null P(K = 2) = 0.8416 are unchanged [derived].
 - λ = 0.001 [asserted] is not used. α/137 is not used, and the quadratic X² − 137X + 402 does not appear.
+
+---
+
+## No-time strip, round 2 (t94u, 2026-12-09)
+
+Everything above this line is byte-for-byte the b1ffa04 text (SHA-256 `1f14cb03ae79ade61e96c94aa90503774032f4eedca872870bf3d633ebaa4e26`). Rules sealed before any file read: box /workspace/egt_audit/no_time_strip/round2/SEALED_RULES.md, SHA-256 `a494e738798b336840d3640b76c26ce21a137e36d3422b0676c261eea87094fc`, 2026-12-09 06:00:21 EST. Governing protocol: `audit/no-time-rule-2026-12-09.md` (supersedes `protocol/no_time_rule_2026-12-09.md`). Numbers: box round2/compute_r2.py → compute_r2_out.txt.
+
+Rule (t94u, verbatim, excerpt): "time is a chosen reference count, c is a ratio of two completion counts — then rebuild from counts only. No time factor, no c, no velocity dimension survives into any final expression."
+
+### NT2-b1 Per final expression
+| # | Expression (round 1) | Verdict | Rebuild / reason | Label |
+|---|---|---|---|---|
+| 1 | "c = 299 792 458 m per second (defines the meter)"; c = 0.0326122557 m per cesium crossing | **fixed → unit definition** | c ≡ N_m/N_Cs = (meter-reference traversals completed by light)/(cesium crossings completed) = 299 792 458/9 192 631 770 = 0.0326122557, a ratio of two completion counts. It defines the meter from the cesium count. It is not a final expression and appears in none below | derived (exact arithmetic on two definitions) |
+| 2 | θ_Cs = k_B·T/(h·Δν_Cs) = 6.176663 | **compliant** | kg, m, s exponents: k_B·T = (1, 2, −2); h = (1, 2, −1); Δν_Cs = (0, 0, −1). θ_Cs exponents = (1−1−0, 2−2−0, −2+1+1) = (0, 0, 0). The kilogram's dependence on h and the meter's dependence on c cancel inside the ratio, so no time, no length (hence no hidden c) and no velocity survive. Count reading: thermal crossings per cesium crossing (= thermal energy per cesium quantum) | derived; value of T supplied |
+| 3 | 1 K = 2.266665 crossings per cesium crossing; h·Δν_Cs/k_B = 0.441177 K | **compliant (unit definition)** | dimension K only, or dimensionless; defines the kelvin on the cesium crossing axis | derived (definitions) |
+| 4 | x = hν/(k_B·T); n(x) = 1/(e^x − 1); x_peak = 2.82144; x_peak·θ_Cs = 17.4271 | **compliant** | x = (photon crossings per cesium crossing)/θ_Cs, a ratio of two crossing counts; the x³ shape of x³·n(x) needs no c (the 8πV/c³ mode-density prefactor is a constant that does not move the peak) | derived |
+| 5 | θ_cm = k_B·T/(h·c) = 1.893970 per cm; x_peak·θ_cm = 5.3437 per cm | **excluded** | c survives in the expression. A wavenumber position measured directly as crests per length-reference count would be c-free, but linking it to θ_Cs uses N_m/N_Cs. MISSING COUNT M2-b3: length-reference completions per photon crossing from counts. Dropped from final expressions | derived (exclusion) |
+| 6 | Planck intensity normalization 2hν³/c² (per area, per steradian, per spectral interval) | **excluded** | c² survives; "per area" is a length count tied to crossings only through c. MISSING COUNT M2-b3 (same count): modes per length-reference volume per crossing interval needs length-reference completions per photon crossing. Not used in any claim of this file | derived (exclusion) |
+| 7 | K rule on multipole ℓ (§4); K = 2 on (220, 540, 810); P(K = 2) = 0.8416 | **compliant** | ℓ is an integer count; no time, c or velocity | derived |
+| 8 | N_complete = 64 transfers (§3) | **compliant** | a transfer count | asserted (choice), unchanged |
+
+### NT2-b2 Missing counts
+- M-b1 (unchanged): thermal crossings per framework transfer; 2.725 K stays a supplied hinge reduced to θ_Cs = 6.176663.
+- M-b2 (unchanged): map from N_complete = 64 to a crossing position or ℓ.
+- **M2-b3 (new):** length-reference completions per photon crossing from counts. Blocks items 5 and 6. Not inserted.
+
+### NT2-b3 Record conflicts against round 1 (NT-b1…NT-b5)
+- **R2-1** Round 1 (reference line and NT-b1 table) stated "c = 0.0326122557 m per cesium crossing, a count ratio [derived]". That form carries m per crossing, a velocity dimension. Round 2: c ≡ N_m/N_Cs, dimensionless, a unit definition and not a final expression.
+- **R2-2** Round 1 NT-b1 and NT-b2 gave θ_cm = 1.893970 per cm and x_peak·θ_cm = 5.3437 per cm as [derived] results. Round 2 excludes both (c survives).
+- **R2-3** Round 1 NT-b5 R2 said c enters "the intensity normalization and the axis conversion". Round 2 keeps that and marks both excluded with missing count M2-b3.
+- **R2-4** Round 1 NT-b1 table row "the J needs kg (from h), m (from c)": round 2 adds the explicit exponent check (0, 0, 0), which shows that dependence cancels.
+- No number moves: θ_Cs = 6.176663, x_peak = 2.82144, x_peak·θ_Cs = 17.4271, K = 2, P(K = 2) = 0.8416 [derived].
+- α/137 is not used. The quadratic X² − 137X + 402 does not appear. λ = 0.001 [asserted] is not used.
