@@ -112,3 +112,73 @@ No number in this file moves under πρ/2. **[derived]**
 α / 137 isn't used as a derived quantity anywhere in this Part 2. The quadratic
 X² − 137X + 402 doesn't appear in this file. If it's ever cited here, it's circular,
 because it returns any target number as a root.
+
+---
+
+## No-time strip (2026-12-09)
+
+Everything above this line is byte-for-byte the prior text (SHA-256 `75c1fac7aa6727e171d3bc88d969b55867cdda06730f640add85bee256efff4a`, HEAD d00d3ac). This section is appended under the standing no-time rule. Rules sealed before any file read: SEALED_RULES.md (box: /workspace/egt_audit/no_time_strip/), SHA-256 `26b4676bd2a5f9688c9c9ab666743f4de04f72218cde38c90689276aadb55a2a`, 2026-12-09 05:49:44 EST. Protocol: `protocol/no_time_rule_2026-12-09.md`. Numbers: box `compute/rebuild.py` → `rebuild_out.txt`, using the inputs of `omega_and_G_check.py` [supplied].
+
+Rule (verbatim): "Time is not a dimension, not a rate, not a duration. It is only a count of completed transfers. The speed of light is not a speed — it is a count ratio (length count over transfer count) and carries no independent physical content." Missing counts are named; no conversion is inserted.
+
+Reference [supplied: SI 2019, exact]: s = 9 192 631 770 cesium crossings; c = 0.0326122557 m per cesium crossing (a count ratio) [derived].
+
+### NT-d1 H₀ (a rate, 1/time)
+- **Postulate:** H = ȧ/a, a fractional expansion per unit of a continuous cosmic time. As measured, H₀ = c·z/d (km/s per Mpc, with the "km/s" being c·z).
+- **Strip:** c·z/d contains c only as the conversion that turns z into "km/s". Divide by c: H₀/c = z/d.
+- **Count rebuild:** H₀/c = 67.4/299 792.458 = 2.248222×10⁻⁴ redshift per Mpc, and L_H = d/z = **4447.959 Mpc** (1.372497×10²⁶ m). z is a ratio of crossing counts, d is a length count, and c cancels [derived from supplied H₀ = 67.4].
+- **Label:** derived reduction; the value is supplied. The 67.4 input is itself a model inference (Planck 2018), and that inference chain is not stripped here (M-d4).
+
+### NT-d2 c
+- **Postulate:** a speed. **Strip:** c = 299 792 458 m per 9 192 631 770 cesium crossings = 0.0326122557 m per cesium crossing, a definition of the meter.
+- **Rebuild:** every expression in this file is a ratio of lengths of total degree 0 (NT-d4, NT-d5), so c cancels identically [derived]. This agrees with P2.4 "c: ejected (chosen reference)".
+
+### NT-d3 G (m³·kg⁻¹·s⁻²)
+- **Postulate:** a force constant with a squared time in its unit.
+- **Strip, mass-free part:** GM_sun is measured from orbit counts (Kepler): GM = (2π/P)²·a³. Then r_g = GM_sun/c² = (2π)²·a³/(c·P)². With a measured as a light-crossing count N_a and P as a cesium count N_P, this gives r_g/a = (2π·N_a/N_P)², a pure count ratio. Check: 1476.63 m from AU counts (N_a = 4.587167×10¹², N_P = 2.901025×10¹⁷ cesium crossings, circular-orbit approximation) vs 1476.625 m from GM_sun [derived].
+- **Strip, mass part:** the only unit-free content of G alone is G·m_e²/(ħc) = 1/N_src² = 1.751809×10⁻⁴⁵, where N_src = m_Planck/m_e = 2.389222×10²² [derived from supplied G_meas, m_e, ħ, c]. In count form, N_src is a ratio of two Compton crossing counts (m_e ↔ 1.344109×10¹⁰ Compton crossings per cesium crossing) [derived], so the cesium count cancels in N_src.
+- **Label:** derived reduction; values supplied.
+
+### NT-d4 Spin formula and Ω_m = 1/π (c-one carrier)
+- **Postulate:** M = H²R³/(2πG) uses H (time) and G (time²).
+- **Rebuild:** GM/c² = R³/(2π·L_H²), a length. The standard M_crit gives R³/(2·L_H²). So Ω_m = [R³/(2πL_H²)]/[R³/(2L_H²)] = 1/π. That is a ratio of two lengths, with no H, no G, no c and no time [derived arithmetic].
+- **Label:** the arithmetic is derived; the spin formula itself is **asserted**.
+- **c-one record:** **EJECTED as a foundation.** The half-wave 1/π inserts sin, the window [0, π] and the 1/(2π) normalization, and needs an orientation that E(A,B) = E(B,A) does not supply. The 64-step closure runs without it, and no finite step ratio equals 1/π. 1/π (+0.41σ) is not exclusive (5/16 and 1/√10 sit as close). Box report /workspace/egt_audit/hinges/c1_half_wave/c1_half_wave_2026-12-09.md, seal SHA-256 `38c748b8926f10fdd0d0e6e900fdd65045cef916218f4bac4d0c77b364b9940b` [derived; full math in that report].
+
+### NT-d5 G form and c-two
+**Correction [record]:** c-two is the "^2" exponent and the source count in the G form. It is not the kernel coefficient 1/3; the kernel coefficients 2 and 1/3 are a separate hinge.
+
+- **Postulate (lines 31–38):** the exponent "comes from solving the self-consistency", and m_Planck/m_e is a "source count".
+- **Strip 1 (the ^2):** m_Planck = √(ħc/G) ⇒ G = ħc/(m_e²·N_src²). The square is the definitional square inside m_Planck [derived]. The same relation solved with M_sun instead of GM_sun gives the exponent 2/3 (`omega_and_G_check.py` form [1]: 6.676572×10⁻¹¹, ratio 1.000340). So the exponent depends on which input carries G and is not a property of the relation [derived].
+- **Strip 2 (time and c):** substitute H₀ = c/L_H, r_g = GM_sun/c² and √(ħc)/m_e. The G form [2] becomes one relation after taking the square root. G appears only on the left, inside N_src, and the right side is G-free (GM_sun measured directly):
+  **N_src = π·r_g·L_H²/r*³ = r_g / (2·r_g,spin(r*))**, where r_g,spin(r*) = r*³/(2π·L_H²) is the spin-formula gravitational radius of a sphere of radius r* [derived algebra]. The length degree is 1 + 2 − 3 = 0, so the meter, the light-crossing count and c all cancel [derived].
+  r* = v_wind/ω_sun is (length per cesium crossing)/(radians per cesium crossing), so the cesium count cancels and r* = length per radian [derived; input supplied].
+- **Numbers [derived]:** L_H/r* = 8.906534×10¹⁴ and r*/r_g = 1.043596×10⁸, which give N_form = 2.388003×10²². N_src from G_meas is 2.389222×10²², a ratio of 0.999490 (−0.051%). The 99.9% figure (1.001021) on lines 8 and 81 is (0.999490)⁻², so the ^2 doubles the source-count residual.
+- **Label:** the relation N_src = π·r_g·L_H²/r*³ is **asserted**. It is a numerical match with no derivation. Its π and its length exponents (1, 2, −3) are the H²R³/(2πG) block of the spin formula, so c-two inherits the asserted status of the spin formula that carries c-one. The "^2" itself is derived (definitional) and is no longer a separate hinge.
+
+### NT-d6 Per-occurrence status in this file (lines above the strip)
+| Line(s) | Token | Status |
+|---|---|---|
+| 8, 9, 62, 81 | H₀, c, ħ, GM_sun, m_Planck = √(ħc/G) | rebuilt: N_src = π·r_g·L_H²/r*³, length degree 0 (NT-d5) |
+| 12–14, 22–23, 70, 92, 98 | spin formula with G, H, R | rebuilt: Ω_m as a ratio of two lengths (NT-d4) |
+| 15 | "CMB-S4 (~2028)" | calendar label (a count of years), not an input; no rebuild |
+| 24–29 | half-wave c-one mechanism | c-one EJECTED as a foundation (NT-d4) |
+| 31–38, 104–106 | c-two exponent and source count | rebuilt: ^2 definitional; relation asserted (NT-d5) |
+| 45 | 2.725 K | rebuilt in theory/cmb_bubble_overlap_2026-12-09.md NT-b1: θ_Cs = 6.176663 thermal crossings per cesium crossing; missing count M-b1 |
+| 65, 73, 100 | "rate" (phase rate π/2) | not time: phase per unit ρ |
+| 93, 96 | "time unit = 1/H₀", "time unit = 1/c" | stripped: T2 reads as choosing L_H, or the light-crossing count, as the length reference. The ejection verdicts are unchanged |
+| 95 | "mass unit = ħ·s/m²" | stripped: s → 9 192 631 770 cesium crossings; a definitional unit choice, ejection unchanged |
+
+### NT-d7 Missing counts (not replaced by any conversion)
+- **M-d1:** a framework count giving L_H/r* = 8.906534×10¹⁴.
+- **M-d2:** a framework count giving r*/r_g = 1.043596×10⁸ (equivalently the orbit count ratio (2π·N_a/N_P)² for the solar reference).
+- **M-d3:** a count derivation of N_src = 2.389222×10²² from the two-rock axiom.
+- **M-d4:** a model-free distance-to-redshift count behind H₀ = 67.4. The supplied value is a ΛCDM fit, and its internal chain uses a cosmic time parameter that is not stripped here.
+- **M-d5:** a derivation of the spin formula's 2π (c-one, ejected as a foundation; asserted).
+
+### NT-d8 Record conflicts
+- **R1** Line 11 ("a genuine prediction") and line 35 ("the exponent … comes from solving the self-consistency"). After the strip, the exponent is definitional, and the content is one asserted length-ratio relation matched to −0.051% [derived].
+- **R2** P2.4 line 105 lists "why the exponent is 2 (c2)" as open. The 2 is now derived as definitional, and the open part moves to the spin block (M-d5).
+- **R3** The P2.4 ejection verdicts for G, H₀, c, ħ agree with the strip: each is a chosen reference or a definition, and none survives as independent content [derived].
+- No number above the strip moves: Ω_m = 0.318310, G_pred/G_meas = 1.001021, κ = 2/π [derived].
+- α/137 is not used. The quadratic X² − 137X + 402 does not appear; if it is ever cited, it is circular, because it returns any target number as a root. λ = 0.001 [asserted] is not used.
