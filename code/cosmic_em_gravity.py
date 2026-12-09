@@ -955,3 +955,265 @@ def part2_record_conflicts():
 
 if __name__ == "__main__":
     part2_record_conflicts()
+
+
+# =====================================================================
+# PART 2 (continued) — side-by-side layer, (a) r_opt (b) E_em/E_grav
+#                      (c) horizon condition (d) 402 count   (2026-12-09)
+# =====================================================================
+# Appended after the 2026-12-08 Part 2 / RECORD CONFLICTS blocks. Every
+# line above this block (Part 1 flat snapshot, the 2026-12-08 Part 2 and
+# its record conflicts) is byte-for-byte unchanged; this block only adds
+# output after them.
+#
+# Sealed rules: sha256 2c3aa2b727dd0a4af98243daf6b0f9edeff2e3aa0c3e2ecb38a3f405c411ac2b
+#   sealed 2026-12-09 05:14:27 EST, before any repo file was read.
+#   (SEALED_RULES.md, short seal 2c3aa2b7)
+#
+# Kernel [supplied]: C(rho) = lam (1+2rho) e^(-rho/3) e^(i pi rho/2), lam = 0.001
+#   Phase law pi*rho/2 [supplied]; flat pi*rho/4 is retired, kept as Part 1.
+#   lam = 0.001 is ASSERTED per the 2026-12-09 regate (commit 4c1f9a4).
+#     This replaces the label 'supplied; status open' used in the
+#     2026-12-08 block above; that older text is left as written.
+#   |C| = lam (1+2rho) e^(-rho/3) does not depend on the phase; the
+#     magnitude peak rho = 1/(1/3) - 1/2 = 2.5 does not depend on it.
+#     r = 2.5 was baked in as a chosen unit reference, not derived.
+#   The 4*pi*rho^2 area and inverse-square are ASSERTED (4c1f9a4). The
+#     Maxwell strip (141dabf, bbfd4ab, 0bab2d5) found no 1/r^2 law and no
+#     c from the geometry. Any step below that uses c, H_0, G or a
+#     Euclidean area carries those inputs as supplied/asserted.
+#   402 count: 128*pi = 402.1239 is the supplied 'slice reading'. The
+#     expression 402.3 = 128*pi - delta was retired in 4c1f9a4 and the
+#     256*pi/8 path is quarantined there. No alpha, no 1/137 is used.
+# Labels: [derived] = computed here from stated inputs; [supplied] = given
+# input; [asserted] = stated without derivation from the two-rock axioms.
+# =====================================================================
+
+import io as _io_sbs
+import re as _re_sbs
+from contextlib import redirect_stdout as _redir_sbs
+
+
+def _sbs_capture(fn):
+    buf = _io_sbs.StringIO()
+    with _redir_sbs(buf):
+        fn()
+    return buf.getvalue()
+
+
+def _sbs_first(pattern, text, cast=float):
+    m = _re_sbs.search(pattern, text)
+    return cast(m.group(1)) if m else float("nan")
+
+
+def _sbs_refine(f, lo, hi, n=200001):
+    x = np.linspace(lo, hi, n)
+    return x, f(x)
+
+
+def _sbs_extrema(k, decay=1/3, slope=2.0, hi=60.0):
+    """Phase-dependent optima of Re C (lam divided out) on rho in [0, hi]:
+    first local max after 0, first local min, first zero, and the rho that
+    maximises the partial coherent sum |int_0^rho C|."""
+    x = np.linspace(0.0, hi, 1200001)
+    re = (1 + slope*x) * np.exp(-decay*x) * np.cos(k*x)
+    d = np.diff(re)
+    sgn = np.sign(d)
+    idx_max = np.where((sgn[:-1] > 0) & (sgn[1:] <= 0))[0]
+    idx_min = np.where((sgn[:-1] < 0) & (sgn[1:] >= 0))[0]
+    zero = x[np.where(np.diff(np.sign(re)) != 0)[0][0]]
+    a = decay - 1j*k
+    full = 1/a + slope/a**2
+    F = full - np.exp(-a*x) * ((1 + slope*x)/a + slope/a**2)
+    return dict(first_max=x[idx_max[0] + 1] if len(idx_max) else float("nan"),
+                first_min=x[idx_min[0] + 1] if len(idx_min) else float("nan"),
+                first_zero=zero,
+                coh_peak=x[int(np.argmax(np.abs(F)))],
+                coh_peak_val=float(np.max(np.abs(F))),
+                mag_peak=x[int(np.argmax((1 + slope*x)*np.exp(-decay*x)))])
+
+
+def part2_sidebyside():
+    print()
+    print("=" * 78)
+    print("PART 2 (continued) — SIDE BY SIDE: FLAT pi*rho/4 (Part 1)  vs  SPHERICAL pi*rho/2")
+    print("  sealed rules sha256 2c3aa2b7... (2026-12-09 05:14:27 EST)")
+    print("=" * 78)
+    print("  Kernel [supplied]: C(rho) = lam(1+2rho)e^(-rho/3)e^(i*pi*rho/2), lam = 0.001")
+    print("  lam = 0.001: [asserted] per the 2026-12-09 regate (4c1f9a4); the 2026-12-08")
+    print("    Part 2 text above says 'supplied; status open' - see record conflicts below.")
+    print("  4*pi*rho^2 area and inverse-square: [asserted] (4c1f9a4). The Maxwell strip")
+    print("    (141dabf/bbfd4ab/0bab2d5) found no 1/r^2 law and no c from the geometry.")
+    print("  Part 1 columns come from the Part 1 code above (Cr(), part2_em_vs_gravity(),")
+    print("  part6_bubble(), module constants); Part 2 columns are recomputed below.")
+    rc = []                                    # record-conflict rows
+
+    # ---------------------------------------------------------------- (a)
+    print("\n  (a) r_opt AND PHASE-DEPENDENT OPTIMA   (rho, dimensionless)")
+    print(f"  {'quantity':44s} {'Part 1 flat':>12s} {'Part 2 sph':>12s} {'delta':>10s}  label")
+    fl, sp = _sbs_extrema(K_FLAT), _sbs_extrema(K_SPH)
+    peak_f = 1/(1/3) - 1/2.0
+    rows_a = [
+        ("|C| magnitude peak, analytic 1/a - 1/s", peak_f, peak_f,
+         "derived from supplied coefficients 2 and 1/3; CANNOT MOVE"),
+        ("|C| magnitude peak, numeric argmax", fl["mag_peak"], sp["mag_peak"],
+         "derived; CANNOT MOVE (|C| has no phase)"),
+        ("Re C first zero (quarter turn, k*rho = pi/2)", fl["first_zero"], sp["first_zero"],
+         "derived"),
+        ("Re C first local max after rho=0", fl["first_max"], sp["first_max"], "derived"),
+        ("Re C first local min (deepest negative lobe)", fl["first_min"], sp["first_min"],
+         "derived"),
+        ("argmax_rho |int_0^rho C| (coherent partial sum)", fl["coh_peak"], sp["coh_peak"],
+         "derived"),
+        ("phase at rho = 2.5 (in units of pi)", K_FLAT*2.5/np.pi, K_SPH*2.5/np.pi, "derived"),
+        ("Re C / |C| at rho = 2.5", np.cos(K_FLAT*2.5), np.cos(K_SPH*2.5), "derived"),
+    ]
+    for name, f_, s_, lab in rows_a:
+        print(f"  {name:44s} {f_:12.4f} {s_:12.4f} {s_-f_:+10.4f}  [{lab}]")
+        if abs(s_ - f_) > 1e-6 and "CANNOT" not in lab:
+            rc.append((f"(a) {name}", f"{f_:.4f} -> {s_:.4f}", "derived"))
+    print("    Reading: the magnitude peak r_opt = 2.5 sits where it did; no phase law can move")
+    print("    it. What moves are the phase-dependent landmarks: Re C changes sign at rho = 1")
+    print("    (was 2). The 2.5 = 'Mpc / kpc / AU' reading rests on a chosen unit reference")
+    print("    (r = 2.5 was baked in, not derived).  [asserted]")
+
+    # ---------------------------------------------------------------- (b)
+    t1 = _sbs_capture(part2_em_vs_gravity)
+    fr = dict(
+        sun=_sbs_first(r"Sun \(4\.6 Gyr\):\s+([\d.]+)", t1),
+        mw=_sbs_first(r"Milky Way \(10 Gyr\):\s+([\d.]+)", t1),
+        lg=_sbs_first(r"Local Group \(13\.8 Gyr\):\s+([\d.]+)", t1),
+        virgo=_sbs_first(r"Virgo \(13\.8 Gyr\):\s+([\d.]+)", t1),
+        cmb=_sbs_first(r"CMB / baryon:\s+([\d.eE+-]+)", t1),
+    )
+    lad = p2_ladder_ratios()
+    cmb_full = (4*sigma_SB*T_CMB**4/c) / (Omega_baryon*(3*H_0**2/(8*np.pi*G))*c**2)
+    # Part 1 prints these at fixed precision (.1f, .1f, .1f, .4f, .3e); Part 2 is
+    # rounded to the same printed precision so the delta compares like with like.
+    r1 = lambda v: float(f"{v:.1f}")
+    cmb_p2 = float(f"{cmb_full:.3e}")
+    print("\n  (b) E_em / E_grav ENERGY RATIOS   (dimensionless; measured SI inputs)")
+    print("  (Part 1 prints 1 decimal / 4 decimals / 4 sig figs; Part 2 rounded to the same digits)")
+    print(f"  {'quantity':44s} {'Part 1 flat':>12s} {'Part 2 sph':>12s} {'delta':>10s}  label")
+    full_note = []
+    for name, f_, s_full, s_ in [("Sun (4.6 Gyr)", fr["sun"], lad[0], r1(lad[0])),
+                         ("Milky Way (10 Gyr)", fr["mw"], lad[1], r1(lad[1])),
+                         ("Local Group (13.8 Gyr)", fr["lg"], lad[2], r1(lad[2])),
+                         ("Virgo (13.8 Gyr)", fr["virgo"], lad[3], float(f"{lad[3]:.4f}"))]:
+        print(f"  {name:44s} {f_:12.4f} {s_:12.4f} {s_-f_:+10.4f}  [derived; CANNOT MOVE]")
+        full_note.append(f"{name} {s_full:.6g}")
+        if abs(s_ - f_) > 1e-9:
+            rc.append((f"(b) E_em/E_grav {name}", f"{f_:.4f} -> {s_:.4f}", "derived"))
+    print(f"  {'CMB / baryon energy density':44s} {fr['cmb']:12.4e} {cmb_p2:12.4e} "
+          f"{cmb_p2-fr['cmb']:+10.2e}  [derived; CANNOT MOVE]")
+    if abs(cmb_p2 - fr['cmb']) > 1e-12:
+        rc.append(("(b) CMB/baryon", f"{fr['cmb']:.4e} -> {cmb_p2:.4e}", "derived"))
+    print("    Part 2 full precision: " + "; ".join(full_note) + f"; CMB/baryon {cmb_full:.6e}")
+    print("    Reading: no C(r) enters any ratio (energies = measured luminosity x time over a")
+    print("    binding energy 3GM^2/5R or G M1 M2/d). The phase law cannot move them; all four")
+    print("    ratios and the CMB/baryon ratio are identical to the printed digits.  [derived]")
+    print("    The binding energies use Newtonian G M^2/R; the inverse-square force law they")
+    print("    stand on is [asserted] (4c1f9a4) and the geometry did not supply it.")
+    print("    Only a kernel-weighted EM coupling could differ between parts; no such ratio")
+    print("    exists in Part 1, so none is invented here.  [derived]")
+    print(f"    Pre-existing: Part 1 PART 7 prose says 'Virgo: 0.04x'; its own PART 2 prints "
+          f"{fr['virgo']:.4f}. Not a phase effect.  [derived]")
+
+    # ---------------------------------------------------------------- (c)
+    t6 = _sbs_capture(part6_bubble)
+    t4 = _sbs_capture(part4_quarter_turn)
+    h1 = dict(hub=_sbs_first(r"Hubble radius:\s+([\d.]+) Gpc", t6),
+              obs=_sbs_first(r"Observable radius:\s+([\d.]+) Gpc", t6),
+              zvs=_sbs_first(r"r_zvs = ([\d.]+) Mpc", t6),
+              pec=_sbs_first(r"r = v_pec / H_0 = ([\d.]+) Mpc", t4))
+    r_zvs_p2 = (G * M_local_group / H_0**2)**(1/3) / Mpc
+    pec_p2 = v_bulk_Laniakea / H_0 / Mpc
+    hub_p2 = c / H_0 / Gpc
+    print("\n  (c) HORIZON CONDITION")
+    print("  Part 1 horizon items: Hubble radius R_H = c/H_0 (recession v = c), observable")
+    print("  radius, LG zero-velocity surface, peculiar/Hubble transition. None contains C.")
+    print(f"  {'quantity':44s} {'Part 1 flat':>12s} {'Part 2 sph':>12s} {'delta':>10s}  label")
+    for name, f_, s_, unit in [("Hubble radius c/H_0 (Gpc)", h1["hub"], round(hub_p2, 1), ""),
+                               ("Observable radius (Gpc)", h1["obs"], R_observable/Gpc, ""),
+                               ("LG zero-velocity surface (Mpc)", h1["zvs"], round(r_zvs_p2, 2), ""),
+                               ("peculiar/Hubble transition (Mpc)", h1["pec"], round(pec_p2, 1), "")]:
+        print(f"  {name:44s} {f_:12.2f} {s_:12.2f} {s_-f_:+10.2f}  [derived; CANNOT MOVE]")
+        if abs(s_ - f_) > 1e-9:
+            rc.append((f"(c) {name}", f"{f_:.2f} -> {s_:.2f}", "derived"))
+    print("    Reading: R_H = c/H_0 takes c and H_0 as supplied SI inputs. The Maxwell strip got")
+    print("    no c from the geometry, so this horizon is [supplied] by measurement, not by the")
+    print("    kernel. The ZVS formula (G M / H_0^2)^(1/3) leans on Newtonian gravity [asserted].")
+    print("  Kernel-side (phase) horizon: the radius where the phase closes a full turn, k*rho = 2*pi.")
+    rho_close_f, rho_close_s = 2*np.pi/K_FLAT, 2*np.pi/K_SPH
+    rho_H = R_hubble / Mpc                      # rho at R_H under the chosen map rho = r/Mpc
+    print(f"  {'quantity':44s} {'Part 1 flat':>12s} {'Part 2 sph':>12s} {'delta':>10s}  label")
+    rows_c = [("full-turn closure rho = 2*pi/k", rho_close_f, rho_close_s, "derived"),
+              ("quarter-turn rho = (pi/2)/k", (np.pi/2)/K_FLAT, (np.pi/2)/K_SPH, "derived"),
+              ("turns of phase at R_H (rho = r/Mpc chosen)", K_FLAT*rho_H/(2*np.pi),
+               K_SPH*rho_H/(2*np.pi), "derived; map asserted"),
+              ("turns of phase at ZVS (rho = r/Mpc chosen)", K_FLAT*r_zvs_p2/(2*np.pi),
+               K_SPH*r_zvs_p2/(2*np.pi), "derived; map asserted")]
+    for name, f_, s_, lab in rows_c:
+        print(f"  {name:44s} {f_:12.4f} {s_:12.4f} {s_-f_:+10.4f}  [{lab}]")
+        rc.append((f"(c) {name}", f"{f_:.4f} -> {s_:.4f}", lab))
+    ratio_dead = abs(C_p2(25.0)) / abs(C_p2(2.5))
+    print(f"    |C(25)| / |C(2.5)| = {ratio_dead:.6f} in both parts (magnitude only; 'dead zone'")
+    print("    label is unchanged); with lam = 0.001 the absolute |C(25)| =",
+          f"{abs(C_p2(25.0)):.3e} [derived; lam asserted].")
+    print("    No Schwarzschild/horizon-radius expression r_s = 2GM/c^2 exists in Part 1; the")
+    print("    Schwarzschild factor is [asserted] in the Two Rocks paper (4c1f9a4), so no")
+    print("    kernel horizon radius is computed here.  [asserted]")
+
+    # ---------------------------------------------------------------- (d)
+    pi = np.pi
+    s128 = 128*pi
+    delta = s128 - 402.3
+    flat_path = 256 * pi/8
+    sph_path = 1024 * pi/8
+    print("\n  (d) THE 402 COUNT")
+    print("  Part 1 contains no 402 count (searched: no '402', '128' or 'pi/8' in Part 1 code).")
+    print("  Flat-frame pairing path (256 pairings x pi/8) is the quarantined 402 path (4c1f9a4).")
+    print(f"  {'quantity':44s} {'Part 1 flat':>12s} {'Part 2 sph':>12s} {'delta':>10s}  label")
+    print(f"  {'pairings (32-step ring: 32x32 = 1024)':44s} {256:12d} {1024:12d} {1024-256:+10d}  "
+          "[supplied (2026-12-08 record); 32x32 arithmetic derived; ring itself supplied]")
+    print(f"  {'pairings x pi/8':44s} {flat_path:12.4f} {sph_path:12.4f} {sph_path-flat_path:+10.4f}  "
+          "[derived arithmetic]")
+    print(f"  {'128*pi (slice reading)':44s} {'n/a':>12s} {s128:12.4f} {'':>10s}  "
+          "[supplied reading; 1024*pi/8 = 128*pi derived arithmetic]")
+    print(f"  {'402.3 (supplied canon number)':44s} {'n/a':>12s} {402.3:12.4f} {'':>10s}  [supplied]")
+    print(f"  {'delta = 128*pi - 402.3':44s} {'n/a':>12s} {delta:12.7f} {'':>10s}  "
+          "[derived arithmetic; negative]")
+    print(f"  {'relative gap |delta| / 402.3':44s} {'n/a':>12s} {abs(delta)/402.3:12.3e} {'':>10s}  [derived]")
+    print("    Status: 402.3 = 128*pi - delta was RETIRED in 4c1f9a4; no geometric meaning of delta")
+    print("    is derived (no finite-graph gap is computed anywhere). The 402 value used here is")
+    print("    128*pi = 402.1239, the slice reading; 402.3 stays a supplied canon number with no")
+    print("    derivation path.  The 256*pi/8 = 100.53 path is QUARANTINED (4c1f9a4, alongside")
+    print("    the 2026-10-06 quarantine).  The multiplier 4 between 256 and 1024 pairings comes")
+    print("    from the supplied 32-step ring, not from the two-rock axioms.  [supplied]")
+    print(f"    Area cross-check (2026-12-08 record): 128*pi = 4*pi*32 (circumference x depth 1,")
+    print(f"    {4*pi*32:.4f}); the sphere area 4*pi*rho^2 equals 128*pi only at rho = sqrt(32) = "
+          f"{np.sqrt(32):.4f}.  4*pi*rho^2 is [asserted].")
+    print("    No alpha / 1/137 is used or implied; X^2 - 137X + 402 = 0 is circular and is not")
+    print("    a derivation.")
+    rc.append(("(d) pairings", "256 -> 1024", "supplied (32-step ring)"))
+    rc.append(("(d) pairings x pi/8", f"{flat_path:.4f} -> {sph_path:.4f}", "derived"))
+
+    # --------------------------------------------------- label / provenance
+    print("\n  RECORD CONFLICTS — numbers and labels that move, Part 1 flat -> Part 2 spherical")
+    print("  (side-by-side layer, 2026-12-09)")
+    for name, mv, lab in rc:
+        print(f"  RC2|{name}|{mv}|[{lab}]")
+    print("  RC2|label of lam = 0.001|'supplied; status open' (2026-12-08 Part 2 text) -> "
+          "'asserted' (4c1f9a4)|[asserted]")
+    print("  RC2|402 expression|'402.3 = 128*pi - delta' -> retired; 128*pi = 402.1239 slice reading|"
+          "[supplied]")
+    print("  RC2|area 4*pi*rho^2 / inverse-square|(used implicitly) -> labeled [asserted]|[asserted]")
+    print("  Unchanged (cannot move; no phase in them): r_opt = 2.5, every |C| value, the four")
+    print("  E_em/E_grav ratios, CMB/baryon, R_H, observable radius, ZVS, peculiar/Hubble transition.")
+    print("  Pre-existing, left untouched in Part 1: the source comment on R_hubble says")
+    print("  '~14.5 Gpc' while the code computes c/H_0 = "
+          f"{R_hubble/Gpc:.2f} Gpc (14.5 is the Hubble time in Gyr).  [derived]")
+
+
+if __name__ == "__main__":
+    part2_sidebyside()
