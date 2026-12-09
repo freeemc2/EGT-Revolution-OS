@@ -120,3 +120,59 @@ Q_eff(ρ) lies inside [2.8246, 3.4988] for ρ ∈ [8.686, 17.591]; Q_eff = π ex
 - Compression ratio: no single distinguished shell from counts alone (R_a, R_b monotone, limit n → ∞). Kernel-weighted R_k has one R = 1 crossing (ρ = 1.3035) that moves with the chosen unit Δ (0.0656 / 0.2930 / 1.3035). R_c has multiple crossings.
 - Fold: F1 gives a Δ-dependent transition (ρ* = 2.4689 at Δ = 1/16); F2 (Re C sign reversal) is periodic at ρ = 1, 3, 5, …
 - Ringdown: sealed Q_kernel = 3π/4 = 2.3562, N = 0.75; published GW150914 Q ≈ 3.154 (outer [2.825, 3.499]), fτ ≈ 1.004: miss by 25% in the central ratio (0.747). The ρ-dependent Q_eff reaches the published range at ρ ≈ 8.7–17.6 (fit).
+
+---
+
+## No-time strip (2026-12-09)
+
+Everything above this line is byte-for-byte the 83039cc text (SHA-256 `ffb51a3dc97c414d262b9c50f64efd421716c894289fa98356690c4f6199538d`). This section is appended under the standing no-time rule. Rules sealed before any file read: SEALED_RULES.md (box: /workspace/egt_audit/no_time_strip/), SHA-256 `26b4676bd2a5f9688c9c9ab666743f4de04f72218cde38c90689276aadb55a2a`, 2026-12-09 05:49:44 EST. Protocol: `protocol/no_time_rule_2026-12-09.md`. Numbers: box `compute/rebuild_out.txt`.
+
+Rule (verbatim): "Time is not a dimension, not a rate, not a duration. It is only a count of completed transfers. The speed of light is not a speed — it is a count ratio (length count over transfer count) and carries no independent physical content." Missing counts are named; no conversion is inserted.
+
+### NT-c1 Postulates in the ringdown section
+- f (Hz) leans on the cesium second: f = oscillation cycles per 9 192 631 770 cesium crossings [supplied definition].
+- τ (ms) leans on the same reference: τ = cesium crossings per amplitude e-fold, divided by 9 192 631 770 [supplied definition].
+- Q = π·f·τ leans on both, but only through their product.
+
+### NT-c2 Strip
+f·τ = (cycles per cesium crossing) × (cesium crossings per amplitude e-fold) = **cycles per amplitude e-fold**. The cesium count cancels exactly. A detector's sampling (a fixed number of samples per cesium crossing) cancels the same way [derived].
+
+Count rebuild: Z = zero crossings per amplitude e-fold = 2·f·τ (2 zero crossings per cycle), and Q = (π/2)·Z [derived].
+
+### NT-c3 Rebuild results
+| Quantity | Count form | Value | Label |
+|---|---|---|---|
+| Z_obs (GW150914 l=m=2 mode, values as in §4.3) | 2·f·τ | **2.008** (outer [1.7982, 2.2274]) | derived from supplied f, τ |
+| Q_obs | (π/2)·Z_obs | 3.1542 (outer [2.8246, 3.4988]) | derived; same as §4.3 |
+| Kernel e-fold length | 1/γ = 3 ρ-units = **48 ring steps** (Δρ = 1/16) | 48 | derived from supplied γ = 1/3 and 32 steps per half-cycle |
+| Kernel zero-crossing spacing (Re C) | π/ω = 2 ρ-units = **32 ring steps** | 32 | derived from supplied ω = π/2 |
+| Z_kernel | 48 / 32 | **3/2** | derived; equals ω/(πγ), so Δρ cancels |
+| Q_kernel | (π/2)·(3/2) | 3π/4 = 2.356194 | derived; same as sealed §4.2 |
+
+- **Verdict, count form: MISS (unchanged).** Z_kernel = 1.5 lies 0.2982 below the outer lower bound of 1.7982, which is 16.6% below. The count form gives the same verdict as §4.3, because Q and Z differ only by the factor π/2 [derived].
+- The published f and τ are GR (Kerr) predictions from the remnant mass and spin (§4.3). For a Kerr quasi-normal mode, f scales as 1/M and τ as M (in units of GM/c³), so f·τ depends only on the dimensionless spin. G, M and c cancel in Z_obs [supplied: Kerr QNM scaling; cancellation derived]. Z_obs therefore carries no time, no c and no G.
+- Q survives the strip as crossings per decay count: "Z = zero crossings per amplitude e-fold" [derived].
+
+### NT-c4 What does NOT survive (missing counts)
+- **M-c1:** f alone or τ alone needs ring steps per cesium crossing (or per detector sample). No such map exists in the record (H1). Not inserted.
+- **M-c2:** Q_eff(ρ) (§4.2, §4.4) needs the ring index k = 16ρ at which a ringdown sits. None is supplied, so Q_eff = π at k = 184 (ρ = 11.5) stays a one-parameter fit [fitted].
+- **M-c3:** "the stack relaxing" needs the relaxing count and a capacity (H3). Neither is defined, so there is no count observable for re-expansion.
+- Information as a count is still undefined (H9).
+
+### NT-c5 Per-occurrence status in this file (lines above the strip)
+| Line(s) | Token | Status |
+|---|---|---|
+| 20 | "spherical rate πρ/2" (supplied text) | not a time quantity: phase per ring unit, φ = π/2 per ρ = π/32 per ring step |
+| 28 | "over time" (quoted from egt-core-reduction.md §5) | stripped reading "over successive transfer counts"; record conflict R2 |
+| 81, 82 | "angular rate ω", "energy decays at 2γ" | not time: ω = phase per unit ρ, γ = e-folds per unit ρ (1/48 per ring step) |
+| 116 | "decay rate 1/3" | not time: e-folds per unit ρ |
+| 90 | f_220 = 251 ± 8 Hz, τ_220 = 4.0 ± 0.3 ms | rebuilt as Z_obs = 2fτ (NT-c3) |
+| 92–94, 96, 97, 114, 122 | f·τ, πfτ, "f0, τ" | rebuilt (Z = 2fτ; cesium count cancels) |
+| 103 | "damped oscillation in time" | rebuilt: damped oscillation in reference counts; comparing Z needs no map [derived] |
+| 104, 109 | "a time, a frequency", "count-to-Hz or count-to-second reference" | missing count M-c1 (ring steps per reference crossing) |
+
+### NT-c6 Record conflicts
+- **R1** H1 (line 109) calls the cesium second the comparison class. Under the rule it is the cesium crossing count, and H1 becomes M-c1.
+- **R2** egt-core-reduction.md §5 "over time" (quoted in RC4) is a time phrase in another file. It is listed in the protocol file and not edited here.
+- No number above the strip moves. Q_kernel = 3π/4, N = 0.75 (= Z_kernel/2), Q_obs = 3.1542, the MISS verdict and every §1–§3 shell result are unchanged [derived].
+- λ = 0.001 [asserted] cancels in Z and Q. α/137 is not used, and the quadratic X² − 137X + 402 does not appear.
