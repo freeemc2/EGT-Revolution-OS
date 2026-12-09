@@ -217,3 +217,27 @@ Rule (t94u, verbatim, excerpt): "time is a chosen reference count, c is a ratio 
 - **R2-5** Round 1 NT-d4 wrote the spin result through "GM/c²"; round 2 writes it through r_g,spin and r_g,crit.
 - No number moves: L_H = 4447.959 Mpc, Ω_m = 1/π = 0.318310, L_H/r* = 8.906534×10¹⁴ [derived].
 - α/137 is not used. The quadratic X² − 137X + 402 does not appear. λ = 0.001 [asserted] is not used.
+
+### Part B — c-two rebuild (G form, N_src)
+
+#### NT2-d5 Per final expression
+| # | Expression (round 1) | Verdict | Rebuild / reason | Label |
+|---|---|---|---|---|
+| 1 | N_src = m_P/m_e with m_P = √(ħc/G) = 2.389222×10²² | **fixed** | N_src² = ħc/(G·m_e²) = [ħ/(m_e·c)] / [G·m_e/c²] = **λ̄_C / r_g,e**, the reduced Compton wavelength of the electron over the electron's gravitational radius. **N_src = √(λ̄_C / r_g,e)**, a ratio of two lengths (degree 0); no c, no time, no velocity. λ̄_C = 3.8615926796×10⁻¹³ m, r_g,e = 6.764774×10⁻⁵⁸ m → N_src² = 5.708384×10⁴⁴, N_src = 2.389222×10²² | identity derived; values supplied (CODATA 2018 m_e, ħ, G) |
+| 2 | G·m_e²/(ħc) = 1/N_src² = 1.751809×10⁻⁴⁵ | **fixed** | = r_g,e/λ̄_C = 1.751809×10⁻⁴⁵, a length ratio | derived |
+| 3 | G form [2]: G = [H₀²·r*³·√(ħc)/(π·m_e·GM_sun)]² = 6.681117×10⁻¹¹ | **fixed** | G in m³ kg⁻¹ s⁻² is not a final expression. The c-free content is the relation **N_src = N_form**, N_form ≡ π·(r_g/a)·(a/r*)·(L_H/r*)², every factor a length ratio. Count route (r_g/a = (2πN_a/N_P)²): N_form = 2.388010×10²²; GM_sun route: 2.388003×10²² | relation **asserted** (numerical match, no derivation); arithmetic derived |
+| 4 | G_pred/G_meas = 1.001021 | **compliant (restated)** | = (N_form/N_src)⁻², dimensionless. N_form/N_src = 0.999490 (GM route), 0.999493 (count route) | derived |
+| 5 | Exponent "^2" | **compliant** | the definitional square inside m_P (round 1, unchanged); not a separate hinge | derived |
+| 6 | Form [1] with exponent 2/3 (uses M_sun in kg) | **excluded** | M_sun in kg = GM_sun/G_meas carries G (s⁻²). Not a final expression | derived (exclusion) |
+
+#### NT2-d6 What the measured side still needs (missing count)
+- The identity N_src = √(λ̄_C/r_g,e) removes c and time from the expression. The **value** 2.389222×10²² is still computed from G_meas, whose SI unit carries s⁻² (Cavendish-type torsion periods and kilogram masses). λ̄_C is measurable as a length (Compton shift); r_g,e is not measured directly.
+- **MISSING COUNT M2-d3a:** the electron's gravitational radius as a length count, r_g,e/λ̄_C, equivalently M_sun/m_e (through G_meas: 2.182815×10⁶⁰) or (lab mass)/m_e paired with that lab mass's gravitational radius from period counts, obtained without passing through G in SI units. Not present in the record. Not inserted.
+- M-d2 (restated): a framework count for r*/r_g. M-d3 (unchanged): a derivation of N_src from the two-rock axiom.
+
+#### NT2-d7 Record conflicts against round 1 (part B)
+- **R2-6** Round 1 NT-d3/NT-d5 used m_P = √(ħc/G) and G·m_e²/(ħc) with c explicit. Round 2: N_src = √(λ̄_C/r_g,e), r_g,e/λ̄_C.
+- **R2-7** Round 1 NT-d3 called N_src "a ratio of two Compton crossing counts" without stating the Planck-side count needs G. Round 2 names that as M2-d3a.
+- **R2-8** Round 1 NT-d5 wrote N_form = π·r_g·L_H²/r*³ with r_g from GM_sun/c². Round 2 writes it as a product of length ratios with r_g/a from counts; the count route moves N_form/N_src from 0.999490 to 0.999493 (the M_earth/M_sun term). Both are reported.
+- No headline number moves: N_src = 2.389222×10²², G_pred/G_meas = 1.001021, −0.051% residual [derived]. The relation stays **asserted** and inherits the spin-formula hinge (c-one ejected as a foundation).
+- α/137 is not used. The quadratic X² − 137X + 402 does not appear. λ = 0.001 [asserted] is not used.
