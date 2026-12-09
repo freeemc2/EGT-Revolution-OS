@@ -176,3 +176,32 @@ Count rebuild: Z = zero crossings per amplitude e-fold = 2·f·τ (2 zero crossi
 - **R2** egt-core-reduction.md §5 "over time" (quoted in RC4) is a time phrase in another file. It is listed in the protocol file and not edited here.
 - No number above the strip moves. Q_kernel = 3π/4, N = 0.75 (= Z_kernel/2), Q_obs = 3.1542, the MISS verdict and every §1–§3 shell result are unchanged [derived].
 - λ = 0.001 [asserted] cancels in Z and Q. α/137 is not used, and the quadratic X² − 137X + 402 does not appear.
+
+---
+
+## No-time strip, round 2 (t94u, 2026-12-09)
+
+Everything above this line is byte-for-byte the e58980b text (SHA-256 `1e967dc7f3b925efb79743e25dc0ef907fc59b439d281db28f268fd5dc3013c4`). Rules sealed before any file read: box /workspace/egt_audit/no_time_strip/round2/SEALED_RULES.md, SHA-256 `a494e738798b336840d3640b76c26ce21a137e36d3422b0676c261eea87094fc`, 2026-12-09 06:00:21 EST. Governing protocol: `audit/no-time-rule-2026-12-09.md` (supersedes `protocol/no_time_rule_2026-12-09.md`). Numbers: box round2/compute_r2.py → compute_r2_out.txt.
+
+Rule (t94u, verbatim, excerpt): "time is a chosen reference count, c is a ratio of two completion counts — then rebuild from counts only. No time factor, no c, no velocity dimension survives into any final expression."
+
+### NT2-c1 Per final expression
+| # | Expression (round 1) | Verdict | Rebuild / reason | Label |
+|---|---|---|---|---|
+| 1 | Z_obs = 2·f·τ = 2.008 | **fixed (form)** | Final expression: **Z_obs = N_zc / N_efold = 2.008 zero crossings per amplitude e-fold** (outer range [1.7982, 2.2274]). f = 251 ± 8 Hz and τ = 4.0 ± 0.3 ms appear only as the supplied source of this measured count: f·τ = (cycles per cesium crossing)·(cesium crossings per e-fold), the cesium count cancels, and 2 zero crossings per cycle gives Z. Neither f nor τ is a final expression | derived from supplied f, τ (GW150914, LIGO/Virgo) |
+| 2 | Q_obs = (π/2)·Z_obs = 3.1542 | **compliant** | π/2 per zero crossing × crossings per e-fold; dimensionless | derived |
+| 3 | Kernel: 48 ring steps per e-fold, 32 ring steps per zero crossing, Z_kernel = 3/2, Q_kernel = 3π/4 | **compliant** | ring-step counts; Δρ cancels; no time | derived from supplied γ = 1/3, ω = π/2 |
+| 4 | Verdict MISS: Z_kernel = 1.5 vs outer lower bound 1.7982 (16.6% below) | **compliant** | ratio of two crossings-per-e-fold counts | derived |
+| 5 | "f scales as 1/M and τ as M (in units of GM/c³), so f·τ depends only on the dimensionless spin" | **fixed** | c and G appeared in the cancellation argument. Restated: for the Kerr l = m = 2, n = 0 mode, Q depends only on the spin ratio χ = (Kerr spin length)/(gravitational radius), a ratio of two lengths. Fit (Berti, Cardoso & Will 2006, Phys. Rev. D 73, 064030): Q = 0.7000 + 1.4187·(1 − χ)^(−0.4990) [supplied fit]. At χ = 0.67 (GW150914 remnant, supplied): Q = 3.1669, Z = 2Q/π = 2.0161, vs Z_obs = 2.008 (0.4%). χ = 0.60 / 0.72 → Z = 1.8724 / 2.1503. No time, c, G or M in the final expression | derived arithmetic on supplied fit and χ |
+| 6 | Q_eff = π at k = 184 (ρ = 11.5) | **compliant** | ring index count | fitted (unchanged) |
+
+### NT2-c2 Missing counts (unchanged)
+- M-c1: ring steps per reference crossing (or per detector sample); blocks f alone and τ alone. Not inserted.
+- M-c2: ring index of a ringdown.
+- M-c3: the relaxing count and its capacity; information as a count undefined (H9).
+
+### NT2-c3 Record conflicts against round 1 (NT-c1…NT-c6)
+- **R2-1** Round 1 NT-c3 table listed the count form as "2·f·τ". Round 2 states the final expression as N_zc/N_efold; f and τ are only the supplied source.
+- **R2-2** Round 1 NT-c3 cited "in units of GM/c³" for the cancellation. Round 2 replaces it with Q(χ), χ a length ratio; the Kerr-fit Z at χ = 0.67 (2.0161) agrees with Z_obs (2.008), a consistency check of supplied values, not a framework result.
+- No number moves: Z_obs = 2.008, Q_obs = 3.1542, Z_kernel = 3/2, Q_kernel = 3π/4, MISS unchanged [derived].
+- λ = 0.001 [asserted] cancels in Z and Q. α/137 is not used. The quadratic X² − 137X + 402 does not appear.
