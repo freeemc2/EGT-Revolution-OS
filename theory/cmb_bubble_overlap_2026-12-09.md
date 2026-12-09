@@ -115,3 +115,55 @@ All changes follow the instruction and standing rule above.
 - **C5** λ = 0.001 is [asserted] per regate 4c1f9a4; not used in any claim here.
 - **C6** The 64-transfer threshold (§3) differs from the 1024-pairing alternative that ties the supplied ring to the 402 lens; both are recorded; neither is derived.
 - Open: H1 sphere radii and overlap depth; H2 why a neighbor should produce a harmonic family in ℓ; H3 a null from standard cosmology; H4 temperature reference (k_B, energy count); H5 the defined conversion c (meters per cesium count) enters any Planck-law conversion; H6 the peak criterion (3σ) and tolerance (ε = 0.05) are choices.
+
+---
+
+## No-time strip (2026-12-09)
+
+Everything above this line is byte-for-byte the d00d3ac text (SHA-256 `0d5bc37937cf0e648363c3ec419de40f822f6c283e9cf6f04b2df41c87899fb6`). This section is appended under the standing no-time rule. Rules sealed before any file read: SEALED_RULES.md (box: /workspace/egt_audit/no_time_strip/), SHA-256 `26b4676bd2a5f9688c9c9ab666743f4de04f72218cde38c90689276aadb55a2a`, 2026-12-09 05:49:44 EST. Protocol: `protocol/no_time_rule_2026-12-09.md`. Numbers: box `compute/rebuild_out.txt`.
+
+Rule (verbatim): "Time is not a dimension, not a rate, not a duration. It is only a count of completed transfers. The speed of light is not a speed — it is a count ratio (length count over transfer count) and carries no independent physical content." If a result cannot be rebuilt without time, the missing count is named; no conversion is inserted.
+
+Reference definitions used below [supplied: SI 2019, exact by definition]: Δν_Cs = 9 192 631 770 cesium crossings per second (defines the second); c = 299 792 458 m per second (defines the meter); h = 6.62607015×10⁻³⁴ J·s (defines the kilogram); k_B = 1.380649×10⁻²³ J/K (defines the kelvin). In count form the second is 9 192 631 770 cesium crossings, and c = 299 792 458 / 9 192 631 770 = 0.0326122557 m per cesium crossing, a count ratio [derived].
+
+### NT-b1 The 2.725 K hinge — strip chain
+| Step | Postulate it leans on | Strip | Count form | Label |
+|---|---|---|---|---|
+| T (kelvin) | temperature = mean energy per mode, k_B·T | the kelvin is defined by k_B in J | T enters only as k_B·T | supplied (definition) |
+| k_B·T (joule) | energy reference J = kg·m²·s⁻² | the J needs kg (from h), m (from c) and s (from Δν_Cs) | k_B·T/h = a crossing count per second | derived |
+| per second | the cesium second | s = 9 192 631 770 cesium crossings | θ_Cs = k_B·T/(h·Δν_Cs) = thermal crossings per cesium crossing | derived |
+| c | — | c does not enter k_B·T/h | c absent from θ_Cs | derived |
+
+Result [derived from supplied T and the exact SI definitions]:
+- θ_Cs = k_B·T/(h·Δν_Cs) = **6.176663** thermal crossings per cesium crossing at T = 2.725 K (6.177796 at the code value 2.7255 K).
+- Equivalently 1 K ≡ 2.266665 crossings per cesium crossing; h·Δν_Cs/k_B = 0.441177 K [derived; exact definitions].
+- On a wavenumber (crossings per length) axis: θ_cm = k_B·T/(h·c) = 1.893970 per cm. Here c only converts the cesium count to a length count [derived].
+- The only measured content of "2.725 K" is the position of the spectrum on the crossing axis relative to the cesium crossing count: θ_Cs = 6.1767. The kelvin, the joule, h and k_B are definitions [derived].
+
+### NT-b2 The Planck form in counts
+- Mode occupation n(x) = 1/(e^x − 1) is a count: photons per mode [supplied form: Planck law]. Here x = hν/(k_B·T) = (photon crossings per cesium crossing)/θ_Cs is a ratio of two crossing counts, and the cesium count cancels in x [derived].
+- The peak of x³·n(x) is x = 2.82144 (§5) [derived]. Its crossing position is x_peak·θ_Cs = 17.4271 crossings per cesium crossing, or x_peak·θ_cm = 5.3437 per cm on the wavenumber axis [derived].
+- c enters only the intensity normalization per area, per steradian and per spectral interval (2hν³/c²), and the conversion of a wavenumber or wavelength axis to a crossing axis. Neither enters x, n(x) or x_peak [derived].
+
+### NT-b3 Per-occurrence status in this file (lines above the strip)
+| Line(s) | Token | Status |
+|---|---|---|
+| 4 | "time-based quantity", c | stripped (sealed convention; c named as a count ratio) |
+| 31, 33 | "time-based quantity", paraphrase notes | stripped (meta-text) |
+| 32 | c in the paraphrased energy-density formula | stripped (named as the defined conversion; not used in any claim) |
+| 75 | ν axis ("wave crossings per reference count") | rebuilt: ν → crossings per cesium crossing; x = ν/(k_B·T/h), with the cesium count cancelling (NT-b2) |
+| 76 | "needs h, k_B and c" to convert to x | rebuilt: x needs only θ_Cs (k_B/h are definitions); c is needed only for a wavenumber axis or for intensity normalization (record conflict R1) |
+| 29, 39, 80, 114 | 2.725 K / 2.7255 K | rebuilt as θ_Cs (NT-b1); missing count M-b1 |
+| 100–106 | GHz, Hz, H_0, "timescale", "rate", "cesium second" | stripped (change log of removed terms) |
+| 117 | H4 (k_B, energy count), H5 (c in the Planck conversion) | rebuilt (NT-b1, NT-b2); H5 narrowed (R2) |
+
+### NT-b4 Missing counts (not replaced by any conversion)
+- **M-b1:** a framework count that sets θ_Cs = 6.1767, i.e. thermal crossings per framework transfer. There is no map from ring steps (Δρ = 1/16, 64 per closure) to photon crossings, and the cesium crossing is a chosen reference count. So 2.725 K stays a supplied hinge, now reduced to one dimensionless ratio [derived reduction; value supplied].
+- **M-b2:** a count map from N_complete = 64 (§3) to a crossing position or a multipole ℓ. This was already missing (§7) and is unchanged.
+- The K rule (§4) uses ℓ (an integer count) only and carries no time quantity [derived].
+
+### NT-b5 Record conflicts
+- **R1** §5 line 76 says converting to x "needs the supplied constants h and k_B and the defined conversion c". After the strip, x needs only θ_Cs. h and k_B appear only as the defining ratio k_B/h, and c is not needed unless the spectrum is tabulated on a wavenumber or wavelength axis [derived].
+- **R2** §9 H5 ("c … enters any Planck-law conversion") is narrowed. c enters the intensity normalization and the axis conversion, but not n(x), x or x_peak [derived].
+- No number above the strip moves. x_peak = 2.82144, K = 2 on (220, 540, 810), and the null P(K = 2) = 0.8416 are unchanged [derived].
+- λ = 0.001 [asserted] is not used. α/137 is not used, and the quadratic X² − 137X + 402 does not appear.
