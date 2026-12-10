@@ -45,3 +45,71 @@ Let R = {r_1, …, r_n} be n distinct rocks (S2). The index on r_j is a label fo
 
 ## 6. Verdict
 CLOSED. Break criteria (sealed): the floor used no input beyond Levels 1–2 except as labeled SUPPLIED (S1, L2-S1). 2^n − 1 came from n distinct rocks plus E/union counting (M2–M6). M_n is stated not to be the simultaneous block count (O2, O3). n is stated free (O4). Levels 1–2 are cited, not re-derived, and not contradicted.
+
+## Strip-and-Rebuild Re-Run (2026-12-10, Supersedes Prior Seal)
+
+Brief t104u (t103u strip-and-rebuild; t102u reach-back to re-sealed Levels 1–2). Seal: `rerun_L1_L4/level3/SEALED_RULES.md`, SHA-256 `12f6dcc25f3d1b67e339fa8ca99d7b92ad2cd292ef519326437b38c02b97586c`, sealed before this file was read. Other files read: re-sealed Level 1 (`aaa8768`) and Level 2 (`8cbfa71`). The section above (old seal, file SHA-256 `852f7aec…`) is kept byte-for-byte and is superseded here.
+Labels: DERIVED, SUPPLIED, ASSERTED, EJECTED, CONDITIONAL (correct count given named extensions X1, X2, X3).
+
+### G1. Base carried from re-sealed Levels 1–2
+AX (SUPPLIED). A ≠ B, disjointness (DERIVED). Set frame, 0–2 counting (SUPPLIED). X1: n ≥ 2 distinct rocks (SUPPLIED extension). X2: AX applies to merged blocks (SUPPLIED extension). k = count of acts, k + b = n, c(S) = |S| − 1 (DERIVED at n = 2; CONDITIONAL on X1+X2). Per-event position SUPPLIED (AX form). Slot persistence, non-completion: EJECTED. Rock "not opened": ASSERTED boundary. All counts below use the set reading (no slot persistence).
+
+### G2. Enumeration (set reading, `rerun_L1_L4/level3/check_l3.py`, n = 1…7)
+| n | blocks reachable over all histories | 2^n − 1 | blocks in one complete history | 2n − 1 | max blocks at once | complete histories | reachable blocks containing a fixed rock | 2^(n−1) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 | 1 |
+| 2 | 3 | 3 | 3 | 3 | 2 | 1 | 2 | 2 |
+| 3 | 7 | 7 | 5 | 5 | 3 | 3 | 4 | 4 |
+| 4 | 15 | 15 | 7 | 7 | 4 | 18 | 8 | 8 |
+| 5 | 31 | 31 | 9 | 9 | 5 | 180 | 16 | 16 |
+| 6 | 63 | 63 | 11 | 11 | 6 | 2,700 | 32 | 32 |
+| 7 | 127 | 127 | 13 | 13 | 7 | 56,700 | 64 | 64 |
+Every single history (every one, not on average) shows exactly 2n − 1 blocks; 0 exceptions.
+
+### G3. Strip of the Mersenne 2^n − 1 (mandatory audit)
+- Pure two-rock AX (n = 2): the blocks are {A}, {B}, {A, B}: 3 = 2^2 − 1 = 2·2 − 1. One history, one act. Here the per-history count, the reachable count and the Mersenne value coincide. DERIVED from AX alone.
+- n ≥ 3: a single history yields 2n − 1 blocks (DERIVED count, CONDITIONAL on X1+X2), and at most n blocks exist at once (b ≤ n). 2^n − 1 appears only when blocks are pooled across *all* histories: S counts if *some* sequence of AX acts produces S. That pooling is not an AX act and is not in X1 or X2. It is a third extension:
+  - X3 (SUPPLIED, ensemble quantification, quarantined): "count every block reachable in some history, pooled over all histories, overlaps allowed." (Old L3-S1 reading, now named as an extension.)
+  - Given X1+X2+X3: reachable blocks = non-empty subsets of R (M1–M3), count 2^n − 1 (M4), recurrence M_n = 2M_{n−1} + 1 (M5), o_n = 2^(n−1) (M6), size split Σ C(n, j) (M7). All CONDITIONAL, all exact (enumeration above, 0 mismatches n = 1…7).
+- Status test on X3 as a *physical* rule (old L3-S1 + §5 open item "why the overlap count is the physical count"): the merge runs without pooling across histories; nothing in AX, X1 or X2 selects the pooled count over the per-history 2n − 1 or the per-state b. So "2^n − 1 is the physical floor count of the merge" is EJECTED. 2^n − 1 survives only as a CONDITIONAL combinatorial count of the X3 ensemble.
+- Slot persistence (ejected at Level 2) does not affect any count in this level: reachable sets and per-history counts are the same in both readings.
+
+### G4. Strip of the floor
+- F1 |S| ≥ 1: DERIVED (blocks are non-empty, re-sealed L2).
+- F2 floor attained by singletons, c = 0: DERIVED (AX inputs are {A}, {B}).
+- F3 no downward operation: DERIVED (AX has one output form, a union; no split form exists).
+- F4 reverse decomposition terminates at |S| = 1 after |S| − 1 steps: n = 2 DERIVED ({A, B} → {A}, {B}, 1 step); general CONDITIONAL on X1+X2.
+- F5 "a rock cannot have parts" (SUPPLIED from S1): EJECTED. Level 1's "not opened" is now an ASSERTED boundary, and the merge runs without any claim that a rock has no parts; it only never opens one. What survives (DERIVED): AX gives no operation inside a rock, so counts stop at |S| = 1, c = 0. Indivisibility of a rock is not claimed.
+
+### G5. Strip of every other old item
+- L3-S1 overlap-count reading: SUPPLIED → SUPPLIED as named extension X3 (combinatorial count) and EJECTED as physical selection rule (G3).
+- M1 every block is a subset of R: DERIVED (n = 2); CONDITIONAL on X1+X2.
+- M2 every non-empty subset is reachable in some history: CONDITIONAL on X1+X2 ("some history" is X3's quantifier; reachability of one named S by one explicit sequence is X1+X2 only).
+- M3–M7: CONDITIONAL on X1+X2+X3 (were DERIVED).
+- M8 values: M_2 = 3 DERIVED (AX); M_1 = 1 degenerate (one rock, no AX act); M_3 = 7, M_4 = 15 CONDITIONAL.
+- O1 2^n − 1 counts possible blocks across histories with overlap: DERIVED as a statement about X3 (it says what X3 counts).
+- O2 simultaneous b ≤ n < 2^n − 1 for n ≥ 2: DERIVED (CONDITIONAL on X1+X2 for n ≥ 3).
+- O3 one history = 2n − 1, equal to 2^n − 1 only at n = 1, 2: DERIVED (enumeration, every history, n = 1…7). Promoted: it is now the main per-history count of the floor level.
+- O4 n free: DERIVED; n is the free parameter of X1.
+- O5 no primality, no 64, 32, ring, polarity, geometry, π: unchanged.
+
+### G6. Delta vs Old Seal
+| Item | Old label | New label | Reason |
+|---|---|---|---|
+| F1, F2, F3 | DERIVED | DERIVED | unchanged; chains now rest on re-sealed L2 |
+| F4 decomposition terminates | DERIVED | DERIVED at n = 2; CONDITIONAL on X1+X2 | general n needs X1, X2 |
+| F5 rock has no parts | SUPPLIED | EJECTED | L1 "not opened" is only an ASSERTED boundary; merge runs without indivisibility |
+| Floor "counts stop at \|S\| = 1, c = 0" | DERIVED given S1 | DERIVED (no S1 dependence) | AX has no operation inside a rock |
+| L3-S1 overlap count | SUPPLIED | SUPPLIED as X3 (ensemble extension) | pooling across histories is not an AX act |
+| "2^n − 1 is the physical floor count" | open / implied by verdict | EJECTED | nothing selects the pooled count over 2n − 1 per history or b per state |
+| M1 | DERIVED | DERIVED (n = 2) / CONDITIONAL X1+X2 | general n |
+| M2 | DERIVED | CONDITIONAL X1+X2 (existential = X3) | "some history" is ensemble |
+| M3–M7 (M_n = 2^n − 1, o_n = 2^(n−1), recurrence, Σ C(n, j)) | DERIVED | CONDITIONAL on X1+X2+X3 | require the ensemble pooling |
+| M8 M_2 = 3 | DERIVED | DERIVED from AX alone | per-history = pooled at n = 2 |
+| M8 M_3, M_4 | DERIVED | CONDITIONAL | as M3–M7 |
+| O1 | DERIVED | DERIVED (describes X3) | unchanged in content |
+| O2, O4, O5 | DERIVED / not claimed | unchanged | — |
+| O3 per history 2n − 1 | DERIVED | DERIVED, promoted to the per-history floor count | every history, n = 1…7, 0 exceptions |
+
+### G7. Re-run verdict
+CLOSED (narrowed). The floor survives: counts stop at |S| = 1, c = 0, no downward operation (DERIVED). Rock indivisibility is EJECTED. Per history the merge shows 2n − 1 blocks and at most n at once (DERIVED, CONDITIONAL on X1+X2 for n ≥ 3). The Mersenne 2^n − 1 and o_n = 2^(n−1) survive only as CONDITIONAL counts of the named ensemble extension X3; as a physical floor count of the merge they are EJECTED. From AX alone (n = 2) the only Mersenne value is 3. n stays free. Not used: time, c, velocity, λ, δ, α, 1/137, r = 2.5, the circular quadratic, decimal π.
