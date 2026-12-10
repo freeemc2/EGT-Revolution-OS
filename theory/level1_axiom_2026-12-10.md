@@ -36,3 +36,55 @@ Labels: DERIVED (follows from supplied inputs by the stated steps), SUPPLIED (in
 
 ## 5. Verdict
 CLOSED. Break criteria (sealed): no input beyond S1–S4 was needed, and 2, 1 and C(n, 2) came without ordering, direction or any excluded item.
+
+## Strip-and-Rebuild Re-Run (2026-12-10, Supersedes Prior Seal)
+
+Brief t104u (re-run under the t103u strip-and-rebuild standard; t102u reach-back). Seal: `rerun_L1_L4/level1/SEALED_RULES.md`, SHA-256 `5712b7bbb6739acd77493379b7c18779335b608a8034939bfd6e8320fd7fd01c`, sealed before this file was read. The section above (old seal, file SHA-256 `cc74d7fb…633b`) is kept byte-for-byte and is superseded by this section.
+Labels: DERIVED (follows from the two-rocks merge by counting, shown), SUPPLIED (needed to state the merge at all; named, not reduced), ASSERTED (stated, not shown), EJECTED (cannot be rebuilt from the two-rocks merge, or the merge runs without it).
+
+### R1. Rebuild base
+- AX (SUPPLIED, the axiom): two rocks A, B and the single act E(A, B) = (A ∪ B, ∅). This is the only primitive. Level 1 is the state before the act.
+- Status test (sealed): if the two-rocks merge runs without an item, eject it; if the merge cannot be written without it, it is foundational (SUPPLIED) or follows from it (DERIVED).
+
+### R2. Strip of each old item
+- S1 rock = one-member set {X}. Core: the axiom writes E with ∪ and ∅, so rocks must be things that ∪ can combine and that can be absent (∅). The merge cannot be written without this.
+  - "A rock is represented by {X}", with ∪, ∩, ∅ and |·|: SUPPLIED (representational frame of AX; foundational by the status test). It was SUPPLIED before and stays SUPPLIED, but it is now named as the set-notation frame of the axiom, not as a separate physical input.
+  - "Nothing inside a rock is opened": ASSERTED boundary (a statement of what Level 1 leaves out; no content). Rock atomicity as a *floor* is not claimed here (Level 3).
+- S2 A ≠ B. Core: the axiom says *two* rocks. If A = B then {A} ∪ {B} = {A}, |{A} ∪ {B}| = 1 ≠ 2, so there would be one rock, not two. So A ≠ B follows from the count "two" plus the S1 frame and S4 counting.
+  - S2 for the pair: SUPPLIED → DERIVED (from "two" + S1 + S4).
+  - S2 "pairwise for n rocks": EJECTED as Level 1 content (rests on n > 2, see D6).
+- S3 k = 0. Core: k is "number of completed E acts". A counter of completions is defined only once E acts are counted, which is Level 2's subject. At Level 1 no act has happened and no counter has been built, so the value "k = 0" names an object that does not exist yet.
+  - "k = 0": EJECTED from Level 1 (moved to Level 2, where it must be rebuilt as the count of acts before the first act).
+  - "No action has occurred at Level 1": kept as ASSERTED boundary (Level 1 is defined as the pre-act state of AX; no content).
+- S4 integer counting and equality. Core: "two rocks" cannot be stated without the counts 1 and 2 and without equality (needed to say A ≠ B). The merge cannot be written without it.
+  - Counting 0, 1, 2 and equality (reflexive, symmetric): SUPPLIED (foundational), unchanged label, now named as the count frame of AX.
+  - General integer counting beyond 2 at Level 1: not needed by the two-rock merge; kept only as part of the SUPPLIED frame and used below only inside the quarantined extension X1.
+- D1 distinction symmetric and irreflexive: DERIVED from S4 equality. Unchanged.
+- D2 {A} ∩ {B} = ∅: DERIVED from S1 frame + S2 (now itself derived). Unchanged label; its chain is shorter (S2 no longer an input).
+- D3 disjointness ⇔ distinction: DERIVED. Unchanged.
+- D4 |{A} ∪ {B}| = 2: DERIVED. Unchanged. (It is the axiom's own count read back.)
+- D5 one unordered pair from two rocks: DERIVED. Unchanged.
+- D6 P(n) = C(n, 2) for n rocks. Core: the induction step "add rock n + 1" adds a rock. The two-rocks axiom has two rocks, and E never makes a rock: from ({A}, {B}) the reachable states are exactly 3, namely ({A}, {B}), ({A, B}, ∅), (∅, {A, B}) (enumerated), with at most 1 act and no third rock. So n > 2 cannot be produced from AX, and the two-rock merge runs without it.
+  - C(n, 2) as a derived count of the axiom: DERIVED → EJECTED.
+  - It survives only as X1 (SUPPLIED extension, quarantined): "there are n ≥ 2 rocks, pairwise distinct, and AX applies to any two of them." Under X1, P(n) = n(n − 1)/2 is a correct count (enumeration check n = 1…10, 0 mismatches) and is labeled CONDITIONAL on X1, not DERIVED from two rocks.
+- D7 values C(2, 2) = 1, C(3, 2) = 3, C(4, 2) = 6: n = 2 value DERIVED (= D5); n = 3, 4 values CONDITIONAL on X1 (DERIVED → EJECTED as derived).
+
+### R3. Delta vs Old Seal
+| Item | Old label | New label | Reason |
+|---|---|---|---|
+| S1 {X} frame, ∪, ∩, ∅, \|·\| | SUPPLIED | SUPPLIED (foundational frame of AX) | E cannot be written without ∪ and ∅; renamed as notation of the axiom, not a separate input |
+| S1 atomicity "not opened" | SUPPLIED | ASSERTED boundary | carries no content at Level 1; floor claim belongs to Level 3 |
+| S2 A ≠ B (pair) | SUPPLIED | DERIVED | A = B gives \|{A} ∪ {B}\| = 1, contradicting "two" |
+| S2 pairwise for n rocks | SUPPLIED | EJECTED (→ X1 SUPPLIED extension) | rests on n > 2, not in the axiom |
+| S3 k = 0 | SUPPLIED | EJECTED from Level 1 | no completion counter exists before E is counted; moved to Level 2 for rebuild |
+| S3 "no action yet" | SUPPLIED | ASSERTED boundary | definition of the pre-act state, no content |
+| S4 counting 0–2, equality | SUPPLIED | SUPPLIED (foundational) | "two" and "≠" cannot be stated without it |
+| D1, D3, D4, D5 | DERIVED | DERIVED | unchanged |
+| D2 | DERIVED | DERIVED | unchanged; chain now rests on derived S2 |
+| D6 C(n, 2), n > 2 | DERIVED | EJECTED as derived; CONDITIONAL on X1 | two-rock merge reaches 3 states, ≤ 1 act, never makes a rock; n > 2 is not produced |
+| D7 n = 2 | DERIVED | DERIVED | = D5 |
+| D7 n = 3, 4 | DERIVED | CONDITIONAL on X1 | as D6 |
+| X1 multi-rock extension | (implicit in S2, D6) | SUPPLIED (new, named, quarantined) | every later level uses n rocks; this is now an explicit labeled input |
+
+### R4. Re-run verdict
+CLOSED (narrowed). Level 1 = two rocks, distinct (DERIVED from "two"), disjoint, one unordered pair, with the set frame and 0–2 counting SUPPLIED as the notation of the axiom. k = 0 is EJECTED from Level 1 (to Level 2). General n and C(n, 2) are EJECTED as derived and survive only as the named SUPPLIED extension X1. Not used: time, c, velocity, λ, δ, α, 1/137, r = 2.5, the circular quadratic, decimal π.
