@@ -132,3 +132,68 @@ Test 2b verdict: CLOSED on complete histories (b = 1, k = n − 1) using Level 2
 - RC-W1. Part 1 B3 says slot identity has no count consequence in Levels 1–3. Part 2 W6 shows that it does once slots are labeled (n final states against 1). B3 stands for the counts it lists (k, b, c(S), |A ∪ B|, M_n, o_n), which remain receiver-invariant.
 - RC-W2. Part 1 §4 lists P-gap-1 and P-gap-2 as new primitives. Part 2 finds both inside sealed Levels 1–2 (W4, W5, W8) and P6 (W15), with no new primitive.
 - RC-W3. Part 1 §6 records two-signed P as BROKE. Part 2 records it as CLOSED on complete histories, and keeps the W11 and W17 residuals.
+
+## Strip-and-Rebuild Re-Run (2026-12-10, Supersedes Prior Seal)
+
+Brief t104u (t103u strip-and-rebuild; t102u reach-back to re-sealed Levels 1–2). Seal: `rerun_L1_L4/level4/SEALED_RULES.md`, SHA-256 `c2498e160ddf7744f5aac9b1a27fdd691205ecec344575c98229d4905f989d30`, sealed before this file was read. Other files read: re-sealed Levels 1–3 (`aaa8768`, `8cbfa71`, `bd74c0e`). Parts 1 and 2 above (old seals `5c06f11a`, `1eb45efd`; file SHA-256 `39014761…`) are kept byte-for-byte and are superseded here.
+Labels: DERIVED, SUPPLIED, ASSERTED, EJECTED, CONDITIONAL (given named extensions X1, X2, or the gauge G).
+
+### H1. Base carried from re-sealed Levels 1–3
+AX (SUPPLIED) with its per-event position (SUPPLIED, AX form: in E(A, B) the output A ∪ B takes A's position, ∅ takes B's). X1, X2 (SUPPLIED extensions). Cross-event slot persistence: EJECTED at Level 2. "One acts on the other": EJECTED from Level 2. Non-completion / +0: EJECTED at Level 2. X3 ensemble and 2^n − 1: CONDITIONAL only, not used here.
+
+### H2. Slot identity rebuilt without persistent slots (mandatory audit, W4/W5)
+- Old W4 labelled slots by their k = 0 rock and old W5 took persistence from L2-S2's text. L2-S2's persistence is now EJECTED, so W5 has no support and W4 as stated falls with it.
+- Rebuild (reach-back to AX per-event position + X1 + X2 only, no new primitive): define the *lineage* of a block.
+  - A rock {r} starts lineage r (L1: rocks distinct, so lineages are distinct).
+  - In an act E(A, B), AX's own form puts A ∪ B in A's position, so A ∪ B carries A's lineage; B's position gets ∅, which is not a block, so B's lineage ends (it can never be an input again under X2).
+  - Untouched blocks are unchanged sets, so they keep their lineage by content.
+  - This needs no address that outlives an act: each act reads roles from its own ordered pair, and blocks are identified by content (distinct rock sets).
+- Computed (`rerun_L1_L4/level4/check_l4.py`, n = 2…6, lineage reading, no slots): histories 2, 12, 144, 2,880, 86,400 = n!(n − 1)!; final block carries each of the n lineages in (n − 1)!² histories (1, 4, 36, 576, 14,400). Identical to old W6.
+- Verdict: slot identity survives as lineage identity. W4: DERIVED → DERIVED (rebuilt on AX per-event position + X1 + X2; no longer on L2-S2 persistence). W5 slot persistence: SUPPLIED → EJECTED (replaced by lineage, which does the same counting work).
+- Without AX's per-event position (pure set reading, 1/2^(n−1) as many histories: 1, 3, 18, 180, 2,700) no act has a receiver, no lineage exists, and no polarity of any kind can be defined. So the whole two-signed result is CONDITIONAL on the per-event position being part of AX's form. That piece is SUPPLIED, not DERIVED.
+
+### H3. σ on complete histories (mandatory audit, W12–W16)
+- Lineage graph: nodes = n lineages, edge per act {receiver lineage, donor lineage}. Computed: a tree in every complete history (0 failures, n = 2…6), 2-colourable uniquely up to one global flip; σ(e) = η(receiver lineage) agrees with τ on every pair of acts sharing a lineage (0 inconsistencies).
+- Relative signs τ(e, f) and σ(e)σ(f) for any two acts in a complete history: DERIVED (CONDITIONAL on X1+X2; on AX per-event position).
+- W15 σ(e_{k=1}) = +1: existence and uniqueness of the k = 1 act DERIVED; the value +1 is a gauge choice G (SUPPLIED). Old file called it a naming convention but listed W15 as DERIVED; now split: uniqueness DERIVED, sign SUPPLIED (G).
+- W16 absolute σ ∈ {+1, −1} and m = Σσ distribution: CONDITIONAL on G. Computed under G: n = 3: m = 0 (6), 2 (6); n = 4: −1 (48), 1 (72), 3 (24); n = 5: −2 (360), 0 (1,320), 2 (1,080), 4 (120); n = 6: −3 (2,880), −1 (26,640), 1 (39,600), 3 (16,560), 5 (720). Identical to old W16. Gauge-free content (DERIVED): the unordered pair {m, −m} per history, and m ≡ k (mod 2).
+- n = 2 (AX alone): one act, one edge, σ = +1 by G, m = 1. Two-signed content (both values attained, m not fixed by k) needs n ≥ 3, so it rests on X1+X2.
+
+### H4. Strip of Part 1
+- P1 before/after of one act: DERIVED (restated on blocks: {A, B} → {A ∪ B}; Δb = −1, Δk = +1). The "two occupied slots / one ∅ slot" wording rests on ejected slot persistence and is dropped; per-event ∅ position is AX form (SUPPLIED).
+- P2 before ≠ after, P3 strict inclusion, P4 no inverse act, P7 both inputs point up: DERIVED, unchanged.
+- P5 value set {0, +1}: the 0 branch is the non-completion event, EJECTED at Level 2. Value set per act = {+1}. P5: DERIVED → partly EJECTED (0 removed).
+- P6 k ranks the states of one history: DERIVED at n = 2; CONDITIONAL on X1+X2.
+- Route A null, Route C null, Route E rejection: DERIVED, unchanged. Route D: moot (its object, non-completion, is ejected).
+- B1 unordered output set: DERIVED. B2 receiver/donor ± inside an act "conditional on slots persisting": now DERIVED on lineage (H2), no persistence needed. B3 Level 1–3 counts receiver-invariant: DERIVED, unchanged. B4 "no orientation in Levels 1–3": DERIVED for label-based orientation; superseded for history-based orientation by H3.
+- Part 1 verdict "two-signed P BROKE": superseded (H3).
+
+### H5. Strip of Part 2 items not covered above
+- W1 rock identity persists inside blocks, W2 rock distinction alone does not name the receiver: DERIVED, unchanged.
+- W3 receiver role is a property of the ordered act: DERIVED from AX per-event position (SUPPLIED) — previously cited L2-S2 (which bundled persistence).
+- W6 count weight: DERIVED on lineage (H2), CONDITIONAL on X1+X2.
+- W7 donor inert afterwards: DERIVED (donor position gets ∅; ∅ is not a block; X2 acts on blocks only). No persistence needed.
+- W8 receiver/donor read per act, W9 only the receiver/donor split carries count: DERIVED on lineage.
+- W10 no same-pair reference, W11 label-based alignment fails, W12 τ, W13 tree, W14 2-colouring, W17 forest residual: DERIVED, now on the lineage graph (0 failures, n = 2…6).
+
+### H6. Delta vs Old Seal
+| Item | Old label | New label | Reason |
+|---|---|---|---|
+| W5 slot persistence | SUPPLIED (L2-S2 text) | EJECTED | L2 cross-event persistence ejected; replaced by lineage |
+| W4 slot identity | DERIVED (S2 + L2-S1 slots) | DERIVED as lineage identity, on AX per-event position + X1 + X2 | same counts (n!(n − 1)!, (n − 1)!² per final label) with no persistent addresses |
+| Per-event position as base of all polarity | implicit in L2-S2 | SUPPLIED (AX form), named | pure set reading has no receiver and no polarity |
+| W3, W6, W7, W8, W9 | DERIVED (via L2-S2) | DERIVED via lineage; CONDITIONAL X1+X2 for n ≥ 3 | persistence not needed |
+| W12–W14, W17 | DERIVED (slot graph) | DERIVED (lineage graph) | tree/2-colouring/τ reproduced, 0 failures |
+| W15 σ(e_{k=1}) = +1 | DERIVED (with convention note) | uniqueness DERIVED; sign SUPPLIED as gauge G | the +1 is a choice; the other choice gives m ↦ −m |
+| W16 absolute σ, m distribution | DERIVED | CONDITIONAL on G; gauge-free {m, −m} and m ≡ k (mod 2) DERIVED | absolute sign is gauge |
+| Two-signed content at n = 2 | (not split) | trivial (one act, m = 1) | non-trivial ±1 needs n ≥ 3 (X1+X2) |
+| P1 slot wording | DERIVED | DERIVED on blocks; slot wording dropped | rests on ejected persistence |
+| P5 value set {0, +1} | DERIVED | {+1}; the 0 branch EJECTED | non-completion ejected at Level 2 |
+| P6 | DERIVED | DERIVED (n = 2) / CONDITIONAL X1+X2 | general n |
+| B2 | DERIVED conditional on slot persistence | DERIVED on lineage | condition removed |
+| Route D | DERIVED rejection | moot | object ejected |
+| P2, P3, P4, P7, B1, B3, Routes A, C, E, W1, W2, W10, W11 | DERIVED | DERIVED | unchanged |
+| Part 1 verdict "σ BROKE" / Part 2 "σ CLOSED" | BROKE → CLOSED | CLOSED, CONDITIONAL on AX per-event position and gauge G | see H2, H3 |
+
+### H7. Re-run verdict
+CLOSED (narrowed). The one-way before → after arrow is DERIVED, with per-act value {+1} only (the 0 branch is ejected). Slot identity survives only as lineage identity, rebuilt from AX's per-event position plus X1 + X2; persistent slots are EJECTED. Relative signs between acts on complete histories are DERIVED from the lineage tree. The absolute σ ∈ {+1, −1} and the m distribution are CONDITIONAL on the gauge G (σ(e_{k=1}) = +1, SUPPLIED). Non-trivial two-signed content needs n ≥ 3. Not used: time, c, velocity, λ, δ, α, 1/137, r = 2.5, the circular quadratic, decimal π, 64, 32.
