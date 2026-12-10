@@ -48,3 +48,68 @@ What it does not give:
 
 ## 5. Verdict
 CLOSED. Break criteria (sealed): no polarity, ordering, time, geometry, or 2^n − 1 floor was needed; k = n − b (T6) and c(S) = |S| − 1 (T9) came from E plus Level 1 alone; no Level 1 item was contradicted.
+
+## Strip-and-Rebuild Re-Run (2026-12-10, Supersedes Prior Seal)
+
+Brief t104u (t103u strip-and-rebuild; t102u reach-back to re-sealed Level 1 only). Seal: `rerun_L1_L4/level2/SEALED_RULES.md`, SHA-256 `a31b5bfa77001d1028265e42d2be29926cacc462e2a992d97fb619d137159c4e`, sealed before this file was read. Only other file read: re-sealed Level 1 (commit `aaa8768`). The section above (old seal, file SHA-256 `0c625f84…`) is kept byte-for-byte and is superseded here.
+Labels: DERIVED, SUPPLIED, ASSERTED, EJECTED, and CONDITIONAL (correct count, but only given a named SUPPLIED extension X1/X2).
+
+### Q1. Base carried from re-sealed Level 1
+AX (SUPPLIED): two rocks A, B; E(A, B) = (A ∪ B, ∅). A ≠ B (DERIVED). {A} ∩ {B} = ∅ (DERIVED). Set frame and 0–2 counting (SUPPLIED, foundational). X1 (SUPPLIED extension, quarantined): n ≥ 2 pairwise distinct rocks, AX applies to any two. k = 0 arrives EJECTED from Level 1 and must be rebuilt here.
+
+### Q2. Strip of E(A, B) = (A ∪ B, ∅) and slot persistence (mandatory audit)
+Three distinct pieces were bundled in old L2-S2:
+1. Merge content {A, B} → A ∪ B. In AX. DERIVED facts about it: A ∪ B ≠ ∅, |A ∪ B| = |A| + |B| (L1 D2/D4). As a set, A ∪ B = B ∪ A.
+2. Per-event position: the output is an ordered pair whose first entry sits where A sat and second entry (∅) sits where B sat. This is the written form of AX itself. Label: SUPPLIED (part of the axiom's form). Check: from ({A}, {B}) both ({A, B}, ∅) and (∅, {A, B}) are reachable (Level 1 re-run enumeration), so at n = 2 the positional reading gives 2 outcomes where the set reading gives 1.
+3. Cross-event slot persistence: for n > 2 states, (a) the emptied slot stays as a permanent addressable ∅, (b) untouched slots keep their addresses, (c) AX's output pair is written back into the same addresses it was read from, at every later act. With two rocks there is exactly one act (Level 1 re-run: 3 states, ≤ 1 act), so cross-event persistence never arises in AX; it is not in X1 either (X1 says AX applies to any two rocks, not where its output is stored).
+   - Status test, computed (`rerun_L1_L4/level2/check_l2.py`, n = 2…6): every Level 2 count — k, b, k + b = n, Σ c(S) = k — is identical under the slot-persistent reading and the pure set-of-blocks reading, 0 violations in both (slot histories 2, 12, 144, 2,880, 86,400; set-partition chains 1, 3, 18, 180, 2,700; the slot histories project onto exactly the set chains). Level 2 runs without slot persistence.
+   - Verdict: cross-event slot persistence is EJECTED from Level 2 (not rebuilt from the two-rocks merge; not needed by any Level 2 count). Old L2-S2 bundled it as SUPPLIED; it no longer stands as a Level 2 primitive.
+   - Recorded consequence (DERIVED count, for downstream): slot-labelled complete histories = n!(n − 1)!; set-partition chains = n!(n − 1)!/2^(n−1). The factor 2^(n−1) is exactly one receiver/donor bit per act and exists only with slot positions.
+
+### Q3. Strip of every old item
+- L2-S1 block = non-empty set of rocks: DERIVED for the AX output (A ∪ B is a non-empty set of rocks). Was SUPPLIED.
+- L2-S1 state = n slots each holding a block or ∅: EJECTED as Level 2 primitive (slot persistence, Q2). Replaced by: state = set of pairwise disjoint non-empty blocks (DERIVED reading, CONDITIONAL on X1 for n > 2).
+- L2-S1 initial b = n singletons: n = 2 DERIVED (AX input ({A}, {B})); general n CONDITIONAL on X1.
+- k = 0 (from Level 1): rebuilt. k := number of AX acts that have occurred (count frame applied to acts). Before the first act, k = 0. DERIVED (definition + count), now at Level 2 where acts exist.
+- L2-S2 E acts on two disjoint non-empty blocks: disjointness DERIVED (L1 D2 for rocks; T3 for blocks). E on non-singleton blocks: the two-rock axiom never applies E to an output (one act only), so applying AX to merged blocks is a second extension, X2 (SUPPLIED, quarantined): "AX applies to any two disjoint blocks, not only rocks." Old L2-S3 had this as a SUPPLIED clause; it is now named and isolated.
+- L2-S2 "one acts on the other": EJECTED from Level 2. The merge content is symmetric (A ∪ B = B ∪ A); the only asymmetry is AX's per-event position (Q2 item 2, SUPPLIED). "Acts/receives" is a Level 4 reading, not Level 2 content.
+- L2-S2 slot persistence: EJECTED (Q2 item 3).
+- L2-S3 completion vs non-completion; +1 / +0: an act of AX is counted +1 (DERIVED: counting acts). A "non-completion" is an event with no AX output; T11 already showed it leaves state and count exactly as "no event". The merge runs without it (status test), so non-completion events and the +0 branch are EJECTED. "Binary completion" reduces to: the count of acts, nothing else.
+- L2-S4 c(S) = acts whose output lies inside S: SUPPLIED bookkeeping definition (no content), unchanged.
+- T1 conservation |A ∪ B| = |A| + |B|: DERIVED (n = 2); blocks CONDITIONAL on X2.
+- T2 E(A, A) excluded: DERIVED (L1 D1/D2). Unchanged.
+- T3 closure (blocks stay disjoint): DERIVED given X2; trivially DERIVED at n = 2 (one block left).
+- T4 one output form, no partial transfer: DERIVED (AX has a single output form). The "binary +0 outcome" part: EJECTED (Q3 L2-S3).
+- T5 k → k + 1, b → b − 1 per act: DERIVED (n = 2: (k, b) = (0, 2) → (1, 1)); general CONDITIONAL on X1+X2. "Non-completion changes nothing": EJECTED with non-completion.
+- T6 k + b = n, k = n − b: n = 2 DERIVED (0 + 2 = 1 + 1 = 2); general CONDITIONAL on X1+X2 (0 violations, n = 2…6, both readings).
+- T7 exactly n − 1 acts, independent of choices: n = 2 DERIVED (1 act); general CONDITIONAL on X1+X2.
+- T8 C(b, 2) choices: n = 2 DERIVED (1); general CONDITIONAL on X1 (L1 D6 now conditional). In the slot reading the ordered count is b(b − 1), and this doubling rides on the per-event position (SUPPLIED in AX).
+- T9 c(S) = |S| − 1, c(A ∪ B) = c(A) + c(B) + 1: n = 2 DERIVED (c({A, B}) = 1 = 2 − 1); general CONDITIONAL on X2.
+- T10 Σ c(S) = k: n = 2 DERIVED; general CONDITIONAL on X1+X2.
+- T11 non-completion indistinguishable from no event: DERIVED; now used as the ejection argument for non-completion.
+- §3 output set symmetric: DERIVED. Before/after = input state/output state of AX: DERIVED (no duration).
+- §3 k, b, c invariant under swapping the emptied slot: DERIVED; now the status-test proof that Level 2 does not need slot positions (Q2).
+
+### Q4. Delta vs Old Seal
+| Item | Old label | New label | Reason |
+|---|---|---|---|
+| L2-S1 block = non-empty set | SUPPLIED | DERIVED | A ∪ B of AX is a non-empty set of rocks |
+| L2-S1 state = n slots with ∅ | SUPPLIED | EJECTED (Level 2 primitive) | slot persistence not in AX/X1; Level 2 counts identical without it (n = 2…6) |
+| L2-S1 initial b = n | SUPPLIED | DERIVED (n = 2) / CONDITIONAL on X1 | general n is the X1 extension |
+| k = 0 | SUPPLIED (Level 1 S3) | DERIVED at Level 2 | k defined as count of AX acts; value before the first act |
+| E per-event position (A ∪ B where A was, ∅ where B was) | bundled in L2-S2 SUPPLIED | SUPPLIED (form of AX) | written form of the axiom; n = 2 gives 2 positional outcomes vs 1 set outcome |
+| Cross-event slot persistence | bundled in L2-S2 SUPPLIED | EJECTED from Level 2 | never arises with two rocks (1 act); not in X1; no Level 2 count uses it |
+| "One acts on the other" | SUPPLIED (wording) | EJECTED from Level 2 | merge content symmetric; actor/receiver is not Level 2 content |
+| E on merged blocks | SUPPLIED (L2-S3 clause) | SUPPLIED as named extension X2 | two-rock AX has one act and never merges an output |
+| Non-completion event, +0 branch | SUPPLIED (L2-S3) | EJECTED | indistinguishable from no event (T11); merge runs without it |
+| +1 per act | SUPPLIED/DERIVED | DERIVED | counting acts |
+| L2-S4 c(S) | SUPPLIED | SUPPLIED (definition) | unchanged |
+| T1, T3, T5, T6, T7, T9, T10 | DERIVED | DERIVED at n = 2; CONDITIONAL on X1+X2 for general n | general n and block merging are named extensions |
+| T8 C(b, 2) | DERIVED | DERIVED at n = 2; CONDITIONAL on X1 | L1 D6 now conditional |
+| T4 no partial transfer | DERIVED (with caveat) | DERIVED | AX has one output form |
+| T4/T5 +0 / non-completion parts | DERIVED | EJECTED | object ejected (T11) |
+| T2, T11, §3 symmetry, before/after | DERIVED | DERIVED | unchanged (T11 now the ejection argument) |
+| New DERIVED count | — | slot histories n!(n − 1)!, set chains n!(n − 1)!/2^(n−1) | receiver/donor bit per act exists only with slot positions |
+
+### Q5. Re-run verdict
+CLOSED (narrowed). Level 2 = the AX act counted: k = number of acts (k = 0 before the first), k + b = n, c(S) = |S| − 1, Σ c = k, one output form — DERIVED at n = 2, CONDITIONAL on X1+X2 for general n. Per-event position stays SUPPLIED as the form of AX. Cross-event slot persistence, "one acts on the other", and the non-completion/+0 branch are EJECTED from Level 2. Not used: time, c, velocity, λ, δ, α, 1/137, r = 2.5, the circular quadratic, decimal π.
