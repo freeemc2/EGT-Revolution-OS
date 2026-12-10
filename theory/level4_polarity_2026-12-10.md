@@ -52,3 +52,83 @@ These are new primitives. They are not derived.
 SPLIT, stated plainly:
 - One-way before → after arrow: CLOSED (DERIVED, P1–P7).
 - Two-signed polarity P, σ ∈ {+1, −1}: BROKE (§4). It needs P-gap-1 and P-gap-2. The running sum m used at Level 6 has no derived σ to sum.
+
+## Part 2 — Widened Reach-Back Test Against Sealed Levels 1 and 2 (t102u, 2026-12-10)
+
+Seal: `level4_polarity/SEALED_RULES_WIDENED.md`, SHA-256 `1eb45efdeb8e857ada0bab9dfaefd765253506d621d73a58a4d9c3ba37131cea`, sealed 2026-12-10 06:01:51 EST, before any file read in this pass. Files read after sealing: `theory/level1_axiom_2026-12-10.md` (`a659e38`), `theory/level2_transfer_2026-12-10.md` (`1d1eaef`), `theory/level3_floor_2026-12-10.md` (`982c943`), `theory/level4_polarity_2026-12-10.md` (`ffab9b3`, Part 1 above, unchanged). Levels 1–3 not modified.
+Rule (t102u): reach back to sealed Levels 1–3 only; no new primitive; no ejection of Level 4. Part 1 is kept byte-for-byte; where Part 2 changes a Part 1 verdict, it is listed in §2.6.
+Labels as in Part 1. Enumeration script and output: `level4_polarity/widened/enum.py`, `enum_out.txt` (box copy).
+
+### 2.1 Test 1 — P-gap-1, slot identity, against Level 1 (and L2-S1/L2-S2)
+- W1 (DERIVED, S2 + T3) Rock identity persists. Every rock is in exactly one block in every state (T3), and rocks are pairwise distinct (S2). Inside A ∪ B, both A and B are present: A ⊊ A ∪ B and B ⊊ A ∪ B (P3).
+- W2 (DERIVED, W1 + P7) Level 1 alone does NOT name the receiver. The after-state, read as its set of blocks, is {A ∪ B} (∅ is not a block, L2-S1). It is the same for E(A, B) and E(B, A), because A ∪ B = B ∪ A (L2 §3). Membership relates both A and B to A ∪ B in the same way (P7). So rock distinction by itself says that A and B both survive inside the union. It does not say which location holds the union.
+- W3 (DERIVED, D1 + L2-S2) The receiver role is a property of the ordered event. L2-S2 defines E on an argument pair (A, B), with the first slot receiving and the second emptied. By D1, (A, B) = (B, A) would need A = B, so the two ordered events on one unordered pair are distinct: 2 per pair (T8 counts C(b, 2) unordered pairs, so there are 2·C(b, 2) = b(b − 1) ordered events).
+- W4 (DERIVED, S2 + L2-S1) Slot labels come from Level 1 distinction. L2-S1 places n singletons in n slots, one per slot, at k = 0. Label slot j by the rock {r_j} it held at k = 0. This is a bijection because rocks are pairwise distinct (S2) and there is one per slot. The labels are distinct because the rocks are, which is the t102u reading "rocks differ = distinguishable = slot identity", made exact.
+- W5 (SUPPLIED, L2-S2 text; DERIVED, T3/T5) Slots persist. L2-S2 writes the output into the same two slots as the input ("one slot holds A ∪ B, the other slot is ∅"), and T3/T5 leave every other slot untouched. So a slot label from W4 refers to the same slot in every later state. Persistence is supplied in L2-S2's wording. It is not new at Level 4.
+- W6 (DERIVED, W3–W5 + S4) Count weight. In slot-labeled states, the two ordered events on {A, B} give 2 distinct after-states: the slot of A holds A ∪ B and the slot of B holds ∅, or the reverse. As sets of blocks they give 1 after-state (W2). Over complete histories of n rocks (enumerated, `enum_out.txt`):
+  - slot-labeled histories number Π_{b=2}^{n} b(b − 1) = n!(n − 1)!, namely 2, 12, 144, 2880 and 86400 for n = 2…6;
+  - unordered histories number Π C(b, 2) = n!(n − 1)!/2^{n−1}, namely 1, 3, 18, 180 and 2700;
+  - the final live slot takes all n labels, each in (n − 1)!² histories (1, 4, 36, 576, 14400), against 1 set-state, {R}.
+  Receiver identity therefore changes a count: the number of distinct final states is n with slot identity and 1 without. The receiver's occupancy changes by +|B| and the donor's by −|B| (Part 1 B2), now with persistent labels.
+- W7 (DERIVED, W5 + L2-S2) A donor slot is inert afterwards. It holds ∅, and E acts only on non-empty blocks. So each slot's role sequence is (receive)* followed by at most one donate, which is terminal. Each slot pair carries at most one completion.
+
+Test 1 verdict: CLOSED by reach-back to Level 1 (S2) together with Level 2 (L2-S1, L2-S2). The exact statement:
+- Level 1's distinction alone (W1, W2) does not give slot identity, because the merged set A ∪ B is symmetric in A and B.
+- Slot identity is the ordered-pair property of the event (W3), with labels taken from rock distinction (W4) and persistence taken from L2-S2 (W5).
+- It is count-bearing: n final slot-labeled states against 1 (W6).
+- No new primitive is used. The ingredient that Part 1 called "notation" is L2-S2's supplied slot placement, and W6 shows that it carries a count.
+
+### 2.2 Test 2a — per-event direction against Level 2
+- W8 (DERIVED, W4–W6 + L2-S2) Each completion has a donor slot d(e), the slot that becomes ∅, and a receiver slot r(e), the slot that becomes A ∪ B. Both can be read off the slot-labeled before and after states without the tuple order: the receiver's occupancy goes up by |B| and the donor's goes down to 0. Direction d(e) → r(e). The reverse event is the other ordered event on the same pair (W3). The direction is intrinsic to the slot-labeled event.
+- W9 (DERIVED, L2-S2) Of L2-S2's "one acts on the other", the count-defined part is donor → receiver. Which of the two "acts" is a word with no count attached. Only the receiver/donor split is used.
+
+Test 2a verdict: CLOSED (DERIVED, given Test 1).
+
+### 2.3 Test 2b — sign across events (reference orientation)
+- W10 (DERIVED, W7) A same-pair reference never exists. After one completion on slot pair {i, j}, the donor is inert (W7), so no pair hosts a second transfer. A sign cannot come from comparing repeated transfers on one fixed pair.
+- W11 (DERIVED, L1 §4 + L3 §3) A label-based alignment of disjoint pairs fails. Proof: let π be any permutation of the rock labels that swaps C and D and fixes A and B. All Level 1–3 structure is invariant under π, because S2 is pairwise distinction only, rocks are unordered (L1 §4), indices assign no order (L3 §3), and every count is label-free. π fixes the event (B → A) and sends (D → C) to (C → D). Suppose a rule defined from labels alone gave (B → A) and (D → C) the same relative sign. Then by invariance it would give (B → A) and (C → D) the same sign as well, so (C → D) and (D → C) would have the same sign. Then no ±1 is distinguished. So no Level 1–3 relation aligns {A, B} with {C, D} through labels.
+- W12 (DERIVED, W8) Events that share a live slot do have a relative sign. If events e and f share slot s, let ρ(e, s) = +1 if s = r(e) and −1 if s = d(e), and define τ(e, f) = ρ(e, s)·ρ(f, s), using integer ±1 multiplication (S4).
+  - τ = +1 means s plays the same role in both events (both into s).
+  - τ = −1 means s receives in one and donates in the other.
+  - This uses only the roles from Test 1 and 2a and no ordering of labels.
+  - Two events share at most one slot, because a shared pair would be a repeated pair (W10), so τ is well-defined.
+- W13 (DERIVED, T5 + T7 + F4) The slot graph of a complete history is a tree. Take slots as nodes and each completion as an edge {r(e), d(e)}. Each completion joins the blocks of two different slots, and so two different components. There are n − 1 completions at b = 1 (T7). So the graph is connected with n nodes and n − 1 edges: a tree.
+- W14 (DERIVED, W13 + S4) A tree has a unique 2-colouring up to one global flip. Let η(s) be the parity of the path length from a root slot, which is a count, with η = ±1. Every edge joins opposite colours, so η(r(e)) = −η(d(e)).
+  - Define σ(e) = η(r(e)). Then for every pair of events sharing a slot s, σ(e)·σ(f) = τ(e, f) (W12).
+  - Check, s = r(e) = r(f): σσ = η(s)² = +1 = τ. Check, s = r(e) = d(f): σ(f) = η(r(f)) = −η(s), so σσ = −1 = τ.
+  - Exhaustive count for n = 2…6: 0 inconsistencies over 2 + 12 + 144 + 2880 + 86400 histories (`enum_out.txt`).
+  - Two events on disjoint pairs are aligned through the tree path that joins them (W13). It is the history's structure, not the labels (W11), that supplies the alignment, so π-invariance holds: π maps the history to a different history with the same relative signs.
+- W15 (DERIVED, P6) Reference transfer. The completion with k = 1 is unique in every history (P6 ranks completions). Fix the global flip by σ(e_{k=1}) = +1.
+  - The existence and uniqueness of the reference event are DERIVED.
+  - Calling its value +1 rather than −1 is a naming convention (SUPPLIED by t102u's own wording, "reference transfer"). The only count consequence of the other choice is m ↦ −m.
+- W16 (DERIVED, enumeration) σ ∈ {+1, −1} with both values attained, and m = Σσ is not a function of k. Every complete history has k = n − 1, yet m varies:
+
+  | n | m (count of histories) |
+  |---|---|
+  | 3 | 0 (6), 2 (6) |
+  | 4 | −1 (48), 1 (72), 3 (24) |
+  | 5 | −2 (360), 0 (1320), 2 (1080), 4 (120) |
+  | 6 | −3 (2880), −1 (26640), 1 (39600), 3 (16560), 5 (720) |
+
+  The parity m ≡ k (mod 2) is fixed, and m = k − 2·(number of −1 events) carries the number of opposite-direction transfers. This is independent information, unlike Route E's (−1)^k.
+- W17 (DERIVED, W13 limit) Residual scope. In a history that stops before b = 1 (non-completions only from then on, T11), the slot graph is a forest. Events in components that do not contain e_{k=1} have no sign relative to the reference until a later completion joins the components. Across never-joined components, W11 applies and no relative sign exists.
+
+Test 2b verdict: CLOSED on complete histories (b = 1, k = n − 1) using Level 2's donor → receiver direction, the k = 1 reference event and the tree 2-colouring. No new primitive is used, and the sign of the reference is a convention (W15). Two residuals are stated plainly:
+- It does NOT close as a label-based or same-pair alignment (W10, W11).
+- It does NOT close across components of an incomplete history (W17).
+
+### 2.4 Labels (Part 2)
+- SUPPLIED (reach-back, sealed): S2, S4 (Level 1); L2-S1, L2-S2 including slot placement and output-in-same-slots (Level 2). The naming convention σ(e_{k=1}) = +1 is taken from the t102u "reference transfer" wording.
+- DERIVED: W1–W17.
+- ASSERTED: none.
+- New primitives: none. Not used: λ, δ, α, 1/137, r = 2.5, the circular quadratic, time, c, velocity, π, 64, 32.
+
+### 2.5 Verdict (Part 2)
+- Test 1, slot identity: CLOSED (Level 1 S2 labels plus Level 2 L2-S1/L2-S2 persistence; count-bearing, W6). Level 1 distinction alone is not enough (W2).
+- Test 2, reference orientation: CLOSED on complete histories (2a W8; 2b W12–W16). It fails as a label-based alignment of disjoint pairs (W11) and on unjoined components of incomplete histories (W17).
+- Level 4 two-signed polarity σ ∈ {+1, −1}: CLOSED, scoped to complete histories, with σ(e) = η(r(e)). It is not ejected. Levels 5–8 are not opened in this pass.
+
+### 2.6 Record conflicts with Part 1
+- RC-W1. Part 1 B3 says slot identity has no count consequence in Levels 1–3. Part 2 W6 shows that it does once slots are labeled (n final states against 1). B3 stands for the counts it lists (k, b, c(S), |A ∪ B|, M_n, o_n), which remain receiver-invariant.
+- RC-W2. Part 1 §4 lists P-gap-1 and P-gap-2 as new primitives. Part 2 finds both inside sealed Levels 1–2 (W4, W5, W8) and P6 (W15), with no new primitive.
+- RC-W3. Part 1 §6 records two-signed P as BROKE. Part 2 records it as CLOSED on complete histories, and keeps the W11 and W17 residuals.
