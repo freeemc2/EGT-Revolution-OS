@@ -146,3 +146,72 @@ EJECTED = a route that dies under the test. ASSERTED: none.
 
 ## Tally
 28 DERIVED, 15 SUPPLIED, 0 ASSERTED, 9 EJECTED, 0 open items. 10,297 exact checks, 0 failures, 0 floats.
+
+---
+
+# Addendum t116u — Targets 4, 5, 6 (same run; T1–T3 text above unchanged)
+
+Pre-seal: `PRE_SEAL_T116U.md` (2026-12-11 13:58 EST, sha256 fa617722…d73c), written before T4–T6 code.
+Script: `t116u_test.py` — exact sympy + Fraction, 480 checks, 0 failures, under 1 s. Combined run total: 10,777 checks.
+
+## Target 4 — Cylinder to sphere (counts only)
+- D29 (DERIVED): independent enumeration along two perpendicular axes gives the product set [−Z,Z] × [0,R]. Its
+  boundary carries several squared radii (Z = R = 3: {9, 10, 13, 18}), so it is a cylinder/box, not a sphere.
+  **Null N4: the sphere is not an enumeration artifact of independent axes; it needs a coupling rule.**
+- Successors to N4:
+  - N4a (DERIVED given the lattice): a shared count budget |x|+|y|+|z| = n gives a closed octahedron with exactly
+    4n²+2 sites (n = 1..30). It is closed but not round (vertex vs face-centre squared radius, n = 3: 9 vs 3). **EARNED: closure. KILLED: roundness.**
+  - N4b (DERIVED, symbolic over all 48 lattice symmetries): the only quadratic invariant is k(x²+y²+z²), so the
+    Euclidean form is forced by lattice symmetry once a degree-2 budget is chosen. The degree-2 choice is SUPPLIED.
+    There are two independent quartic invariants, so roundness is not forced beyond second order. The exact quadratic
+    shell x²+y²+z² = n is empty at **n = 7** (first empty shell). The empty shells are exactly n = 4^a(8b+7)
+    (Legendre form, checked n < 120). **EARNED: quadratic form. KILLED: exact spherical surface at n = 7.**
+  - N4c (DERIVED given equal step weights, SUPPLIED): over n-step walk counts in Z², the second moments are exactly
+    isotropic for every n (⟨x²⟩ = ⟨y²⟩ = n/2, ⟨xY⟩ = 0). The fourth moments are ⟨x⁴⟩ = n/2 + 3n(n−1)/4 and
+    ⟨x²Y²⟩ = n(n−1)/4, so the anisotropy is (⟨x⁴⟩−3⟨x²Y²⟩)/⟨x⁴⟩ = **2/(3n−1)**. This is exact for n = 1..14 and falls to 0
+    in the limit, but never reaches 0 at finite n. **EARNED: roundness as a large-count limit of counting. Never exact at a finite count.**
+    This also serves as a successor to the n = 7 empty-shell null.
+  - N4d (DERIVED): lattice spin (the 4-fold turn) has an orbit of 4 points for every ρ. Lattice points on x²+y² = ρ²
+    are irregular (4, 4, 4, 4, 12, … , 20 at ρ = 25). **KILLED: a spin-generated circle.**
+- T4 verdict: a sphere requires a SUPPLIED coupling (a degree-2 budget). Counting alone gives the octahedron
+  (exactly) and roundness only as the 2/(3n−1) limit of walk counts.
+
+## Target 5 — Mass proxy vs gravity proxy (S = 1 … 10^61)
+SUPPLIED: d = 3, fill of one count per site → M(S) = S³, q_p = q = 1, crowding fraction f = 1/2. All numbers are DERIVED from these inputs.
+| Proxy | Ratio to M | Difference | Behaviour over S |
+|---|---|---|---|
+| R_eff − 1 = Q_acc/q_p | 1 | 0 | identical at every scale; **definitional** (same count), so not an independent equivalence test |
+| R_eff = 1 + M | 1 + 1/M | 1 | converges; S = 1 ratio 2, S = 10 ratio 1001/1000, S = 10^61 ratio 1 + 10^−183 |
+| crowding 1 + (M−1)f | f + (1−f)/M | — | equal only at S = 1 (M = 1); diverges to ratio 1/2 |
+| inverse rationed share M − 1 + 1/f | 1 + (1/f − 1)/M | 1/f − 1 = 1 | converges |
+| point-core path excess max(0, M−2) | 0 at S = 1; 1 − 2/M from S = 10 | −2 (S ≥ 10) | null at S = 1, converges after |
+Nulls and successors:
+- N5-crowding (ratio → f ≠ 1). Successors: T5c, excess crowding/(M−1) = f exactly (KILLED at every scale);
+  T5d, inverse share (EARNED, ratio → 1); and the R_eff ratio 1 + 1/M (EARNED, converges).
+- N5-path (S = 1, M = 1 does not bend). Successors: T5a, path/M = 1 − 2/M (EARNED from M = 3); T5b, the diffuse core
+  threshold 16200/9763 > 1, so S = 1 still does not bend (KILLED at S = 1); and point-core threshold 2, which is
+  independent of the endpoints (D22).
+
+## Target 6 — Dead-end successors (≥ 3 per null; every one run to an exact earn or kill)
+| Null | Successor 1 | Successor 2 | Successor 3 |
+|---|---|---|---|
+| E1 quantity blocking | sender limit q < q_A: EARNED (sender-side, not receiver) | downhill-only rule: KILLED at every finite k (gap g0·Q/(Q+kq) > 0) | two-way alternation: KILLED (net flow per cycle ((1−f)²−1)(a−a*) ≠ 0) |
+| E2 energy-flow resistance | energy per unit moved = u_A, invariant: KILLED | excess energy q·gap falls as Q/(Q+kq): **EARNED**, resistance (Q+kq)/Q from k = 1 | split among m receivers, same total: KILLED |
+| E3 scalar direction | neighbour-read gradient 2q·û (read rule SUPPLIED): EARNED polar at 1 transfer | sub-site resolution 2 (SUPPLIED): EARNED | system dipole q r û (DERIVED, electric-type, not site-local): EARNED |
+| E4 dot term not magnetic | K1 = K0′: KILLED (keeps the (R·a)(R·b) part) | independent K1: EARNED (D17) | two closed 4-edge square loops, K1 = 1/d²: sum **64/5**, exact flip on reversal: EARNED |
+| E5 coplanar chirality | M = 2 non-coplanar: EARNED (sign SUPPLIED) | all 6561 coplanar M = 2 sources: KILLED | collinear M = 1..5 (z-transverse probe): KILLED |
+| E6 finite closure (pure) | cap: EARNED given SUPPLIED C_max | resolution floor 1/N_res (SUPPLIED): EARNED, k_close = least k with g0·Q/(Q+kq) < 1/N_res | path cost through any finite core is finite: KILLED (no horizon, to 10^61) |
+| E7 topological closure | wrap: EARNED given SUPPLIED wrap (V−E+F = 0) | capped L1 shell: 4R capped sites trap 2R²−2R+1 sites (R = 1..6): EARNED given cap | finite weights leave reachability unchanged: KILLED |
+| E8 crowding closure | no rationing → forbidden move at m = ceil(1/f): EARNED | floor (SUPPLIED): m_close = floor(N_res + 1 − 1/f) + 1: EARNED | sequential moves: KILLED ((1−f)^m > 0) |
+| N4 cylinder → sphere | octahedron (N4a) | quadratic form forced, surface empty at n = 7 (N4b) | walk-count roundness 2/(3n−1) (N4c); plus N4d spin |
+| N5 nulls | see Target 5 | | |
+E9 (the "magnetic needs det" premise) is a premise ejection, not a target null. Confirming checks (DERIVED): the force
+û2×(û1×R) transforms as a polar vector under a mirror, while the intermediate û1×R is axial.
+Honest note on check strength: E3b, E6c and E7c are one-line structural checks; their content is the stated proof,
+not a numerical search.
+
+## Addendum tally
+New: 12 DERIVED (D29, N4a–N4d, T5 table, E2b, E3c, E4c, E7b, E8b closed forms, E9 checks), 6 new SUPPLIED
+(degree-2 budget, equal step weights, fill M = S³, f = 1/2, neighbour-read rule, resolution floor N_res; sub-site resolution
+counted with the read rule), 0 ASSERTED, 18 new EJECTED routes (10 successor kills E1b,E1c,E2a,E2c,E4a,E5b,E5c,E6c,E7c,E8c; N4 plus N4a-roundness, N4b-surface, N4d; T5b, T5c; N5-crowding, N5-path).
+Combined record: 40 DERIVED, 21 SUPPLIED, 0 ASSERTED, 27 EJECTED, 0 open items; 10,777 exact checks, 0 failures, 0 floats.
