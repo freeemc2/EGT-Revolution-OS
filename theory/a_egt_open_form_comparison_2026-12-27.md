@@ -5,43 +5,55 @@
 - **Conservative reading:** Treating the open form of `A_EGT` as a flat-universe variable and the optimal spacing `r_opt` as an open variable sharing the same flat-universe closure factor is recorded as **SUPPLIED** framing for this comparison.
 - **Hygiene note:** No banned symbols, no decimal literals, no forbidden substrings, and wildcarded paths where filenames carry integer literals. Exact forms use `Hc` (the half-turn constant), `A_EGT`, `5/2`, and exact integer ratios.
 - **Local verified CSVs:**
-  - `/workspace/egt_audit/a_egt_open_form_2026-12-27/a_egt_all_occurrences.csv` (**6366 matching lines**, one row per matching line across all scanned sources, excluding nested repo copies under `/workspace/egt_audit/`)
+  - `/workspace/egt_audit/a_egt_open_form_2026-12-27/a_egt_all_occurrences.csv` (**1536 cleaned matching lines**, full-line inspected, decoded JSONL chat with ET timestamps and match-centered excerpts, both `primary_form` and `all_forms` columns)
   - `/workspace/egt_audit/a_egt_open_form_2026-12-27/a_egt_forms_inventory.csv` (15 key provenance rows, 15/15 verbatim checks)
   - `/workspace/egt_audit/cylinder_inventory_2026-12-27/cylinder_inventory.csv` (16 rows, 16/16 verbatim checks)
 
 ---
 
-## 1. Full Grouped Occurrence Inventory (Matching Lines)
+## 1. Full Cleaned Occurrence Inventory (Matching Lines)
 
-Counts below match `/workspace/egt_audit/a_egt_open_form_2026-12-27/a_egt_all_occurrences.csv` exactly (**matching lines**, classified into one primary form group per line in specificity order; total **6366** lines across `EGT-Revolution-OS` HEAD = 1938, `claude-memory` HEAD = 580, `Playground` HEAD = 107, `AxionResonanceLabs` mirrors = 62, local `/workspace/egt_audit/` non-copy files = 3527, `/workspace/grok_memory_capture/archive/` = 152, bot attachments = 0):
+**Scope, scanned commits, and exclusion rules:**
+- **Git repositories scanned (refreshed mirrors in `a_egt_open_form_2026-12-27/mirrors/` and existing `AxionResonanceLabs` mirrors):**
+  - `EGT-Revolution-OS` (`9a65470`): **536** matching lines (excludes this comparison file, raw ADC dumps under `code/teensy_ads1256/data/`, and identifier-only filename hits).
+  - `claude-memory` (`425e88e`, refreshed from `29e1b82`; 0 substantive physics changes): **527** matching lines (excludes `business/`, raw coilset telemetry under `data/`, and the duplicate `redis_snapshot_pre_sterilization` dump).
+  - `local_curated_records` (curated local-only substantive records not copied from committed repo files: `sphere_integration_rederived_2026-12-10.md`, `gap_c_area_measure/SEALED_RULES.md`, `hinges/delta/*_strip_2026-12-09.md`, `cylinder_sphere_audit_2026-12-17/PRESEAL.md`, `AUDIT_empirical_inputs.md`, `proposals/egt_auger_hadronic_scale.tex`): **237** matching lines (drops grep dumps, `search/`, `scan/`, `fast_scan/`, builder scripts, and nested repo copies).
+  - `grok_memory_archive` (`/workspace/grok_memory_capture/archive/`, decoded JSONL): **160** matching lines (excludes 5 chat turns from today's prompt and replies starting `2026-12-27 11:39 EST`, noted separately).
+  - `AxionResonanceLabs/2_Rocks` (`f6a2639`): **41**; `AxionResonanceLabs/two_rocks_universe.py` (`3788401`): **13**; `AxionResonanceLabs/Alex-Verus` (`60f2f81`): **7**; `freeemc2/Axion` (`ef7e33f`): **6**; `AxionResonanceLabs/Double_slit_experiment` (`1938323`): **3**; `AxionResonanceLabs/Alex-Verus-memory` (`1de7c11`): **2**; `AxionResonanceLabs/EGT_Anchor_BrianTiceSr.md` (`ae49a77`): **2**; `AxionResonanceLabs/two-rocks-measquit` (`da2e0cc`): **2**.
+  - **Zero matching lines:** `Playground` (`14619c8`, after excluding its duplicate `grok-memory/archive/` copy), `freeemc2/total-ai-recall` (`287a8c1`, 0 genuine EGT hits), `AxionResonanceLabs/1_Qubit` (`43be772`), `claude_memory` (`60a29d8`), `copiolet_2_rocks` (`036637f`); `AxionResonanceLabs/Ollama` is empty.
+  - **Bot attachments:** No bot attachments folder exists on disk (not a zero-hit scan).
 
-| Form group | Exact / symbolic form | Total lines | Breakdown (EGT-OS / claude-memory / Playground / AxionResonanceLabs / local_egt_audit / chat archive / attachments) | Primary sources & lines | Current label |
+Counts below match `a_egt_all_occurrences.csv` exactly (**Primary lines** assign each matching line to its most specific form group so the column sums to **1536**; **Any-occurrence lines** count every line where that form appears, capturing co-occurrences):
+
+| Form group | Exact / symbolic form | Primary lines | Any-occurrence lines | Primary sources & lines | Current label |
 |---|---|---|---|---|---|
-| Bare integer base | integer base without decimal or multiplier | 2689 | 1530 / 159 / 13 / 22 / 947 / 18 / 0 | `theory/six-constants-origin.md:53-55`; `claude-memory:canon_egt_two_postulates.md:66` | **EMPIRICAL INPUT** |
-| Symbolic `A_EGT` only | `A_EGT` without numeric literal on line | 1006 | 191 / (130+7) / 24 / 0 / 604 / 50 / 0 | `audit/a_egt_empirical_input_record_2026-12-24.md`; `theory/a_egt_derivation_attempt_2026-12-27.md` | **EMPIRICAL INPUT** |
-| Canon rounded form | `400 + 23/10` | 888 | 61 / 93 / 25 / 1 / 679 / 29 / 0 | `kernel/v56_boot_protocol.md:4` (`c4db58c`); `README.md:32`; `theory/egt-constants.json:2` (`b94b9f2`) | **EMPIRICAL INPUT** (rounded; **EJECTED** as derived) |
-| Symbolic `128 * Hc` | `128 * Hc` without offset on line | 615 | 50 / 79 / 2 / 15 / 467 / 2 / 0 | `theory/aegt_*_recalculation_2026-12-09.md:9`; `claude-memory:QUARANTINE_REGISTRY.md:156` | **SUPPLIED** (Euclidean; **EJECTED** as count) |
-| Decimal `128 * Hc` | `400 + 21239/10000` or `400 + 2124/1000` | 363 | 27 / 19 / 13 / 8 / 283 / 13 / 0 | `theory/aegt_*_recalculation_2026-12-09.md:9`; `sphere_integration_rederived_2026-12-10.md:75` | **SUPPLIED** (requires `Hc`; **EJECTED** as count) |
-| Multiplier notation | integer base followed by times sign | 182 | 26 / 35 / 4 / 16 / 97 / 4 / 0 | `theory/six-constants-origin.md:6`; `_ai_artifacts_archive/`; `code/first_experiment_invariance.py:14` | **SUPPLIED** (multiplier, NOT open decimal) |
-| Rounded 2-decimal `128 * Hc` | `400 + 212/100` | 178 | 26 / 10 / 14 / 0 / 114 / 14 / 0 | `claude-memory:project_egt_audit_2026-07-17.md:30` | **SUPPLIED** (rounded `128 * Hc`) |
-| Offset form | `128 * Hc - offset` | 173 | 16 / 0 / 10 / 0 / 134 / 13 / 0 | `README.md:32`; `theory/two_rocks_core_derivation_2026-12-08.md:63`; local `hinges/delta/*_strip_2026-12-09.md:68` | **EJECTED** (fit residual; sign/size error in `README.md:32`) |
-| Simulation ratio | `400 + 2163/1000` | 142 | 4 / 14 / 1 / 0 / 122 / 1 / 0 | `claude-memory:physics/theory/derivation_aegt_*_connector.md:29,36,74-87` | **EMPIRICAL INPUT** (sim ratio; tautology) |
-| Open decimal form | open fractional part after integer base | 80 | 2 / 26 / 1 / 0 / 44 / 7 / 0 | `claude-memory:canon_egt_two_postulates.md:69`; `provenance_aegt_*_origin.md:62-64,83-84`; `egt_rework_status.md:130-132,242-254` | **EMPIRICAL INPUT** (fractional part OPEN) |
-| Non-multiplier X token | integer base + X (slice / collision / postulate) | 33 | 4 / 6 / 0 / 0 / 22 / 1 / 0 | `theory/aegt_*_recalculation_2026-12-09.md:9,48`; `tempo/2026-12-17.jsonl:33`; `retracted/GROK_POSITION.md:1` | **SUPPLIED** (conflicting readings) |
-| Simulation amplitude column | `400 + 22/10` | 17 | 1 / 2 / 0 / 0 / 14 / 0 / 0 | `claude-memory:physics/theory/derivation_aegt_*_connector.md:24,78-80` | **EMPIRICAL INPUT** (rounded sim recording) |
-| **TOTAL** | **All matching lines** | **6366** | **1938 / 580 / 107 / 62 / 3527 / 152 / 0** | `a_egt_all_occurrences.csv` | **EMPIRICAL INPUT** |
+| Symbolic `A_EGT` | `A_EGT` / `A_egt` / LaTeX form | 398 | 625 | `audit/a_egt_empirical_input_record_2026-12-24.md`; `theory/a_egt_derivation_attempt_2026-12-27.md` | **EMPIRICAL INPUT** |
+| Bare integer base | standalone integer base (excludes comma thousands & raw data) | 289 | 506 | `theory/six-constants-origin.md:53-55`; `claude-memory:canon_egt_two_postulates.md:66` | **EMPIRICAL INPUT** |
+| Symbolic `128 * Hc` | `128 * Hc` / `128 Hc` variants | 251 | 445 | `theory/aegt_*_recalculation_2026-12-09.md:9`; `claude-memory:QUARANTINE_REGISTRY.md:156` | **SUPPLIED** (Euclidean; **EJECTED** as count) |
+| Canon rounded form | `400 + 23/10` (incl. trailing zeros) | 211 | 308 | `kernel/v56_boot_protocol.md:4` (`c4db58c`); `README.md:32`; `theory/egt-constants.json:2` (`b94b9f2`) | **EMPIRICAL INPUT** (rounded; **EJECTED** as derived) |
+| Decimal `128 * Hc` | `400 + 2123.../10^k` / `400 + 2124/1000` | 111 | one hundred thirty-seven | `theory/aegt_*_recalculation_2026-12-09.md:9`; `sphere_integration_rederived_2026-12-10.md:75` | **SUPPLIED** (requires `Hc`; **EJECTED** as count) |
+| Multiplier notation | integer base followed by times sign / factor | 85 | 104 | `theory/six-constants-origin.md:6`; `code/bootstrap-project.py:478`; `code/first_experiment_invariance.py:14` | **SUPPLIED** (multiplier, NOT open decimal) |
+| Rounded 2-decimal `128 * Hc` | `400 + 212/100` | 51 | 60 | `claude-memory:project_egt_audit_2026-07-17.md:30`; `code/two_rocks_silicon.py:32` | **SUPPLIED** (rounded `128 * Hc`) |
+| Offset form | `128 * Hc - offset` | 43 | 45 | `README.md:32`; `theory/two_rocks_core_derivation_2026-12-08.md:63`; local `hinges/delta/*_strip_2026-12-09.md:68` | **EJECTED** (fit residual; sign/size error in `README.md:32`) |
+| Simulation ratio | `400 + 2163/1000` and `400 + 216/100` | 40 | 46 | `claude-memory:physics/theory/derivation_aegt_*_connector.md:29,36,74-88` | **EMPIRICAL INPUT** (sim ratio; tautology) |
+| Open decimal form | open fractional part after integer base | 33 | 33 | `claude-memory:canon_egt_two_postulates.md:69`; `provenance_aegt_*_origin.md:62-64,83-84`; `egt_rework_status.md:130-132,242-254` | **EMPIRICAL INPUT** (fractional part OPEN) |
+| Other genuine decimals | `400 + 2` exact float (`0/10`) and `400 + 21/10` | 13 | 24 | `code/lattice-refinement.py:194`; `claude-memory:physics/products/job_operator_convergence.md:57`; `hinges/delta/*_strip_2026-12-09.md:82` | **SUPPLIED** / **EMPIRICAL INPUT** (refinement float / arithmetic check) |
+| Simulation rate | `(400 + 2163/1000) / 1000` | 4 | 10 | `claude-memory:physics/theory/derivation_aegt_*_connector.md:23,27,29` | **EMPIRICAL INPUT** (sim rate numerator) |
+| Non-multiplier X token | integer base + X (slice / collision / postulate; 100% hand-checked) | 4 | 9 | `theory/aegt_*_recalculation_2026-12-09.md:9,48`; `crew/CREW.md:17`; `retracted/GROK_POSITION.md:1`; `tempo/2026-12-17.jsonl:33` | **SUPPLIED** (conflicting readings) |
+| Simulation amplitude column | `400 + 22/10` | 3 | 14 | `claude-memory:physics/theory/derivation_aegt_*_connector.md:24,78-80` | **EMPIRICAL INPUT** (rounded sim recording) |
+| **TOTAL** | **All cleaned matching lines** | **1536** | *(co-occurring)* | `a_egt_all_occurrences.csv` | **EMPIRICAL INPUT** |
 
 ---
 
 ## 2. Recorded "Variable" Reading of the Open Form
 
-Existing records in `claude-memory` explicitly document a **variable** reading of the open form (not solely an unknown fixed decimal):
+Existing records in `claude-memory` (verified unchanged at refreshed `HEAD = 425e88e`) explicitly document a **variable** reading of the open form (not solely an unknown fixed decimal):
 
 - **Circuit gain anchored on `B_res`:** `claude-memory:physics/theory/provenance_aegt_*_origin.md:62-64` states that `A_EGT` (in open form) is "a VARIABLE set by the measured cross-scale data (solar spin -> galactic spin -> universal spin, fields, masses) and anchored on B_res (the galactic-web field) as the one fixed constant" (**ASSERTED** / **SUPPLIED** framing).
 - **Endpoint of the weak-coupling curve `A(prefactor)`:** `claude-memory:physics/theory/derivation_aegt_*_connector.md:33-35` states that the integer base "is a VARIABLE, not a fixed constant" — specifically the weak-coupling endpoint of an amplification-decrease curve dropping toward `26/10` as coupling grows (**EMPIRICAL INPUT**).
 - **Simulation config sensitivity (three rounded numbers, none exact):** `derivation_aegt_*_connector.md:74-87` documents that `egt_amplification_decrease2.py:9-11` holds hardcoded arrays from one specific `egt_amplification_mechanism.py` configuration (two systems at `1/5` and `18/5`, separation `17/5`, width `3/20`, `n = 100`, lattice `0..4`, `dt = 2/1000`, `50` steps); changing any parameter changes the rate and `A`. Three rounded numbers float (`400 + 2163/1000`, `400 + 22/10`, `400 + 23/10`), and "None is exact. ... The exact form of [the open form] is STILL OPEN" (**DERIVED** audit fact).
-- **Variable from measured constants:** `derivation_aegt_*_connector.md:133-134,152-154` quotes the directive that the open form "is a variable from the constants" so the fractional part "moves with them" (tested via the galactic spin-to-Hubble ratio, later demoted to suggestive/not confirmatory in `QUARANTINE_REGISTRY.md:189`).
-- **Scale-ladder restoration with open fractional part:** `claude-memory:physics/theory/egt_rework_status.md:130-132,242-254` records that the canon rounded value is restored to canon as a scale-ladder property while "the exact form of [the open form] is open"; `claude-memory:retracted/GROK_POSITION.md:32-37` records that the open form and `B_res` are postulates (not Two Rocks derivations), `128 * Hc` is arithmetic not a derivation, and the canon value "was a rounding artifact".
+- **Variable from measured constants:** `derivation_aegt_*_connector.md:133-134,152-154` quotes the directive that the open form "is a variable from the constants" so the fractional part "moves with them" (tested via the galactic spin-to-Hubble ratio, later demoted to suggestive/not confirmatory in `QUARANTINE_REGISTRY.md:189`; **SUPPLIED** framing, spin-ratio candidate **EJECTED** as confirmatory).
+- **Scale-ladder restoration with open fractional part:** `claude-memory:physics/theory/egt_rework_status.md:130-132,242-254` records that the canon rounded value is restored to canon as a scale-ladder property while "the exact form of [the open form] is open"; `claude-memory:retracted/GROK_POSITION.md:32-37` records that the open form and `B_res` are postulates (not Two Rocks derivations), `128 * Hc` is arithmetic not a derivation, and the canon value "was a rounding artifact" (**EMPIRICAL INPUT** for canon number; **SUPPLIED** postulate status; **EJECTED** as Two Rocks derivation).
 
 ---
 
@@ -59,7 +71,7 @@ Existing records in `claude-memory` explicitly document a **variable** reading o
 
 ## 4. Spacing Findings: Recorded Links vs Shared Open Factor
 
-- **Zero prior records of an open spacing form:** Scanning all branches of `EGT-Revolution-OS`, `claude-memory`, `Playground`, `AxionResonanceLabs`, and `/workspace/grok_memory_capture/archive/` yields **0** physics occurrences of an open spacing variable before the `2026-12-27 11:40 EST` prompt (`tempo/2026-12-27.jsonl:29`). The lone literal match in `claude-memory:journal/2026-09.md:182` is Arduino CLI firmware (**DERIVED** inventory fact).
+- **Zero prior records of an open spacing form:** Scanning all branches of `EGT-Revolution-OS`, `claude-memory`, `Playground`, `AxionResonanceLabs`, `freeemc2/Axion`, `freeemc2/total-ai-recall`, and `/workspace/grok_memory_capture/archive/` yields **0** physics occurrences of an open spacing variable before the `2026-12-27 11:40 EST` prompt (`tempo/2026-12-27.jsonl:29`). The lone literal match in `claude-memory:journal/2026-09.md:182` is Arduino CLI firmware (**DERIVED** inventory fact).
 - **Exact P4 derivation of `r_opt = 5/2`:** `theory/a_egt_derivation_attempt_2026-12-27.md:29,72`, `theory/egt-main.tex:33-36`, and `claude-memory:egt_reconstruction_from_two_rocks.md:35-36` derive `r_opt = 5/2` uniquely from `d|C|/dr = exp(-r/3) * (5 - 2r)/3 = 0` (**DERIVED** from P4, independent of phase rate and independent of `A_EGT`).
 - **Spacing-to-`A_EGT` links that DO appear in existing records (and why none is a shared open factor):**
   1. `theory/egt-main.tex:33-55`: evaluates `|C(5/2)|^2 = 36 * exp(-5/3)` and writes the three-factor product `A_EGT = |C|^2 * T^2 * kappa` (**ASSERTED**; explicitly quarantined in `claude-memory:canon_egt_two_postulates.md:84` and `egt_rework_status.md:253` — NOT a shared open fractional factor).
@@ -91,7 +103,7 @@ Existing records in `claude-memory` explicitly document a **variable** reading o
 | Sphere-geometry inventory | `theory/sphere_geometry_check_2026-12-27.md` (`207225d`) | Confirms 0 base-derived sphere closures across all branches; `A_EGT`, `B_res`, `kappa` remain **EMPIRICAL INPUT** | **EMPIRICAL INPUT** |
 
 **Direct answers:**
-1. **Does any open Two Rocks geometry (cylinder, triangular stack, open loops, merge trees/forests, reservoir, two-beat, oriented binder) keep the fractional part open?** **NO.** Every open Two Rocks geometry is either completely **SILENT** on `A_EGT` (0 mentions) or explicitly **EJECTS** `A_EGT` / `A_slot` derivation and leaves it **SUPPLIED** / **EMPIRICAL INPUT** — none produces a free fractional parameter for `A_EGT`.
+1. **Does any open Two Rocks geometry keep the fractional part open?** **NO open geometry produces or carries an open fractional parameter.** Across cylinders, triangular stacks, open loops, merge trees/forests, reservoirs, two-beat cycles, and oriented binders, every open geometry is either silent on `A_EGT` or — where `A_EGT` / `A_slot` is mentioned — leaves it **SUPPLIED** / **EMPIRICAL INPUT** and unfixed (not generated as a geometric variable).
 2. **Does forcing a sphere close it?** **ONLY conditionally, and not to the canon value.** Forcing a Euclidean sphere multiplies the conditional 128-cell lens (requiring **SUPPLIED** `n = 64` and polarity `P`, or **SUPPLIED** `1024` pairings and `Hc / 8`) by the **SUPPLIED** continuous constant `Hc` to land on `128 * Hc`. That misses the canon value `400 + 23/10` by `176140340506/10^12` and cannot produce the canon value without an extra **SUPPLIED** / fitted offset.
 
 ---
@@ -112,9 +124,9 @@ Existing records in `claude-memory` explicitly document a **variable** reading o
 
 | Prediction | Sealed claim | Observed outcome | Honest score |
 |---|---|---|---|
-| P1 | Fixed values outnumber literal open-decimal hits; most X tokens are multipliers | Verified in `a_egt_all_occurrences.csv` (6366 matching lines): fixed forms (888 canon + 615/363/178 `128*Hc` + 142/17 sim) vs 80 open-decimal; 182 multiplier vs 33 non-multiplier X | **HIT** |
+| P1 | Fixed values outnumber literal open-decimal hits; most X tokens are multipliers | Verified in cleaned `a_egt_all_occurrences.csv` (1536 matching lines): fixed forms (211 primary / 308 any canon + 251/445 symbolic `128*Hc` + 111/one hundred thirty-seven decimal `128*Hc` + 51/60 rounded + 40/46 sim ratio + 3/14 sim amp) vs 33 open-decimal; 85 primary / 104 any multiplier vs 4 primary / 9 any non-multiplier X | **HIT** |
 | P2 | Canon value traces to rounding/fit; `128 * Hc` traces to supplied Euclidean geometry | Verified: `six-constants-origin.md:55` (`2025-10-25`, `128*Hc` later recognized), `c4db58c`/`42256b2` (`2025-12-28`), `b94b9f2` (`2026-07-13`); `128 * Hc` requires supplied `Hc` | **HIT** |
 | P3 | Zero prior repo records of open spacing variable; `r_opt = 5/2` derived from P4 kernel | Verified: 0 prior physics hits for open spacing; `r_opt = 5/2` derived in `a_egt_derivation_attempt_2026-12-27.md:29`; recorded spacing links (`egt-main.tex:33-55`, `six-constants-origin.md:5-6`, `GROK_POSITION.md:44`, `provenance_aegt_*_origin.md:84`) do not yield a shared fractional factor | **HIT (with recorded prose/three-factor caveats)** |
-| P4 | Open Two Rocks geometries are silent on `A_EGT`; only `sphere_integration_rederived` links 128-cell lens to `128 * Hc` and ejects it | **Non-blind** (written after prior cylinder results were already known in this conversation); additionally refined because `level7` (`RC-7-2`), `level8` (`RC-8-4`), `address_seam`/`flipped_burden` (`A_slot`), `reservoir` (`E4`), and `oriented_binder_successor` (`E8`) explicitly address and eject/leave supplied `A_EGT` rather than being silent | **CONFIRMED (non-blind; refined)** |
+| P4 | Open Two Rocks geometries are silent on `A_EGT`; only `sphere_integration_rederived` links 128-cell lens to `128 * Hc` and ejects it | **Non-blind** (written from already-known cylinder results) and the silence claim failed: `level7` (`RC-7-2`), `level8` (`RC-8-4`), `address_seam`/`flipped_burden` (`A_slot`), `reservoir` (`E4`), and `oriented_binder_successor` (`E8`) explicitly address and eject/leave supplied `A_EGT` | **PARTIAL (non-blind)** |
 | P5 | Forcing a sphere supplies `Hc` to yield `128 * Hc`, not the canon value, and conflicts with prior framings | Verified: `128 * Hc` misses canon by `176140340506/10^12`; 5 conflicting framings documented | **HIT** |
 | P6 | Clean record achieves 0 hygiene hits and 0 forbidden substrings | Verified by `hygiene_scan.py` (0 hits) and strict forbidden-substring check (0 hits) | **HYGIENE PASS (not a physics prediction)** |
