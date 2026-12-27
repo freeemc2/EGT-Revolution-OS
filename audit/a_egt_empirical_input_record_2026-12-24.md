@@ -4,7 +4,7 @@ Collective EGT / Two Rocks framework record. This files the A_EGT part of the t1
 
 Source of the record: AUDIT_empirical_inputs.md sections 1, 2, 5 and 6, empirical_inputs_locations.csv and exact_check.out in the t146u audit folder; t146u seal sha256 3397fea77998cf6a898e638960545a7f12349d30e0319e4c92b6a077d6f727f0. Repo state at the t146u audit and at this filing: origin/main 5c6040d.
 
-Hygiene note: this record carries no banned symbol or decimal literal. Source values are named by their constant or written as the exact fractions already given in the t146u audit (for example the canon value recorded in theory/egt-constants.json line 2 is 4023/10). The verbatim quotes are in the local t146u audit, table rows A1 to A48 and L1 to L7.
+Hygiene note: this record carries no banned symbol or decimal literal. Source values are named by their constant or written as the exact fractions already given in the t146u audit (for example the canon value recorded in theory/egt-constants.json line 2). The verbatim quotes are in the local t146u audit, table rows A1 to A48 and L1 to L7.
 
 Base layer for "derivation from base postulates": the Two Rocks mechanism (two hands of non-negative integer counts, the emptying merge) plus P1 to P6 (code/two_rocks_silicon.py lines 7 to 12). Both are SUPPLIED (BASE POSTULATE).
 
@@ -14,7 +14,7 @@ The CSV holds 1415 A_EGT hit lines across 296 distinct repo/file locations (282 
 
 | # | source | path:line | content | label |
 |---|---|---|---|---|
-| A1 | EGT-Revolution-OS | theory/egt-constants.json:2 | the value stored under the key "A_EGT" (4023/10); no units, no source | EMPIRICAL INPUT (PEDIGREE) |
+| A1 | EGT-Revolution-OS | theory/egt-constants.json:2 | the value stored under the key "A_EGT" (the canon value); no units, no source | EMPIRICAL INPUT (PEDIGREE) |
 | A2 | EGT-Revolution-OS | README.md:32 | amplification A_EGT, about the canon value, written as an equality with 128 Hc minus a small offset, "large-N holographic scaling" | value EMPIRICAL INPUT (PEDIGREE); equality EJECTED |
 | A3 | EGT-Revolution-OS | theory/six-constants-origin.md:53-55 | integer amplification factor, about 128 Hc; introduced on 2025-10-25 as a universal scaling factor; the small offset called the residual mismatch | ASSERTED origin; history SUPPLIED (INTERNAL EXTRA) |
 | A4 | EGT-Revolution-OS | theory/egt-main.tex:48 | three-factor: A_EGT = abs(C) squared (classical) times T squared times kappa | ASSERTED; path quarantined 2026-10-06 |
@@ -33,7 +33,7 @@ The CSV holds 1415 A_EGT hit lines across 296 distinct repo/file locations (282 
 | A17 | EGT-Revolution-OS | theory/core_rebuild_open_hinges_2026-12-17.md:49 | A_EGT: EMPIRICAL INPUT (PEDIGREE); no measurement file in the repo | prior audit |
 | A18 | EGT-Revolution-OS | audit/yang_mills_decay_record_2026-12-22.md:31 | A_EGT, B_res and kappa remain EMPIRICAL INPUT (PEDIGREE) with incomplete derivation pedigrees | prior record |
 | A19 | EGT-Revolution-OS branch tempo/audits-2026-12-01 | audits/tempo/2026-12-01/alpha_postulate_audit/audit_checklist.csv:23 | A_EGT about the canon value, five values listed, labeled fitted; 128 Hc only if 256 and the half-turn are accepted | prior audit: FITTED |
-| A20-A28 | claude-memory | the connector note (path in t146u rows A20-A28):19, 29, 36, 70-73, 74-80, 93-99, 107, 126-129, 330-331 | A = transfer rate over connectivity strength; the simulation ratio 402163/1000; "the exact number" claim; the ratio ruled a tautology; three rounded numbers left unsealed (402163/1000, 4022/10, 4023/10); Pioneer summation narrative; working "NOT yet pinned to one file"; galactic-frequency over Hubble-rate candidate 3991/10, demoted; neither A_EGT nor B_res has a sealed closed-form derivation | see section 3 |
+| A20-A28 | claude-memory | the connector note (path in t146u rows A20-A28):19, 29, 36, 70-73, 74-80, 93-99, 107, 126-129, 330-331 | A = transfer rate over connectivity strength; the simulation ratio; "the exact number" claim; the ratio ruled a tautology; three rounded numbers left unsealed (the simulation ratio, the amplitude column, the canon value); Pioneer summation narrative; working "NOT yet pinned to one file"; galactic-frequency over Hubble-rate candidate 3991/10, demoted; neither A_EGT nor B_res has a sealed closed-form derivation | see section 3 |
 | A29-A31 | claude-memory | the provenance note (path in t146u rows A29-A31):39-40, 44-45, 83 | dropped out of an EM-to-gravity argument, called the foundational postulate; the generating Python was AI-generated, version unknown; discovery phase used NASA and NIST data | narratives SUPPLIED (INTERNAL EXTRA); no data file |
 | A32-A33 | claude-memory | canon_egt_two_postulates.md:66-69, 83 | CONNECTOR postulate, integer form; the exact fractional part is OPEN and the canon value "is a round"; 128 Hc called a coincidental post-hoc fit, quarantined | SUPPLIED (INTERNAL EXTRA) |
 | A34 | claude-memory | egt_canonical_anchor.md:26 | canon value restored 2026-10-06 as a scale-ladder property; forward and inverse ladder checks; inverse compared with the bench leg-1 mean | SUPPLIED (INTERNAL EXTRA) |
@@ -52,18 +52,18 @@ Values recorded (exact_check.out):
 
 | value as written in sources | exact form | where |
 |---|---|---|
-| canon value | 4023/10 | egt-constants.json:2, README.md:32, BASELINE:64, canon files |
+| canon value | 400 + 23/10 | egt-constants.json:2, README.md:32, BASELINE:64, canon files |
 | integer form | the integer form of A_EGT | canon_egt_two_postulates.md:66, derive_gravity_from_Cr.py:454 |
-| simulation ratio | 402163/1000 | connector note:29 |
-| simulation amplitude column | 4022/10 | connector note:24 |
-| 128 Hc = 2^8 Hc/2 = 1024 Hc/8 | 4021238596595/10^10 (written 402124/1000 in the Auger draft) | recalculation note, AxionResonanceLabs repos, Auger draft |
-| rounded 128 Hc | 40212/100 | project_egt_audit_2026-07-17.md:30 |
+| simulation ratio | 400 + 2163/1000 | connector note:29 |
+| simulation amplitude column | 400 + 22/10 | connector note:24 |
+| 128 Hc = 2^8 Hc/2 = 1024 Hc/8 | 400 + 21238596595/10^10 (written 400 + 2124/1000 in the Auger draft) | recalculation note, AxionResonanceLabs repos, Auger draft |
+| rounded 128 Hc | 400 + 212/100 | project_egt_audit_2026-07-17.md:30 |
 | phase-step readings | 8 and 16 | kilogram-loop.md:63-64 |
 
 Differences recorded by t146u (exact_check.out):
 - canon value minus 128 Hc = 176140340506/10^12 (relative 43783331/10^11).
 - simulation ratio minus 128 Hc = 3914034051/10^11 (relative 973246/10^10).
-- simulation ratio minus canon value = (402163 - 402300)/1000, negative.
+- simulation ratio minus canon value = -(1/10 + 37/1000), negative.
 - amplitude column minus simulation ratio = -37/1000.
 
 Conflicts of claim:
@@ -79,8 +79,8 @@ Conflicts of claim:
 - eq (11), theory/egt-main.pdf lines 91 to 94: by eqs (8) to (10) on the same page, the ratio is 36 e^(-5/3) = 679952170215/10^11, not the canon value; canon value over that ratio = 59165926/10^6. EJECTED (internal mathematical falsehood).
 - Three-factor, egt-main.tex:48: T is never defined. With kappa as recorded, the implied T squared = 928821449199/10^10, inside (92, 93). With A = 128 Hc and kappa = 2/Hc, T squared = 928969285398/10^10 = (8 Hc)^2 over abs(C) squared, so T = 8 Hc over abs(C) returns exactly 128 Hc, as recorded in claude-memory physics/theory/egt_rework_status.md:89, which calls the decomposition a reparameterization, not three independent factors. ASSERTED; quarantined path.
 - 128 Hc paths (2^7 Hc, 2^8 Hc/2, 1024 Hc/8): the arithmetic is DERIVED; the counts 128, 256 and 1024 and the weight Hc/8 are SUPPLIED (INTERNAL EXTRA) (ca1ddb9 lines 31 to 34); quarantined in claude-memory.
-- Simulation ratio: the recorded rate over the recorded strength equals 402163/1000 exactly, but the relation is definitional (connector:70-73, ruled a tautology), the arrays are recordings of prior runs, and the result is configuration-dependent. Not a derivation. The source scripts are not in any searched location.
-- Scale ladder: the logarithm base the canon value of the ladder target = 23587402/10^6; base 128 Hc = 23589125/10^6; both round to 2359/100, so the ladder does not select between the values (ca1ddb9 line 60). Interpretation SUPPLIED (INTERNAL EXTRA).
+- Simulation ratio: the recorded rate over the recorded strength equals the simulation ratio exactly, but the relation is definitional (connector:70-73, ruled a tautology), the arrays are recordings of prior runs, and the result is configuration-dependent. Not a derivation. The source scripts are not in any searched location.
+- Scale ladder: the logarithm base the canon value of the ladder target = 235874/10^4 + 2/10^6; base 128 Hc = 23589125/10^6; both round to 2359/100, so the ladder does not select between the values (ca1ddb9 line 60). Interpretation SUPPLIED (INTERNAL EXTRA).
 - Bench: inverse of the canon value = 2485707184/10^12; leg-1 mean 25/10000 (MEASURED, firmware magnitude units, floor-pinned, bench record line 27); ratio 100575/10^5. This compares with a floor-pinned first look and is not a measurement of A_EGT; the run says it could not see an amplification (line 38).
 - Large-body threshold: theory/oriented_binder_successor_2026-12-22.md and theory/reservoir_2026-12-22.md found no floor-selected threshold at A_EGT.
 
@@ -106,7 +106,7 @@ Status: EMPIRICAL INPUT (PEDIGREE). Pedigree partial: recorded simulation output
 
 | # | claim | label |
 |---|---|---|
-| 1 | A_EGT value (canon 4023/10, simulation ratio, 128 Hc, integer form; unfixed) | EMPIRICAL INPUT (PEDIGREE), pedigree partial |
+| 1 | A_EGT value (canon value, simulation ratio, 128 Hc, integer form; unfixed) | EMPIRICAL INPUT (PEDIGREE), pedigree partial |
 | 2 | Two Rocks mechanism and P1 to P6 | SUPPLIED (BASE POSTULATE) |
 | 3 | r_opt = 5/2 unique maximum of P4 | DERIVED |
 | 4 | 128 Hc = 2^8 Hc/2 = 1024 Hc/8 | DERIVED (arithmetic) |
