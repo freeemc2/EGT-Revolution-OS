@@ -1,0 +1,43 @@
+distinct values per level (13 leaves): {1: 13, 2: 429, 3: 23302, 4: 1477536} (build 0.5s)
+ordered trees per level (all values, within value caps): {1: 13, 2: 821, 3: 100682, 4: 15182133}
+self-check (interval counting vs table lookup, L=3,4, n=100..200): mismatches = 0
+
+L = 2 leaves (0.0s): ordered trees evaluating EXACTLY to 137: 0
+   integers 100..200: reachable 2/101; min 0, median 0, mean 0.0, max 1 (n=125); 137 ranks #3 of 101 by count (1 = most reachable)
+   counts 130..144: {130: 0, 131: 0, 132: 0, 133: 0, 134: 0, 135: 0, 136: 0, 137: 0, 138: 0, 139: 0, 140: 0, 141: 0, 142: 0, 143: 0, 144: 0}
+   primes in 100..200 (21): median count 0 vs composites median 0; 137 rank among primes: #1 of 21
+
+L = 3 leaves (0.0s): ordered trees evaluating EXACTLY to 137: 2
+   integers 100..200: reachable 43/101; min 0, median 0, mean 7.1, max 84 (n=128); 137 ranks #38 of 101 by count (1 = most reachable)
+   counts 130..144: {130: 4, 131: 4, 132: 4, 133: 4, 134: 4, 135: 26, 136: 6, 137: 2, 138: 0, 139: 0, 140: 12, 141: 0, 142: 0, 143: 0, 144: 68}
+   primes in 100..200 (21): median count 0 vs composites median 0; 137 rank among primes: #3 of 21
+
+L = 4 leaves (0.0s): ordered trees evaluating EXACTLY to 137: 436
+   integers 100..200: reachable 101/101; min 44, median 436, mean 883.4, max 6407 (n=128); 137 ranks #51 of 101 by count (1 = most reachable)
+   counts 130..144: {130: 850, 131: 516, 132: 1162, 133: 790, 134: 524, 135: 2358, 136: 1034, 137: 436, 138: 470, 139: 228, 140: 1612, 141: 272, 142: 240, 143: 305, 144: 5726}
+   primes in 100..200 (21): median count 190 vs composites median 529; 137 rank among primes: #3 of 21
+
+L = 5 leaves (0.1s): ordered trees evaluating EXACTLY to 137: 56218
+   integers 100..200: reachable 101/101; min 14100, median 63482, mean 103479.9, max 568435 (n=128); 137 ranks #58 of 101 by count (1 = most reachable)
+   counts 130..144: {130: 106495, 131: 63482, 132: 146108, 133: 92476, 134: 67583, 135: 244851, 136: 123886, 137: 56218, 138: 74364, 139: 38671, 140: 190507, 141: 47360, 142: 41444, 143: 46748, 144: 550543}
+   primes in 100..200 (21): median count 31538 vs composites median 76402; 137 rank among primes: #6 of 21
+
+L = 6 leaves (9.4s): ordered trees evaluating EXACTLY to 137: 7018192
+   integers 100..200: reachable 101/101; min 2405643, median 8328868, mean 11945947.2, max 54652619 (n=128); 137 ranks #62 of 101 by count (1 = most reachable)
+   counts 130..144: {130: 12760503, 131: 7683102, 132: 17536488, 133: 10882747, 134: 8328868, 135: 25496756, 136: 14465782, 137: 7018192, 138: 9921496, 139: 5408802, 140: 21330926, 141: 6679519, 142: 5875092, 143: 6301863, 144: 53565112}
+   primes in 100..200 (21): median count 4517915 vs composites median 9988740; 137 rank among primes: #8 of 21
+
+Raw ordered-tree totals (13 leaves, 5 ops, before value caps) and hit fraction at exactly 137:
+   L=2: raw trees 845; exact-137 trees 0; fraction 0.00e+00
+   L=3: raw trees 109,850; exact-137 trees 2; fraction 1.82e-05
+   L=4: raw trees 17,850,625; exact-137 trees 436; fraction 2.44e-05
+   L=5: raw trees 3,248,813,750; exact-137 trees 56,218; fraction 1.73e-05
+   L=6: raw trees 633,518,681,250; exact-137 trees 7,018,192; fraction 1.11e-05
+
+Cumulative ordered trees at exactly 137 for L = 2..6: 7074848
+
+Explicit exact constructions of 137 at L <= 3 (and near-137 values with remainders), brute-force strings:
+  L=2: 0 exact ordered trees; examples: []
+  L=2: values in [136,138) not equal 137 (distinct values 0); nearest ten (remainder over 137): []
+  L=3: 2 exact ordered trees; examples: ['(9+(2^7))', '((2^7)+9)']
+  L=3: values in [136,138) not equal 137 (distinct values 11); nearest ten (remainder over 137): [('((pi-sqrt2)^9)', -0.073053), ('((sqrt3^9)-pi)', 0.154523), ('((sqrt3^9)-3)', 0.296115), ('((pi^6)/7)', 0.341313), ('((8^pi)/5)', 0.458267), ('(2^(4^sqrt2))', 0.471934), ('((sqrt3^9)-4)', -0.703885), ('(sqrt2*(pi^4))', 0.757258), ('((3*7)^phi)', 0.846505), ('((4-sqrt3)^6)', -0.918237)]

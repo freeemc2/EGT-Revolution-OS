@@ -1,0 +1,79 @@
+{
+ "dur_check_N_over_dur": 1.1772942547572163,
+ "ones": 515,
+ "zeros": 509,
+ "toggles": 504,
+ "toggle_on": 252,
+ "toggle_off": 252,
+ "expected_duration_from_sleeps_s": 867.2,
+ "measured_minus_expected_s": 2.5910448999609343,
+ "measured_s_per_bit": 0.8494053172851181,
+ "ceiling_1_over_SYM": 2.0,
+ "ceiling_with_per_bit_overhead": 1.5384615384615383,
+ "ceiling_no_toggles_incl_overhead": 1.5384615384615383,
+ "adaptive": {
+  "errors": 29,
+  "ber": 0.0283203125,
+  "wilson95": [
+   0.019789617054980994,
+   0.04037685217529729
+  ],
+  "bits_correct": 995,
+  "correct_per_s": 1.1439529135580373,
+  "bsc_capacity_bits_per_use": 0.8141029303833551,
+  "bsc_info_rate_b_s": 0.958438702721338,
+  "errors_on_sent1": 29,
+  "errors_on_sent0": 0,
+  "errors_at_toggle_bit": 13,
+  "toggle_bits": 504,
+  "err_in_pairs_adjacent": 2,
+  "first_half_errors": 10,
+  "second_half_errors": 19,
+  "last_128_errors": 4
+ },
+ "fixed": {
+  "errors": 84,
+  "ber": 0.08203125,
+  "wilson95": [
+   0.06674453337847315,
+   0.10044231720239456
+  ],
+  "bits_correct": 940,
+  "correct_per_s": 1.0807193354216633,
+  "bsc_capacity_bits_per_use": 0.5907037043794098,
+  "bsc_info_rate_b_s": 0.6954320774296843,
+  "errors_on_sent1": 84,
+  "errors_on_sent0": 0,
+  "errors_at_toggle_bit": 36,
+  "toggle_bits": 504,
+  "err_in_pairs_adjacent": 16,
+  "first_half_errors": 31,
+  "second_half_errors": 53,
+  "last_128_errors": 13
+ },
+ "dprime": 4.594288229245626,
+ "gauss_BER_equal_var_midthreshold": 0.010805274959989543,
+ "z_EL_def": 3.2486523616251177,
+ "amp_gap": 854.5570308539802,
+ "cal_on": 1104.990362930445,
+ "cal_off": 2299.1481669870127,
+ "on_mean_shift_cal_to_run": 370.2570844221425,
+ "p_value_vs_chance_0.5": 8.63877888705537e-253,
+ "earlier_runs": {
+  "20261130_203551": {
+   "dur": 1501.4702055,
+   "rate": 0.681998214982218,
+   "errs": 359,
+   "settle": 0.5,
+   "ber": 0.3505859375
+  },
+  "20261201_100302": {
+   "dur": 995.9118442,
+   "rate": 1.0282034559217983,
+   "errs": 461,
+   "settle": 0.5,
+   "ber": 0.4501953125
+  }
+ },
+ "cal_duration_est_s": 43.5
+}

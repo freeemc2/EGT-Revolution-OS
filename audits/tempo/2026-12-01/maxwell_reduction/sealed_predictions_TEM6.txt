@@ -1,0 +1,18 @@
+TEM-6 SEALED PREDICTIONS (written BEFORE any enumeration, Laplacian check, or canon read for TEM-6)
+Sealed: see file timestamp + SHA-256 recorded in the report. These are predictions about the outcome of my own
+computations (not about a future lab measurement). Labels: predicted.
+
+P1 (Laplacian). f(r)=(1+2r)exp(-r/3) is NOT harmonic in 3D: laplacian f != 0 for all r>0, and f is not proportional
+   to 1/r. Its large-r tail is a Yukawa-like exponential, i.e. a finite-range (massive-mediator-like) kernel with
+   range 3 in units of r, whose length scale is set by nothing in the canon.
+P2 (alpha from primitives). No expression built only from {2,3,pi,e,5/2,1/3,402,128} at the complexity the canon
+   uses (<= 4 symbols) will hit 137.035999177 within 1 ppm by more than the chance expectation of the enumeration;
+   i.e. the best candidate's look-elsewhere chance will be >= 5% at its own ppm deviation, OR its ppm deviation
+   will be >= 100 ppm. Hence the verdict will be: alpha REMAINS AN EXTERNAL MEASURED INPUT.
+P3 (integer 137). Whole-number 137 deviates from 137.035999177 by 262.7 ppm (derived arithmetic: 0.035999177/137.035999177).
+P4 (circularity). The canon lambda = alpha/(4 pi) sqrt(m_e/M_Pl) contains alpha, so it cannot be used to derive alpha;
+   and it evaluates to 3.757e-15, not 1e-3.
+P5 (postulates). Of the seven Maxwell postulates, (2) and (3) reduce to the identity dF=0 (Bianchi) given F=dA;
+   (1),(4) carry content via d*F=J (plus d=3 for 1/r^2); (5) reduces to U(1) abelian-ness; (6) is unit convention plus
+   one measured dimensionless number (alpha); (7) follows from minimal coupling given charge q (one more measured number).
+   No postulate reduces to the Two Rocks merge E(A,B)=(A u B, empty) except as an analogy to a conservation statement.

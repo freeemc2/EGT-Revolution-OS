@@ -1,0 +1,171 @@
+
+==============================================================================
+1. Bare operator C(r) = 1 + 2r [derived]
+==============================================================================
+C'(r) = 2  (constant: no critical point on any interval)
+  C(-3/2) = -2   |C|^2 = 4
+  C(-1) = -1   |C|^2 = 1
+  C(-1/2) = 0   |C|^2 = 0
+  C(0) = 1   |C|^2 = 1
+  C(1) = 3   |C|^2 = 9
+  C(5/2) = 6   |C|^2 = 36
+zero of C: r = [-1/2] ; |C|^2 minimum 0 at r=-1/2 (C itself has no min)
+fixed point of x -> 1+2x: [-1]  multiplier C' = 2 (repelling, Lyapunov ln2 = 0.693147)
+C(r) < 0 for r < -1/2: sign flip = phase pi (e^{i pi}); with phase dropped, 'anti-correlation' is indistinguishable from a phase offset of pi
+
+==============================================================================
+2. With decay f_b(r) = (1+2r) e^(-r/b)  [derived]
+==============================================================================
+f'(r) = (2*b - 2*rr - 1)*exp(-rr/b)/b
+r_opt(b) = b - 1/2  -> b=3: 5/2
+|C|^2_max/lambda^2 (b) = 4*b**2*exp((1 - 2*b)/b)  b=3: 6.799521702  (36 e^{-5/3})
+   b=3: (1+2r)^2 at 2.5 = 36.0 ; decay factor e^{-5/3} = 0.188876
+   b=    2: r_opt=     1.5  |C|^2_max/lam^2=      3.5701
+   b=    3: r_opt=     2.5  |C|^2_max/lam^2=      6.7995
+   b=    4: r_opt=     3.5  |C|^2_max/lam^2=     11.1215
+   b=    5: r_opt=     4.5  |C|^2_max/lam^2=     16.5299
+   b=   10: r_opt=     9.5  |C|^2_max/lam^2=     59.8274
+   b=  100: r_opt=    99.5  |C|^2_max/lam^2=   5467.8170
+   b= 1000: r_opt=   999.5  |C|^2_max/lam^2= 541882.7448
+   b -> inf: r_opt -> inf and |C|^2_max ~ 4 b^2 e^-2 -> inf (no ceiling)
+negative side, b=3: f' > 0 for all r < 2.5 -> [True, True, True, True, True] ; f(-10)=-532.601 f(-30)=-1299561.5 f(-60)=-57734658254 -> unbounded below
+capacity integral I(b) = int_0^inf (1+2r)^2 e^{-2r/b} dr = b**3 + b**2 + b/2 ; b=3: 75/2 ; bare: diverges ~ (4/3)R^3
+   bare partial integral int_0^R (1+2r)^2 dr = 4*R**3/3 + 2*R**2 + R
+
+==============================================================================
+3. Per-constant arithmetic
+==============================================================================
+[Eq.16 egt-main.pdf] (1/2pi) * lam^2 * I(3) * B_res^2 = 0.0008734968204564417  vs claimed 1/30 = 0.033333
+   without lam^2: 873.4968204564417 ; B_res needed for 1/30 with lam^2: 74.73321621863904
+   1/30 vs I(3)=37.5: 37.5/30 = 1.25 = 5/4 (no derivation in any file)
+[Eq.11 egt-main.pdf] |C|^2max/lam^2 = 6.7995 ; paper says 402.3 ; ratio 402.3/6.7995 = 59.166
+A_EGT: 128 pi = 402.123860 ; 402.3 - 128pi = +0.1761 (0.044%) ; 128pi-0.1239 = 402.0000
+  two_rocks_universe.py: D=(period/spacing)^2, A=D*pi/2, period=8 (from e^{i pi r/4}), spacing 0.5 'to include r=2.5'
+   spacing 0.5000: contains r=2.5 on lattice: True;  sites=16.0; D=256.0; A=D*pi/2=402.12
+   spacing 0.2500: contains r=2.5 on lattice: True;  sites=32.0; D=1024.0; A=D*pi/2=1608.50
+   spacing 0.1250: contains r=2.5 on lattice: True;  sites=64.0; D=4096.0; A=D*pi/2=6433.98
+   spacing 1.0000: contains r=2.5 on lattice: False;  sites=8.0; D=64.0; A=D*pi/2=100.53
+   spacing 0.8333: contains r=2.5 on lattice: True;  sites=9.6; D=92.2; A=D*pi/2=144.76
+   spacing 0.1000: contains r=2.5 on lattice: True;  sites=80.0; D=6400.0; A=D*pi/2=10053.10
+   spacings 0.5, 0.25, 0.125 all contain r=2.5 -> D = 256, 1024, 4096 -> A = 402.1, 1608.5, 6434.0: 0.5 is a choice
+   r_opt = b - 1/2 : for b != 3 the lattice-fit spacing changes: b=2 -> r_opt=1.5, b=4 -> 3.5, b=inf -> none
+B_res: 7 u_min^4 with u_min=(12.09776/7)^(1/4) = 1.146573  (calibration to the target; two_rocks_universe.py L72-76)
+   B_res/402 = 0.030094 (fT)  = 30.094 aT ; B_res/402.3 = 0.030071 fT
+   7 = 2d+1 for d=3 (7-point stencil, source: thermal_lattice_v1.py docstring '7-point cavity') = C(3) = M_3
+   solutions of 2d+1 = 2^d - 1, d=1..64: [3]
+[0.8024] S = 12.09776*0.875/J : J=0.95 -> 11.142673684210527 ; J giving 0.8024 -> 13.192347956131606 (units fT vs dimensionless: formula does not reproduce 0.8024)
+   0.875 = 7/8 = 1 - 2^-3 = (2d+1)/2^d at d=3 (observation, no source derives it)
+[phase ladder] rung = 360/16 = 22.5 deg = pi/8 ; 16 = 2^4 ; 15 = M_4 ; 3 rocks: 360/3 = 120 deg = 5.333 rungs
+[three-rock centroid] |sum_k e^{i phi_k}| : phases 0,120,240 -> 0.0 ; aligned (0,0,0) -> 3.0  = N (counting identity, no C(r) or decay in it)
+   N=2: max|Sigma| = 2; equally spaced (360/N) |Sigma| = 1.2e-16
+   N=3: max|Sigma| = 3; equally spaced (360/N) |Sigma| = 4.0e-16
+   N=4: max|Sigma| = 4; equally spaced (360/N) |Sigma| = 2.9e-16
+   N=5: max|Sigma| = 5; equally spaced (360/N) |Sigma| = 2.5e-16
+[lambda] alpha/(4pi) sqrt(m_e/M_Pl) = 3.7569e-15 ; 0.001/this = 2.662e+11 (11.4 orders)
+   C scales homogeneously: C -> c*C leaves r_opt, shape, and the bare skeleton unchanged; lambda carries alpha (input), not 3
+
+==============================================================================
+4. Iteration vs evaluation [derived]
+==============================================================================
+evaluation C(r) at r=0..11: [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23] (all odd numbers)
+iteration x->1+2x from 0: [0, 1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095]
+check x_n = 2^n - 1: True
+general closed form: x_n + 1 = 2^n (x0 + 1)   [x_n = (x0+1)2^n - 1]
+   x0=  0: [0, 1, 3, 7, 15, 31, 63]
+   x0=  1: [1, 3, 7, 15, 31, 63, 127]
+   x0=  2: [2, 5, 11, 23, 47, 95, 191]
+   x0=  4: [4, 9, 19, 39, 79, 159, 319]
+   x0= -1: [-1, -1, -1, -1, -1, -1, -1]
+   x0= -2: [-2, -3, -5, -9, -17, -33, -65]
+   x0= -3: [-3, -5, -9, -17, -33, -65, -129]
+Mersenne subset of odd evaluation values: C(M_{n-1}) = M_n ; M_n = C(r) at r = 2^(n-1)-1
+Mersenne n=1..12: [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023, 2047, 4095]  bracket of 137: 127 255
+Mersenne primes among these: [3, 7, 31, 127] ; 137 prime: True ; 402 bracket: 255, 511
+(x0, n) with (x0+1) 2^n - 1 = 137, integer x0, n=0..20: [(137, 0), (68.0, 1)]
+   138 = 2*3*23 -> only n=0 (x0=137) and n=1 (x0=68):  137 = C(68); binary 137 = 0b10001001
+   preimage chain of 137 under C (x=(y-1)/2): [137, 68, 33.5, 16.25, 7.625]
+seed 0 = C(0)=1 'floor' = the domain boundary r=0 of a distance; the seed is chosen. Iterating also requires feeding C's value in as r (type change).
+Is 137 a value of the decayed transfer for r>=0? max f_3 = 2.6075892510424694  -> never; A_EGT 402.3 / 137 = 2.9365 (rejected numerology in repo)
+
+==============================================================================
+5. X^2 - 137X + 402 = 0 [circular, NOT a derivation]
+==============================================================================
+roots: [3, 134]  disc = 17161 = 131^2: True
+divisor-pair sums of 402: [(1, 402, 403), (2, 201, 203), (3, 134, 137), (6, 67, 73)]
+with 128 pi and 1/alpha=137.035999177: b + A/b = 137.036 -> b = 3.0001210517968104 (a target in, 3.00012 out; for target 137 exactly b=3.0009: the alpha value is the input)
+
+==============================================================================
+6. Do the six geometries' standard integer invariants contain 137? [derived by construction; literature [unchecked] below]
+==============================================================================
+E8 roots constructed: 240
+E8 theta coefficients 240*sigma_3(n), n=1..8: [240, 2160, 6720, 17520, 30240, 60480, 82560, 140400]
+|W(E8)| = 696729600 = {2: 14, 3: 5, 5: 2, 7: 1} ; 137 divides: False ; dim 248, rank 8, h=30, h*=30
+600-cell: vertices 120  edges 720  triangles 1200  tetra cells 600  |H4| = 14400, |2I| = 120, vertex degree 12
+rhombic dodecahedron: V=14 E=24 F=12 (deg-4 vertices 6, deg-3 vertices 8); Z^3-star size 2d+1 = 7
+any invariant == 137: []  | within +-1: []
+note: 133 (E7) + 4 = 137, 496-339-20 = 137 (El Naschie 2008: H=339 chosen, abstract only [unchecked]); these are sums chosen after the fact
+
+==============================================================================
+7. Replica of the Oct-2025 kernel (first_experiment_invariance.py), decay/phase variants [replica]
+==============================================================================
+  variant                                                 n     lam         amp   final_ent  ent-slope
+  canon (1+2d) e^{-d/3} e^{i0.3d}                       100   1e-03      217.50     0.02175      4.436
+  canon (1+2d) e^{-d/3} e^{i0.3d}                       100   1e-02       21.75     0.02175      2.267
+  decay removed                                         100   1e-03      216.84     0.02168      3.710
+  decay removed                                         100   1e-02       21.68     0.02168      1.832
+  decay + phase removed (bare 1+2d)                     100   1e-03      216.84     0.02168      3.710
+  decay + phase removed (bare 1+2d)                     100   1e-02       21.68     0.02168      1.832
+  decay b=2                                             100   1e-03      217.47     0.02175      4.825
+  decay b=2                                             100   1e-02       21.75     0.02175      2.518
+  decay b=4                                             100   1e-03      217.42     0.02174      4.248
+  decay b=4                                             100   1e-02       21.74     0.02174      2.149
+  decay b=5                                             100   1e-03      217.35     0.02174      4.138
+  decay b=5                                             100   1e-02       21.73     0.02173      2.081
+  decay b=3.002 (the 'X' of b+402.12/b=137.036)         100   1e-03      217.50     0.02175      4.436
+  decay b=3.002 (the 'X' of b+402.12/b=137.036)         100   1e-02       21.75     0.02175      2.266
+  phase removed only                                    100   1e-03      217.50     0.02175      4.436
+  phase removed only                                    100   1e-02       21.75     0.02175      2.267
+  linear removed (flat * e^{-d/3})                      100   1e-03      217.03     0.02170      6.464
+  linear removed (flat * e^{-d/3})                      100   1e-02       21.70     0.02170      3.677
+  bare, signed r (negative branch, non-Hermitian)       100   1e-03      182.92     0.01829      3.898
+  bare, signed r (negative branch, non-Hermitian)       100   1e-02       18.31     0.01831      1.943
+  CONTROL lambda=0 (no kernel at all), n=100: final_ent=0.00000  -> equals the lambda=1e-3 canon value 0.02175 to 4 digits: the replica's 'saturation' is kinetic spreading, not the C(r) kernel
+variants within 402.3+-0.5 or 0.033281+-0.0005: none
+(ent-slope = log-log slope of (ent(t)-ent(0)) vs t over the last 41 of 50 steps; it is NOT the repo's '0.04' exponent, whose definition has no source file)
+
+==============================================================================
+7b. Diagnosis: is the replica's saturation a property of C(r) or of the integrator? [replica]
+==============================================================================
+n=100: largest |eigenvalue| of H = 1224.8; dt*Emax = 2.450 (explicit Euler is unstable for any mode with dt*E > 0: |1 - i dt E|^2 = 1 + (dt E)^2 > 1)
+initial |psi| mass inside window A: 1.052e-78, window B: 1.748e-78, ent0 = 7.034e-81
+after 50 Euler steps: participation ratio 16.6 of 100 sites (1 = localized, 100 = uniform); ent = 0.02175
+   Euler dt=0.002, T=0.1: ent = 0.02175
+   Euler dt=0.0005, T=0.1: ent = 0.02602
+   Euler dt=0.0001, T=0.1: ent = 0.00108
+   exact unitary evolution (eigendecomposition), lambda=0.001, T=0.1: ent = 8.666e-04 (ent0 = 7.034e-81); amp = 8.666e+00
+   exact unitary evolution (eigendecomposition), lambda=0.01, T=0.1: ent = 9.329e-04 (ent0 = 7.034e-81); amp = 9.329e-01
+   exact unitary, canon         : ent = 8.665928e-04
+   exact unitary, decay removed : ent = 8.699382e-04
+   exact unitary, bare          : ent = 8.708816e-04
+=> the replica's 'saturation' 0.02175 (n=100) is the explicit-Euler instability plus renormalization (dt*Emax = 2.45), independent of lambda; it changes by 0.5-25x when dt changes. With exact unitary evolution the quantity is ~9e-4 and moves <0.5% when decay or phase is removed (kernel-insensitive).
+
+Done.
+
+==============================================================================
+8. Merge with the Dec 1 strip session (section 11 of the paper) [derived]
+==============================================================================
+Finding 1 correction: sign change of C is at r=-1/2, not r=0. C on (-1/2, 0): [(-0.45, 0.09999999999999998), (-0.25, 0.5), (-0.05, 0.9)] all in (0,1)
+   C(r)<0 only for r<-1/2; |C|^2 = (1+2r)^2 has its minimum 0 at r=-1/2; C(0)=1 is the edge of the domain r>=0
+Finding 3/4 correction: odd numbers 1,3,5,... under evaluation; (x0+1)2^n-1 under iteration; Mersenne only x0=0.
+   evaluation hits Mersenne values only at r = 2^(n-1)-1: [0, 1, 3, 7, 15, 31, 63, 127]
+Finding 6: 0.8024 / 80x / 0.04 do not pass through lambda: C -> c*C leaves r_opt unchanged; 0.8024 is not a function of C (see section 3).
+   lambda scale test: r_opt(b=3) for lambda=1e-3, 1e-1, 10 : [2.5, 2.5, 2.5] (lambda is an overall factor)
+Boundedness from E (candidate, not derived): a finite conserved count N=|A u B| on a path gives graph distance <= N-1, so |C_bare| <= 2N-1 with no decay.
+   N=   2: max r = N-1 =    1, max C_bare = 3
+   N=   3: max r = N-1 =    2, max C_bare = 5
+   N=   7: max r = N-1 =    6, max C_bare = 13
+   N=  16: max r = N-1 =   15, max C_bare = 31
+   N= 100: max r = N-1 =   99, max C_bare = 199
+   This gives a bound that depends on the chosen N, i.e. a new free integer, not a number.
+Phase flip (TEM-10): C -> -C ; bare orbit of T(x) = -(1+2x) from 0 is ((-2)^n - 1)/3 (Jacobsthal); fixed point -1/3.
+Done 8.

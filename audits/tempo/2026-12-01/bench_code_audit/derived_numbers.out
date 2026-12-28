@@ -1,0 +1,18 @@
+DERIVED LSB = 4.6566 nV  (code literal egt_counts_to_ft.py L34 = 4.657 nV)
+DERIVED A_bore = 0.006207 m^2 ; K0 = 1.194079e+08 fT*Hz/count
+DERIVED fT/count @ 16 Hz = 7.4630e+06  (7.46 nT/count)
+DERIVED fT/count @ 60 Hz = 1.9901e+06  (1.99 nT/count)
+DERIVED B_res(12.09776 fT asserted) @16 Hz = 1.621e-06 counts = 7.549e-06 nV ; 1 LSB is 6.17e+05 x B_res-equivalent
+DERIVED a=1: sum u^4 = 12.097760  (identity 7*u_min^4 = 12.097760; u_min=1.146573) -- a cancels algebraically
+DERIVED a=0.0024876: sum u^4 = 12.097760  (identity 7*u_min^4 = 12.097760; u_min=1.146573) -- a cancels algebraically
+DERIVED a=0.001: sum u^4 = 12.097760  (identity 7*u_min^4 = 12.097760; u_min=1.146573) -- a cancels algebraically
+DERIVED |C(2.5)|=2.607589  |C|^2=6.799522  (code literal 6.7995)  2/pi=0.636620  (code literal 0.6370)
+DERIVED 7*umin^4 with u_min^4=B_res/7: no coil quantity enters; lambda: cr_coil_set L13 lambda=1 vs two_rocks_universe L27 lambda=0.001 (hard-coded)
+DERIVED I_drive(R_series 220 + R_coil 0.262) = 14.9822 mA (square 0..3.3 V DC value; ignores pin Z 20-60 ohm)
+DERIVED I_drive(R_series 220 + R_coil 0.5) = 14.9660 mA (square 0..3.3 V DC value; ignores pin Z 20-60 ohm)
+DERIVED I_drive(R_series 220 + R_coil 0.4) = 14.9728 mA (square 0..3.3 V DC value; ignores pin Z 20-60 ohm)
+DERIVED I_drive(R_series 220 + R_coil 0.3) = 14.9796 mA (square 0..3.3 V DC value; ignores pin Z 20-60 ohm)
+DERIVED max spread across 0.3..0.5 ohm: 0.091 %
+MEASURED ads1256_belowfloor_20261114_103824.jsonl: n=52675 median dt=500.0 us -> 2000.0 rounds/s ; mean-dt rate 1755.8; dt p1/p99 = 499/889 us; max 1085
+MEASURED egt_bare_rest_20261115_110012.jsonl: n=39759 median dt=3000.0 us -> 333.3 rounds/s ; mean-dt rate 331.3; dt p1/p99 = 3000/3317 us; max 3317
+MEASURED egt_forward_20261115_112023.jsonl: n=37544 median dt=3000.0 us -> 333.3 rounds/s ; mean-dt rate 312.8; dt p1/p99 = 3000/4274 us; max 4276

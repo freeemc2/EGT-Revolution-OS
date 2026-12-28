@@ -1,0 +1,24 @@
+SEALED PREDICTIONS TEM-10 (flat Minkowski reduction; phase-flip landing check) -- written before the numbers script was run or any target was compared
+Author: Grok Bot subagent for Brian Tice. Caveat: I had already worked out the algebra of T(x) = -(1+2x) by hand while planning, so P2 is near-certain; the landing results (P3-P5) were NOT computed before sealing.
+
+Rules fixed in advance
+R1  r is never preset. r_opt is derived from d ln|C|/dr = 0 as a function of the decay constant b; integer graph distances are tested separately.
+R2  Plain candidate only: phi -> phi + pi gives C -> -C, which on the bare operator is r -> -1-r.
+R3  Landing family F (all exact rationals, built from the flipped bare map T(x) = -(1+2x), seed 0, plus the three-rock sign count):
+    F1 orbit x_n and |x_n|, n = 0..20;  F2 x_n/2^n and |x_n|/2^n;  F3 ratios |x_(n+k)|/|x_n| for k = 1..4, n = 1..16;
+    F4 the fixed point and multiplier of T (absolute values);  F5 (3-2k)/3 for k = 0..3 flipped rocks of three.
+    Allowed scale factors: 1, lambda = 1e-3, 1/lambda = 1e3 only. No decade rescaling.
+R4  Targets (labels): A_EGT 402.3 (fitted/asserted), B_res 12.09776 (asserted; calibrated), kappa 0.637 (fitted; egt-main.tex L49), 1/30 (asserted), 0.033281 (measured once, script unavailable), 0.8024 (reported-measured, hardware), 6.7995 (derived from the decayed operator).
+R5  Near-hit = |v - t|/t <= half a unit in the last stated digit of t (402.3: 1.24e-4; 12.09776: 4.13e-7; 0.637: 7.85e-4; 0.033281: 1.50e-5; 0.8024: 6.23e-5; 6.7995: 7.35e-6; 1/30: exact fraction, tolerance 1e-12).
+R6  Look-elsewhere: Monte Carlo, 200000 draws of a random log-uniform target on [1e-2, 1e3], same family, same tolerance rule scaled to the target's relative tolerance; plus the chance that any of the 7 targets near-hits.
+
+Predictions
+P1  Phase flip leaves |C|, r_opt(b) = b - 1/2, |C|^2_max/lambda^2 = 4b^2 e^(-(2b-1)/b), and the capacity integral identical to the unflipped values (exact). So 6.7995 is "reproduced" only trivially and is not a new landing.
+P2  Flipped bare map T(x) = -(1+2x): fixed point -1/3, multiplier -2, seed-0 orbit x_n = ((-2)^n - 1)/3 = 0, -1, 1, -3, 5, -11, 21, -43 ...; |x_n| are Jacobsthal numbers. The "3" here comes from 1 - (-2).
+P3  No target is a near-hit under R5 (0 of 7). 1/30 is not in F (denominators are 3*2^k).
+P4  With a loose 1% tolerance, at least one target is within 1% of some member of F (the family is dense enough in log-space); the Monte Carlo probability of that for a random target is between 5% and 60%.
+P5  One-of-three-flipped centroid |sum|/3 = 1/3 and J_n/2^n -> 1/3; neither equals 1/30 or 0.033281 (they differ by exactly a decade, which R3 forbids rescaling away).
+P6  On integer graph distance the argmax of |C| is r = b = 3 (not 2.5); r_opt = b - 1/2 is never an integer for integer b.
+P7  The bare operator's linear factor equals the number of points in the L1 ball of radius r in Z^1 (1+2r); in Z^d the ball count is a degree-d polynomial. So the ball-counting reading gives d = 1, not 3.
+P8  E(A,B) = (A u B, empty) is not injective (arrow of iteration, no signature). Verdicts: continuum inserted; signature inserted; 3+1 inserted; Lorentz invariance and a global inertial frame inserted.
+P9  The phase-flipped rederivation of C(r) does not exist in the files named by Brian (egt-main.tex, egt-core-reduction.md, cr_mesh/, MEMORY_physics.md, LEDGER_COILS_READONLY.md); only bench observations of ~180 deg / 116 deg phase flips exist.
