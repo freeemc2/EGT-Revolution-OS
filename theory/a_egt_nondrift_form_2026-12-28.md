@@ -1,72 +1,91 @@
 # Non-Drift Form of A_EGT from Existing Records (2026-12-28)
 
-## 1. Pre-Seal Record and Scope
+## 0. Seal, scope, notation
 
-- **Pre-seal file (local, created prior to reading any file):** `/workspace/egt_audit/a_egt_nondrift_2026-12-28/PRESEAL.md`
-- **Pre-seal timestamp:** 2026-12-28 07:46:07 EST (UTC-5)
-- **Pre-seal SHA-256:** `1d90576ebb1a27830b5f13f4c74a6b21394631fb766bc49dd3e3cb3e946fa436`
-- **Audit instruction (`SUPPLIED`):** Treat the rounded three-tenths form of `A_EGT` as ejected as a drift artifact. Determine from existing records only what value or open form remains, trace the provenance of the drift and of the standing form, and label every claim. No new calculations beyond what the records already contain.
-- **Conservative reading (`SUPPLIED`):** Every form is evaluated strictly from committed repositories (`freeemc2/EGT-Revolution-OS`, `freeemc2/claude-memory`, `freeemc2/Playground`, `freeemc2/Axion`), local audit files under `/workspace/egt_audit`, and the local chat archive. Verbatim quotes containing quarantined or forbidden tokens are preserved in the local verified CSV (`/workspace/egt_audit/a_egt_nondrift_2026-12-28/a_egt_nondrift_evidence.csv`, 35 verified rows, zero truncation) and summarized here in clean notation (including exact filenames that contain quarantined numerals, indexed by ND row IDs).
-- **Companion inventory:** `theory/a_egt_open_form_comparison_2026-12-27.md` (commit `9b60907`) and local `/workspace/egt_audit/a_egt_open_form_2026-12-27/a_egt_all_occurrences.csv`.
+- Pre-seal: `/workspace/egt_audit/a_egt_nondrift_2026-12-28/PRESEAL.md`, sealed 2026-12-28 07:46:07 EST before any source was opened for this run. SHA-256 `1d90576ebb1a27830b5f13f4c74a6b21394631fb766bc49dd3e3cb3e946fa436`. The seal was informed by the 2026-12-27 comparison (`9b60907`), so it is not blind.
+- Conservative reading: the rounded value is EJECTED by instruction. That it is a drift artifact is a SUPPLIED premise, tested against the records.
+- Existing records only. No new calculations. Arithmetic below is restated from the cited records.
+- Sources: EGT-Revolution-OS, claude-memory (`425e88e`), Playground (`14619c8`), AxionResonanceLabs and freeemc2/Axion via the 2026-12-27 occurrence inventory, local audit runs, and the chat archive (message timestamps).
+- Verbatim quotes: local `/workspace/egt_audit/a_egt_nondrift_2026-12-28/a_egt_nondrift_evidence.csv`, 66 rows, cited here as ND-nn. This file paraphrases quotes to keep hygiene. A `*` in a path stands for the withheld numeral.
+- Notation: "rounded value" = the three-tenths canon value of A_EGT. "open form" = the integer base of A_EGT followed by an unresolved fractional part. "sim ratio" = the rate-over-strength readout of the 2025 two-rock simulation. "geometric form" = 128 Hc, including 1024 Hc/8, 256 Hc/2, N_lock Hc and D Hc/2.
+- Prior-closure check: `audit/a_egt_empirical_input_record_2026-12-24.md`, `theory/core_rebuild_open_hinges_2026-12-17.md`, `theory/a_egt_derivation_attempt_2026-12-27.md`, `theory/a_egt_open_form_comparison_2026-12-27.md`. None closes A_EGT from the base layer.
 
-## 2. Executive Verdict
+## 1. Standing form
 
-- **Standing form (`EMPIRICAL INPUT`, stands by elimination — not newly ratified after 2026-12-09):** The open decimal family **`A_EGT` in the four-hundred-two family with unfixed fractional digit(s)** (open-fraction form) is the only non-ejected form that survives across the records once the rounded three-tenths form is ejected under today's instruction and all post-hoc geometric, qubit, and tautological derivations are removed.
-- **Explicit standing caveat (`ASSERTED` / `OPEN HINGE`):** No record after 2026-12-09 ratified the open-fraction form as an agreed final constant; it stands **by elimination** under today's ejection of the rounded three-tenths form, the quarantine and count-ejection of the circle-ratio form, and the non-exactness of the single-run simulation ratio.
-- **Explicit drift distinction (`SUPPLIED` / `EMPIRICAL INPUT`):** No prior record explicitly calls the rounded three-tenths value itself `DRIFT`. In `claude-memory:QUARANTINE_REGISTRY.md:154-157`, the explicit `verdict: DRIFT` attaches to the **bolt-on derivation paths** (the circle-ratio formula, lock-count product, half-turn power-of-two formula, Hilbert-space / eight-qubit framing, and the three-factor product), while line 157 removed the rounded three-tenths value from quarantine triggers and restored it as a scale-ladder property. In `claude-memory:physics/theory/provenance-origin record (ND-02..06):48-54` and `75-76`, the AI-drift caution attaches to the ChatGPT-generated scripts and post-hoc AI vocabulary, stating that the issue was never that the four-hundred-two core was drift, but that it was mis-justified. Prior records instead call the rounded three-tenths value a **round** (`canon_egt_two_postulates.md:69`), a **rounding artifact** (`retracted/GROK_POSITION.md:37`, retracted record), an **AI artifact fitting a target** (`tempo/2026-12-09.jsonl:37`, user), and a **flat-frame fitting artifact** (`theory/recalculation record of 2026-12-09 (ca1ddb9, ND-30..31):9`, commit `ca1ddb9`).
-- **AI-drift disclosure on the standing form's own origin (`EMPIRICAL INPUT` / `OPEN HINGE`):** `provenance-origin record (ND-02..06):25-40` states that the four-hundred-two number emerged from the EM-to-gravity emergence argument; lines 44-47 state that ChatGPT-generated Python scripts produced the open-fraction family and every run converged on four hundred two; line 83 states that the open-fraction family was the origin using NASA and NIST data. The same AI-drift caution in lines 52-54 (warning that ChatGPT-generated scripts are data that may carry AI drift) covers the very scripts that produced the open-fraction family.
-- **Non-derivability from the sealed base layer (`EMPIRICAL INPUT`):** `theory/a_egt_derivation_attempt_2026-12-27.md:21` (commit `38ff811`) establishes that `A_EGT` cannot be derived uniquely and parameter-free from Postulates P1 through P6 plus the Two Rocks mechanism alone. That record supports only non-derivability from the base layer, not any specific decimal form.
+- Standing form: the open form of A_EGT. EMPIRICAL INPUT. Its fractional part is unresolved. (ND-16, ND-12, ND-49, ND-50, ND-47)
+- It stands by elimination once the rounded value is ejected. The October 2026 canon names it as the open exact form while keeping the rounded value beside it (ND-16, ND-49). No later derivation run ratified it. The 2026-12-27 chat reintroduced it as a SUPPLIED premise (ND-66).
+- No fixed numeric value of A_EGT is DERIVED from P1-P6 plus the Two Rocks mechanism (ND-35, `theory/a_egt_derivation_attempt_2026-12-27.md:21`, `539b16d`).
+- Caveat on its own origin: the open form was produced by ChatGPT-generated Python, and the same note warns that those scripts may carry AI drift (ND-02, ND-03, `provenance_aegt_*_origin.md:44-54`). SUPPLIED caution.
 
-## 3. Complete Candidate Ledger (All Recorded Forms)
+## 2. What the records call drift
 
-| Candidate Form | Record Locations (Exact Lines) | Status After Ejection | Label |
-| --- | --- | --- | --- |
-| **Open-fraction four-hundred-two family** | `provenance-origin record (ND-02..06):44-47,62-64,83-84`; `canon_egt_two_postulates.md:66-69`; `derivation-connector record (ND-07..12):85-87`; `egt_rework_status.md:253-255` | **STANDING FORM (by elimination)** — exact fractional digits remain an `OPEN HINGE`; origin scripts carry the lines 52-54 AI-drift caution | `EMPIRICAL INPUT` |
-| **Rounded three-tenths form** | `kernel/v56_boot_protocol.md:4` (`c4db58c`, 2025-12-28 11:02 EST); `kernel/egt_constants.json:2` (`42256b2`); `README.md:32` (`b94b9f2`); `recalculation record of 2026-12-09 (ca1ddb9, ND-30..31):9` (`ca1ddb9`) | **EJECTED** by today's instruction; recorded as round / fitting artifact (note: `QUARANTINE_REGISTRY.md:157` had restored it as scale-ladder only, creating a recorded conflict) | `EJECTED` |
-| **Circle-ratio form (128 times circle constant; 1024 pairings times one-eighth turn)** | `six-constants-origin.md:53-55`; `QUARANTINE_REGISTRY.md:154-157`; `canon_egt_two_postulates.md:83-84`; `recalculation record of 2026-12-09 (ca1ddb9, ND-30..31):9,48` (`ca1ddb9`); `sphere_integration_rederived_2026-12-10.md:75`; `level8_sphere_2026-12-10.md:127` (`9f7bb3d`) | **EJECTED** — explicit `verdict: DRIFT` in quarantine registry; `ca1ddb9` slice recalculation labeled supplied and ejected next day as non-count | `EJECTED` |
-| **Three-factor product (kernel squared times transfer squared times coupling factor)** | `egt_rework_status.md:89,93`; `canon_egt_two_postulates.md:84`; `QUARANTINE_REGISTRY.md:156-157` | **EJECTED** — explicit `verdict: DRIFT`; reparameterization in which transfer factor cancels kernel squared | `EJECTED` |
-| **Single-run simulation ratio (thousandths-scale readout)** | `derivation-connector record (ND-07..12):29,36-38` (over-claim corrected by lines 69-80); `egt_rework_status.md:151` | **EJECTED AS EXACT / DERIVATION** — Largo correction (lines 69-80) flags ratio as tautological and single hardcoded run, not an exact constant | `EMPIRICAL INPUT` (inexact single-run readout) |
-| **Residual-adjusted circle-ratio difference** | `README.md:32` (`b94b9f2`); `two_rocks_core_derivation_2026-12-08.md:63-64` (`4c1f9a4`); `hinges/delta/delta_strip_2026-12-09.md:68-69` (local); `level8_sphere_2026-12-10.md:127` (`9f7bb3d`) | **EJECTED** — residual stripped as fit artifact; circle-ratio term not derived | `EJECTED` |
-| **Galactic-rotation-to-Hubble ratio (band near four hundred)** | `egt_rework_status.md:153`; `canon_egt_two_postulates.md:70`; `QUARANTINE_REGISTRY.md:189` | **DEMOTED** — explicitly `SUGGESTIVE, NOT CONFIRMATORY` (ten-percent band, position-dependent, no locking mechanism) | `EJECTED` (as confirmatory) |
-| **Pioneer / charged-particles physical path** | `egt_rework_status.md:154,195` | **UNLOCATED** — recorded as not yet located in files; verified still absent across `claude-memory` and `EGT-Revolution-OS` | `OPEN HINGE` |
-| **Fine-structure inverse to four-hundred-two link** | `QUARANTINE_REGISTRY.md:197`; `retracted/GROK_POSITION.md:45` | **EJECTED** — explicitly rejected as numerology | `EJECTED` |
-| **Scale-ladder framing (power-law bridge across sixty-one orders)** | `derivation-connector record (ND-07..12):81-83,200`; `QUARANTINE_REGISTRY.md:157`; `egt_rework_status.md:254` | **DOES NOT PIN FRACTIONAL DIGITS** — pure number-theory property; uses the now-ejected three-tenths form and can fit any nearby decimal | `EMPIRICAL INPUT` (non-pinning) |
-| **Phase-step count readings (8 and 16)** | `lightning-equalization/kilogram-loop.md:63-66` (`b94b9f2`) | **RETIRED / SUPPLIED** — flat-frame 8 retired (no formula written); spherical 16 labeled supplied and conflicts with full-turn division count of 4 | `EJECTED` / `SUPPLIED` |
-| **Other recorded decimals (integer zero-tenths and one-tenth truncations)** | `a_egt_all_occurrences.csv` (refinement checks; `job_operator_convergence.md:57`) | **NON-CANONICAL** — arithmetic float checks or one-decimal truncation of the circle-ratio form | `EJECTED` |
+- `QUARANTINE_REGISTRY.md:154-157` (ND-18): verdict DRIFT on the A_EGT amplification entry. Its listed terms are the geometric form, the qubit construction, T squared as Hilbert transformation, and the three-factor product. The ruling quarantines only those derivation paths and restores the rounded value. EJECTED paths.
+- `QUARANTINE_REGISTRY.md:186-189` (ND-19): verdict DRIFT on the galactic-spin-to-Hubble candidate. EJECTED as the value.
+- `QUARANTINE_REGISTRY.md:130-135` (ND-36): the circular amplification rider and the 1/1000 prefactor are RETRACTED. EJECTED.
+- `provenance_aegt_*_origin.md:48-54` (ND-03): an AI, asked to derive a number already found empirically, bolted on the geometric form, the power-of-two construction and kappa as a post-hoc story; the ChatGPT scripts are data that may carry AI drift. SUPPLIED account.
+- `provenance_aegt_*_origin.md:74-77` (ND-05): the question was never that the number is drift, but that it is core and was mis-justified. ASSERTED.
+- `brian/PERSONA.md:61` (ND-55): the older prefactor and geometric form is retracted drift. EJECTED.
+- `retracted/*x.md:1` (ND-53): drift banner on the fine-structure numerology link. EJECTED.
+- `tempo/2026-12-17.jsonl:33` (ND-64, user, 07:10 EST): on the flat plane the open marker was a hole that drifted per calculation. SUPPLIED.
+- The rounded value itself is called a round (ND-16), a rounded-up approximation (ND-06), a rounding artifact (ND-26, retracted record), an AI artifact fitting a target (ND-29, user), a flat-frame fitting artifact (ND-30), and a fit (ND-61). The closest link to drift is the 2026-10-05 pull, which traced the rounded value to the quarantined qubit construction (ND-37); the next day's provenance note revised that tracing (ND-40, ND-05).
 
-## 4. Provenance of the Drift and Chronology Through 2026-12-27
+## 3. Provenance timeline
 
-1. **Manuscript introduction (`2025-10-25`, `EMPIRICAL INPUT`):** `theory/six-constants-origin.md:53-55` records that the four-hundred-two number was introduced in the manuscript on 2025-10-25 and that the circle-ratio match was recognized later. (Note: `derivation-connector record (ND-07..12):3` refers to a 2025 two-rock simulation; `provenance-origin record (ND-02..06):44-47` does not itself assign a year to the ChatGPT-generated scripts.)
-2. **Earliest git lock of the rounded three-tenths value (`2025-12-28 11:02 EST`, `SUPPLIED` / `EJECTED`):** Commits `c4db58c` (`kernel/v56_boot_protocol.md:4`, committer `freeemc2`, document identity Quintilius) and `42256b2` (`kernel/egt_constants.json:2`, 11:03 EST) wrote the rounded three-tenths value into the repository.
-3. **Cleanup pass introduces erroneous residual difference (`2026-07-13 08:42 EDT`, `EJECTED`):** Commit `b94b9f2` (Aria cleanup draft) moved manuscript files into `theory/` and wrote the rounded three-tenths value as a circle-ratio minus residual expression in `README.md:32`.
-4. **October 2026 provenance audit and quarantine (`2026-10-06` to `2026-10-09`, `claude-memory` HEAD `425e88e`):**
-   - `provenance-origin record (ND-02..06):44-54,75-76,83-84` traces the open-fraction family to ChatGPT-generated Python runs using NASA and NIST data, flags the ChatGPT scripts themselves as data that may carry AI drift, identifies the circle-ratio, power-of-two, and coupling-factor derivations as post-hoc AI bolt-ons, and calls the three-tenths decimal a rounded-up approximation.
-   - `derivation-connector record (ND-07..12):36-38` initially over-claimed the thousandths-scale simulation ratio as exact; **lines 69-87 (Largo correction, accepted)** explicitly retracted that over-claim as a tautology from a single hardcoded configuration and left the exact form of the open-fraction family **OPEN**.
-   - `QUARANTINE_REGISTRY.md:154-157` assigned `verdict: DRIFT` to the bolt-on derivation paths while restoring the rounded three-tenths value as a scale-ladder property (`egt_rework_status.md:253-255` preserves this internal conflict).
-   - `retracted/GROK_POSITION.md:6,32,37` is a **retracted position record** moved to `retracted/` per `move_map.tsv:9` (`ee548bc`, `635eb9b`) because its inputs were quarantined; lines 6 and 32 explicitly state it is **not a confirmation**. It is cited here only as historical position provenance, never as confirmatory support.
-5. **December 8-10, 2026 retirement, slice recalculation, and count-only ejection:**
-   - `2026-12-09 05:05 EST` (`4c1f9a4`, `theory/two_rocks_core_derivation_2026-12-08.md:63-64`): retires the circle-ratio-minus-residual formula while keeping the rounded value as supplied.
-   - `2026-12-09 05:44 EST` (`tempo/2026-12-09.jsonl:37`, speaker `user`): states that the rounded three-tenths value was never derived and was an AI artifact fitting a target, proposing the circle-ratio value from 1024 pairings times one-eighth turn closure.
-   - `2026-12-09 06:24 EST` (`ca1ddb9`, `theory/recalculation record of 2026-12-09 (ca1ddb9, ND-30..31):9,48,138`): records that order verbatim (calling the rounded value a flat-frame fitting artifact) and in `RC-2` (lines 48 and 138) explicitly labels the resulting circle-ratio value `supplied` rather than derived, flagging the open conflict with the unknown exact digits of the open-fraction family.
-   - `2026-12-09` (local `hinges/delta/delta_strip_2026-12-09.md:68-69`): strips the residual term as a fit artifact.
-   - `2026-12-10 05:44 EST` (local `rederive_2026-12-10/sphere_integration/sphere_integration_rederived_2026-12-10.md:75`) and `2026-12-10 06:31 EST` (`9f7bb3d`, `theory/level8_sphere_2026-12-10.md:127`): **eject** the `ca1ddb9` circle-ratio recalculation as a count-only derivation because the circle constant has no count form and 128 requires a supplied exponent.
-6. **Post-2026-12-09 chronology through 2026-12-27 (`SUPPLIED` / `EMPIRICAL INPUT`):**
-   - Chat archive entries from 2026-12-10 through 2026-12-27 (`tempo/2026-12-10.jsonl:1,5`, `2026-12-14.jsonl:16,24`, `2026-12-17.jsonl:33`, `2026-12-23.jsonl:8`, `2026-12-27.jsonl:7`) show the 2026-12-10 ejection of the circle-ratio count, a 2026-12-17 07:10 EST reframing of the four-hundred-two family as the collision point of spheres (`tempo/2026-12-17.jsonl:33`), and the 2026-12-27 non-derivability proof (`38ff811`, `theory/a_egt_derivation_attempt_2026-12-27.md:21`).
-   - **No post-2026-12-09 record newly ratified the open-fraction form** as a settled replacement; it stands solely by elimination once the rounded three-tenths form is ejected today.
+1. 2025-10-25: the integer value is introduced in the first EGT manuscript; the geometric form is recognized later (ND-01, `theory/six-constants-origin.md:53-55`, text from `61fed6c`, 2026-04-02). SUPPLIED account.
+2. Origin account recorded 2026-10-06: the value fell out of the EM-to-gravity emergence argument (ND-39, `provenance_aegt_*_origin.md:27-40`); ChatGPT-generated Python produced the open form and every run converged on the integer base (ND-02); the open form was the origin, using NASA and NIST data (ND-06). ASSERTED account.
+3. Simulation table: strength 1/1000 to 1/5 with falling amplification (ND-42, `derivation_aegt_*_connector.md:21-27`). The value is the weakest-coupling endpoint of that curve (ND-43, lines 33-35). EMPIRICAL INPUT.
+4. 2025-12-28 11:02 EST: first git appearance of the rounded value, `c4db58c:kernel/v56_boot_protocol.md:4` (ND-13), then `42256b2:kernel/egt_constants.json:2` at 11:03 EST (ND-14). Committer freeemc2. Git does not show who first wrote the value. SUPPLIED.
+5. 2026-07-13 08:42 EDT: `b94b9f2` moves the files into `theory/` and adds the rounded value to `README.md:32` as the geometric form minus an offset (ND-15). That arithmetic is wrong (`theory/aegt_*_recalculation_2026-12-09.md:140`). EJECTED.
+6. 2026-07-23: the circular amplification rider is retracted (ND-36). EJECTED.
+7. 2026-10-05: full pull of A_EGT on the ground that it traces to the qubit construction (ND-37, `journal/2026-10.md:271`). SUPPLIED, later revised.
+8. 2026-10-06: the rounded value is restored as a scale-ladder property while the derivation paths stay quarantined (ND-41, `egt_canonical_anchor.md:26`; ND-38; ND-18). The same day the canon declares the fractional part of the open form open and the rounded value a round (ND-16, `canon_egt_two_postulates.md:66-69`), and quarantines the geometric form as a coincidental post-hoc fit (ND-17, lines 83-86).
+9. 2026-10-06: the sim ratio is first called exact (ND-08, `derivation_aegt_*_connector.md:36-38`). Largo's accepted correction calls it a tautology from one hardcoded configuration and leaves the open form open (ND-09, ND-10, ND-12, lines 69-89).
+10. 2026-10-08 to 2026-10-10: the registry entry is flagged as internally stale (ND-51); the rate-over-strength and geometric readings are both called quarantined (ND-52, `journal/2026-10.md:353`); the numerology link gets a drift banner (ND-53).
+11. 2026-10-09: `retracted/GROK_POSITION.md` calls the rounded value a rounding artifact (ND-26). It states it is not a confirmation (ND-24, ND-25) and was moved to `retracted/` on 2026-10-17 because its inputs are quarantined (ND-54, `move_map.tsv:9`, `ee548bc`). SUPPLIED historical record.
+12. 2026-12-09 05:05 EST: the offset formula is retired and the rounded value is kept as supplied (ND-28, `theory/two_rocks_core_derivation_2026-12-08.md:63-64`, `4c1f9a4`).
+13. 2026-12-09 05:44 EST: chat calls the rounded value an AI artifact fitting a target and names the geometric form as the real number (ND-29, user). SUPPLIED.
+14. 2026-12-09 06:24 EST: `ca1ddb9` records the recalculation order (ND-30, line 9). The file labels the resulting geometric value supplied and records the conflict with the open form (ND-31, line 48; ND-58, line 138). SUPPLIED.
+15. 2026-12-09: the offset is ejected as a fit residual (ND-32, local `hinges/delta/delta_strip_2026-12-09.md:68-69`). EJECTED.
+16. 2026-12-10 05:42 EST: the redo of `ca1ddb9` ejects the rounded value as a fit, ejects the integer base as a count, and ejects the geometric form as a derivation while keeping it as a supplied two-sphere value (ND-60, ND-61, local `rederive_2026-12-10/aegt_*_recalc/aegt_*_rederived_2026-12-10.md:45,55-56`). The sphere integration redo ejects the geometric form as a count (ND-33), and level 8 finds the offset formula not derived (ND-34, `9f7bb3d`).
+17. 2026-12-14 13:34 EST: chat uses the open-form notation alongside the rounded value and offset formula (ND-62, user). SUPPLIED.
+18. 2026-12-17 07:00 EST: A_EGT is EMPIRICAL INPUT with pedigree; the repo holds no measurement file for it (ND-63, `theory/core_rebuild_open_hinges_2026-12-17.md:49`, `8722dec`).
+19. 2026-12-17 07:10-07:15 EST: the sphere-collision reading is proposed (ND-64) and tested. The floor selects no index for the contact count (ND-65, `theory/sphere_collision_contact_2026-12-17.md:79-80`, `464632c`). EJECTED as derived.
+20. 2026-12-27: A_EGT cannot be derived from the base layer (ND-35). Chat reintroduces the open form as a premise (ND-66, user). SUPPLIED.
 
-## 5. Pre-Seal Prediction Scoring (Honest Rescore)
+## 4. Candidate forms after ejecting the rounded value
 
-| ID | Pre-Seal Prediction | Outcome | Basis |
-| --- | --- | --- | --- |
-| **P1** | Rounded three-tenths form lacks a clean first-principles derivation and traces to rounding / post-hoc fit | **HIT (informed)** | Confirmed by `provenance-origin record (ND-02..06):83-84`, `canon_egt_two_postulates.md:69`, `tempo/2026-12-09.jsonl:37`, and `recalculation record of 2026-12-09 (ca1ddb9, ND-30..31):9`. |
-| **P2** | Circle-ratio form is quarantined / supplied rather than derived from counts | **HIT (informed)** | Confirmed by `QUARANTINE_REGISTRY.md:154-157` (`verdict: DRIFT`), `recalculation record of 2026-12-09 (ca1ddb9, ND-30..31):48` (`supplied`), `sphere_integration_rederived_2026-12-10.md:75`, and `level8_sphere_2026-12-10.md:127` (`9f7bb3d`). |
-| **P3** | Open-fraction four-hundred-two family remains as the only un-ejected form, labeled `EMPIRICAL INPUT` | **HIT (by elimination)** | Stands only by elimination after ejecting the rounded form and quarantined/tautological paths; not newly ratified after 2026-12-09, and its origin scripts carry the lines 52-54 AI-drift caution. |
-| **P4** | `A_EGT` cannot be derived from P1-P6 + Two Rocks alone | **HIT (informed)** | Confirmed by `theory/a_egt_derivation_attempt_2026-12-27.md:21` (`38ff811`). |
-| **P5** | Drift provenance attributes the rounded three-tenths form to AI-drift / rounding | **PARTIAL (informed)** | **Rescored from HIT to PARTIAL:** explicit `verdict: DRIFT` in `QUARANTINE_REGISTRY.md:155` attaches to the bolt-on derivation paths, and `provenance-origin record (ND-02..06):52-54` attaches AI-drift caution to the ChatGPT origin scripts; the rounded three-tenths value itself is labeled a round / rounding artifact / fitting artifact rather than explicitly `DRIFT`. |
+| Form | Evidence | Outcome | Label |
+|---|---|---|---|
+| Open form | ND-16, ND-12, ND-49, ND-50, ND-47, ND-06 | Stands, by elimination | EMPIRICAL INPUT |
+| Rounded value | ND-13, ND-14, ND-15, ND-41 | Ejected by instruction; recorded as round or fit | EJECTED |
+| Geometric form 128 Hc | ND-17, ND-18, ND-22, ND-30, ND-31, ND-33, ND-34, ND-55, ND-61 | Quarantined as drift in October; revived 2026-12-09 as supplied; ejected as derivation 2026-12-10 | EJECTED as derivation; SUPPLIED as a candidate |
+| Three-factor product | ND-17, ND-18, ND-48 | Reduces to the geometric form; DRIFT | EJECTED |
+| Offset formula | ND-15, ND-28, ND-32, ND-34 | Retired; offset is a fit residual | EJECTED |
+| Sim ratio and its amplitude column | ND-07, ND-08, ND-09, ND-10, ND-21, ND-42, ND-52 | Tautology from one configuration; not exact | EMPIRICAL INPUT (single readout); EJECTED as derivation |
+| Amplification rider over 1/1000 | ND-36 | Circular; retracted | EJECTED |
+| Bare integer base | ND-01, ND-16, ND-60 | The integer part of the open form; not reachable as a binary count | EMPIRICAL INPUT; EJECTED as count |
+| Galactic spin over Hubble | ND-19, ND-21, ND-46 | DRIFT verdict; demoted consistency lead | EJECTED as the value |
+| Fine-structure numerology | ND-20, ND-53 | Rejected | EJECTED |
+| Scale-ladder framing | ND-11, ND-41, ND-46, ND-59 | Any nearby value reconciles; does not fix the fractional part | SUPPLIED |
+| Pioneer charged-particle path | ND-21, ND-44, ND-63 | Narrative; working not located in files | ASSERTED |
+| Sphere-collision contact count | ND-64, ND-65 | Floor selects no index | EJECTED as derived |
+| Phase-step readings 8 and 16 | ND-27 (`54b731b`, 2026-12-08) | 8 retired; 16 supplied and internally conflicting | EJECTED / SUPPLIED |
+| Other decimals | ND-56, ND-57, occurrence inventory | Hardcoded integer, refinement factors, or truncations of the geometric form | SUPPLIED |
 
-## 6. Open Hinges
+## 5. Conflicts
 
-1. **Exact fractional digits of `A_EGT` (`OPEN HINGE`):** No record derives the fractional digit(s) of the open-fraction family from first principles.
-2. **Origin-script AI-drift audit (`OPEN HINGE`):** Because `provenance-origin record (ND-02..06):44-54` states that ChatGPT-generated Python produced the open-fraction family and warns that those scripts are data that may carry AI drift, the raw NASA/NIST computation behind the open-fraction family has not been independently re-verified without AI-generated scripts.
-3. **Unlocated Pioneer / charged-particles physical path (`OPEN HINGE`):** Listed in `egt_rework_status.md:154,195` as not yet located in files and still absent from all indexed repositories.
-4. **Scale-ladder vs. ejection conflict (`OPEN HINGE`):** `QUARANTINE_REGISTRY.md:157` and `egt_rework_status.md:253-255` kept the rounded three-tenths value as a scale-ladder reference; today's instruction ejects it, leaving the scale-ladder note superseded.
+1. Open form versus geometric form: October 2026 quarantines the geometric form (ND-17, ND-18); 2026-12-09 revives it (ND-29, ND-30); 2026-12-10 ejects it as a derivation but keeps it supplied (ND-61). OPEN HINGE.
+2. Restoration versus ejection: the October canon restores the rounded value while calling the open form's fractional part open (ND-41, ND-49, ND-23). Today's instruction removes the rounded value. SUPPLIED.
+3. Meaning of the fractional part: unknown exact digits (ND-16, ND-06), a variable from measured constants anchored on B_res (ND-04, ND-45), the slice reading (ND-31), a sphere collision point (ND-64), and a flat-universe variable (ND-66). All SUPPLIED.
+4. Origin: EM-to-gravity argument (ND-39), simulation endpoint (ND-42, ND-43), and Pioneer charged-particle summation (ND-44) are three accounts. The last is described as the physical path and the simulation as scaffolding. ASSERTED.
+
+## 6. Pre-seal scores
+
+| ID | Sealed prediction | Score | Basis |
+|---|---|---|---|
+| P1 | No fixed numeric value of A_EGT survives as DERIVED from P1-P6 plus Two Rocks | HIT | ND-35, ND-61, ND-65 |
+| P2 | The geometric form does not stand as the non-drift form; quarantined as post-hoc and needs SUPPLIED inputs | HIT | ND-17, ND-18, ND-31, ND-61. It remains only as a supplied candidate |
+| P3 | The sim ratio does not stand as an exact form; inexact and a tautology | HIT | ND-09, ND-10, ND-12 |
+| P4 | The remaining standing form is the open form, EMPIRICAL INPUT, fractional part unresolved | HIT | Section 1, by elimination |
+| P5 | Records attribute the drift to AI-generated code and post-hoc geometric storytelling; git authorship alone does not identify who first wrote the rounded value | PARTIAL | The drift verdicts attach to the derivation paths and the origin scripts (Section 2). The rounded value is called a round or fitting artifact. Authorship clause holds (ND-13, ND-14) |
+| P6 | Later records conflict on the geometric form versus the open form; reported, not resolved by a new derivation | HIT | Section 5 item 1 |
