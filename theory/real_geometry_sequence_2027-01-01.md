@@ -12,7 +12,7 @@ The first implementation identified cells by laboratory lattice site. Since the 
 |---|---|---|---|---|---|---|
 | spherical | sphere-sphere | equal | 257 | 257 | 257 | 257 |
 | spherical | sphere-sphere | ratio one half | 257 | 33 | 93 | 33 |
-| spherical | nose-to-tip | T1 stretch 1, 2, 4 | 257 | 136+1, 261, 517 | 189 | 136+1, 261, 517 |
+| spherical | nose-to-tip | T1 stretch 1, 2, 4 | 257 | 137, 261, 517 | 189 | 137, 261, 517 |
 | spherical | nose-to-tip | T2 stretch 1, 2, 4 | 257 | 89, 169, 337 | 149 | 89, 169, 337 |
 | flat | sphere-sphere | equal | 2109 | 2109 | 2109 | 2109 |
 | flat | sphere-sphere | ratio one half | 2109 | 257 | 729 | 257 |
